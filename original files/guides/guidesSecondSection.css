@@ -1,0 +1,100 @@
+.guides-second-sec {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+@media only screen and (max-width: 540px) {
+    .guides-second-sec {
+        padding: 40px 0;
+    }
+}
+.guides-second-sec> ul {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.guides-second-sec> ul> li {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+}
+.guides-second-sec> ul> li:nth-child(even) {
+    flex-direction: row-reverse;
+}
+.guides-second-sec> ul> li> div {
+    flex: 1;
+    padding: 16px;
+}
+@media only screen and (max-width: 768px) {
+    .guides-second-sec> ul> li {
+        flex-direction: column;
+    }
+    .guides-second-sec> ul> li:nth-child(even) {
+        flex-direction: column !important;
+    }
+    .guides-second-sec> ul> li> div {
+        padding: 0;
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+.guides-images-con {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-self: flex-start;
+    gap: 16px;
+}
+.guides-images-con> img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.25rem;
+}
+.guides-content-con {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.guide-list-title {
+    font-size: var(--heading-small);
+}
+.guide-list-title-ja {
+    font-size: var(--heading-small-ja);
+}
+.guides-content-con> p {
+    font-size: var(--text-base);
+    letter-spacing: 1px;
+}
+.guides {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.section-title {
+    font-size: var(--text-large);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+.section-title> strong {
+    font-size: var(--text-base);
+}
+.section-title-text {
+    margin-bottom: 8px;
+    font-size: var(--text-base);
+    letter-spacing: 1px;
+}
+.section-title-tips {
+    font-size: var(--heading-small);
+}
+.guides-text> strong,
+.guides-text> span {
+    font-size: var(--text-base);
+    letter-spacing: 1px;
+}
