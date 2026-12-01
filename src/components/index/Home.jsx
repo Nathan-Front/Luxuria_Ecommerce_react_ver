@@ -1,4 +1,4 @@
-import IndexFirstSection from "./indexFirstSection";
+import IndexFirstSection from "./IndexFirstSection";
 function Home({ selectedLanguage }) {
   return (
     <>
