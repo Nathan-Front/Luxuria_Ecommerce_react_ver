@@ -1,0 +1,135 @@
+.liked-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    min-width: 400px;
+    max-width: 1000px;
+    height: 80dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background-color: #fff;
+    border-radius: 0.5rem;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+}
+.openLikedModal {
+    opacity: 1;
+    visibility: visible;
+}
+.liked-modal> div {
+    width: 100%;
+    position: relative;
+    padding: 8px 0;
+}
+.liked-modal> div> h2 {
+    width: 100%;
+    font-size: var(--heading-medium);
+    font-weight: 900;
+    text-align: center;
+}
+.liked-modal> div> button {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    width: 30px;
+    transition: 0.4s ease;
+}
+.liked-modal> div> button:hover {
+    width: 33px;
+}
+.liked-modal> div> button> img {
+    width: 100%;
+}
+.list-liked-items {
+    width: 95%;
+    margin: 0 auto;
+    padding: 16px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 200px));
+    justify-content: center;
+    gap: 16px;
+    overflow-y: auto;
+    /*Firefox*/
+    scrollbar-width: thin;
+    scrollbar-color: #C9B58F transparent;
+}
+/*Chrome, Edge, Safari */
+.list-liked-items::-webkit-scrollbar {
+    width: 6px;
+}
+.list-liked-items::-webkit-scrollbar-track {
+    background: transparent;
+}
+.list-liked-items::-webkit-scrollbar-thumb {
+    background: #C9B58F;
+    border-radius: 10px;
+}
+.list-liked-items::-webkit-scrollbar-thumb:hover {
+    background: #B5A078;
+}
+.like-item-details {
+    width: 100%;
+    max-width: 200px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 0.25rem;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.45);
+}
+.like-item-details> img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+.liked-product-title,
+.liked-product-price {
+    font-size: var(--text-base);
+    font-weight: 600;
+}
+.like-item-details> div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 8px;
+}
+.like-item-details> div> button {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--text-base);
+    font-weight: 600;
+    border-radius: 0.25rem;
+    color: #B5A078;
+    position: relative;
+}
+.like-item-details> div> button> img {
+    width: 40%;
+}
+.tooltip {
+    width: 100%;
+    position: absolute;
+    top: -16px;
+    left: 0;
+    opacity: 0;
+    display: block;
+    font-size: 12px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 0.25rem;
+    padding: 2px;
+    transition: opacity 0.4s ease;
+}
+.liked-add-button:hover .tooltip,
+.liked-remove-button:hover .tooltip {
+    opacity: 1;
+}
