@@ -1,33 +1,12 @@
-import "../../style/index.css";
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { fetchProductData } from "../../scripts/fetchProducts.js";
 import { languages } from "../../scripts/translation.js";
 import {
   convertCurrency,
   initializeCurrency,
   formatWholeCurrency,
 } from "../../scripts/convertCurrency.js";
-function Navigation({ selectedLanguage, setSelectedLanguage }) {
-  //setting fetch
-  const [settings, setSettings] = useState([]);
-  useEffect(() => {
-    async function FetchSettings() {
-      try {
-        const fetchDataArr = await fetchProductData({
-          sheetName: "paymentSettings",
-          dataKey: "settingFees",
-          container: "",
-        });
-        if (fetchDataArr.length === 0) return;
-        setSettings(fetchDataArr);
-      } catch (error) {
-        console.log(error);
-      }
-    }
-    FetchSettings();
-  }, []);
-
+function Navigation({ selectedLanguage, setSelectedLanguage, settings }) {
   //save selected language
   const handleLanguageChange = (language) => {
     setSelectedLanguage(language);

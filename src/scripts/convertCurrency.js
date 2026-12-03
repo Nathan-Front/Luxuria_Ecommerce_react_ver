@@ -44,7 +44,7 @@ export async function fetchExchangeRates() {
     return null;
   }
 }
-
+//React
 export function getExchangeRates() {
   return exchangeRates;
 }
@@ -58,7 +58,7 @@ export function convertCurrency(amount, currency, rates) {
   return amount * rate;
 }
 //For whole number with decimals format
-export function formatCurrency(amount, currency, locale) {
+/* export function formatCurrency(amount, currency, locale) {
   const parts = new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
@@ -72,6 +72,13 @@ export function formatCurrency(amount, currency, locale) {
       return part.value;
     })
     .join("");
+} */
+//React
+export function formatCurrency(amount, currency, locale) {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+  }).formatToParts(amount);
 }
 //React
 //For whole number format only
@@ -83,7 +90,7 @@ export function formatWholeCurrency(amount, currency, locale) {
     minimumFractionDigits: 0,
   }).format(amount);
 }
-export function updatePriceDisplay() {
+/* export function updatePriceDisplay() {
   const language = localStorage.getItem("language") || "en";
   const rates = getExchangeRates();
   if (!rates) {
@@ -100,4 +107,4 @@ export function updatePriceDisplay() {
     const converted = convertCurrency(originalPrice, currency, rates);
     elem.innerHTML = formatCurrency(converted, currency, locale);
   });
-}
+} */

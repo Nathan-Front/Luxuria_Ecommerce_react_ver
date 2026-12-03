@@ -1,4 +1,5 @@
 import "./indexFirstSection.css";
+
 import { useState, useEffect } from "react";
 import { fetchProductData } from "../../scripts/fetchProducts.js";
 import { languages } from "../../scripts/translation.js";
@@ -13,7 +14,6 @@ function IndexFirstSection({ selectedLanguage }) {
           container: "",
         });
         setFetchHero(fetchDataArr || []);
-        console.log("language", selectedLanguage);
       } catch (error) {
         console.log(error);
       }
@@ -29,17 +29,21 @@ function IndexFirstSection({ selectedLanguage }) {
             ? fetchHero[0]?.subTitle
             : fetchHero[1]?.subTitle}
         </span>
-        <h2>
+        <h2
+          className={
+            selectedLanguage === "en"
+              ? "index-main-title"
+              : "index-main-title-ja"
+          }
+        >
           {selectedLanguage === "en"
             ? fetchHero[0]?.mainTitle
             : fetchHero[1]?.mainTitle}
         </h2>
         <p className="hero-text">
-          {selectedLanguage === "en"
-            ? fetchHero[0]?.heroText
-            : fetchHero[1]?.heroText}
+          {selectedLanguage === "en" ? fetchHero[0]?.text : fetchHero[1]?.text}
         </p>
-        <button type="button" className="cta-btn" data-i18n="indexShopNow">
+        <button type="button" className="cta-btn">
           {languages[selectedLanguage].indexShopNow}
         </button>
         {fetchHero[0]?.heroImg && (
