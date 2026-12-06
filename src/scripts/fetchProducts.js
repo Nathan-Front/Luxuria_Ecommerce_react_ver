@@ -1,7 +1,7 @@
 import { setSectionLoading } from "./loadingSpinner.js";
 import { showSectionError } from "./fetchDataError.js";
 import { fetchSpecificSheet } from "./fetchApps.js";
-import { languages } from "./translation.js";
+
 export async function fetchProductData({
   sheetName,
   dataKey,
@@ -10,7 +10,7 @@ export async function fetchProductData({
 }) {
   try {
     setSectionLoading(container, true);
-    retrieveDataMessage(container);
+    // retrieveDataMessage(container);
     const data = await fetchSpecificSheet(sheetName, dataKey, null, params);
     return data;
   } catch (error) {
@@ -22,7 +22,7 @@ export async function fetchProductData({
   }
 }
 
-function retrieveDataMessage(container) {
+/* function retrieveDataMessage(container) {
   const changeLanguage = localStorage.getItem("language") || "en";
   const mainDiv = document.createElement("div");
   mainDiv.classList = "product-loading";
@@ -36,4 +36,4 @@ function retrieveDataMessage(container) {
     }</p>
   `;
   container.prepend(mainDiv);
-}
+} */

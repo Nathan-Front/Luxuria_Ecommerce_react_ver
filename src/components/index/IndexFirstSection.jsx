@@ -4,13 +4,17 @@ import { useState, useEffect } from "react";
 import { fetchProductData } from "../../scripts/fetchProducts.js";
 import { languages } from "../../scripts/translation.js";
 import Loaders from "../../util/loaders.jsx";
+import LoadersError from "../../util/loadersError.jsx";
 function IndexFirstSection({ selectedLanguage }) {
   const [fetchHero, setFetchHero] = useState([]);
   const [loader, setLoader] = useState(true);
+  const [loaderError, setLoaderError] = useState(false);
   useEffect(() => {
     async function fetchHeroCont() {
       setLoader(true);
       try {
+        //for testing error
+        //throw new Error("Testing error component");
         const fetchDataArr = await fetchProductData({
           sheetName: "hero",
           dataKey: "heroContent",
@@ -20,6 +24,7 @@ function IndexFirstSection({ selectedLanguage }) {
         setLoader(false);
       } catch (error) {
         console.log(error);
+        setLoaderError(true);
       } finally {
         setLoader(false);
       }
@@ -31,7 +36,8 @@ function IndexFirstSection({ selectedLanguage }) {
     <>
       <section className="index-first-sect">
         {loader && <Loaders />}
-        {!loader && (
+        {loaderError && <LoadersError selectedLanguage={selectedLanguage} />}
+        {!loader && !loaderError && (
           <>
             <span>
               {selectedLanguage === "en"

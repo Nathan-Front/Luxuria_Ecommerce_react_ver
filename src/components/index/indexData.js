@@ -10,6 +10,7 @@ import { fetchProductData } from "../../script/fetchProducts.js";
 import { GOOGLE_APPS_SCRIPT_URL } from "../../script/index.js";
 
 //let fetchDataArr = [];
+/* 
 export async function fetchHeroContent() {
   const container = document.querySelector(".index-first-sect");
   const fetchDataArr = await fetchProductData({
@@ -44,9 +45,9 @@ function renderHero(heroContent) {
     heroImg.src = `./images/index/firstSection/${heroContent[1].heroImg}.webp`;
     heroImg.alt = heroContent[1].heroImgAlt;
   }
-}
+} */
 
-export async function fetchIndexFilterContent() {
+/* export async function fetchIndexFilterContent() {
   const container = document.querySelector(".index-second-sect");
   const fetchDataArr = await fetchProductData({
     sheetName: "indexFilter",
@@ -55,9 +56,9 @@ export async function fetchIndexFilterContent() {
   });
   if (fetchDataArr.length === 0) return;
   renderIndexFilter(fetchDataArr);
-}
+} */
 //get settings for reference, like currency and language
-export function renderSecondUpperContent(settingFees) {
+/* export function renderSecondUpperContent(settingFees) {
   const changeLanguage = localStorage.getItem("language") || "en";
   const freeShippingPrice = document.querySelector(".shipping-free-text");
   if (!freeShippingPrice) return;
@@ -71,8 +72,8 @@ export function renderSecondUpperContent(settingFees) {
     `;
   }
   updatePriceDisplay();
-}
-function renderIndexFilter(filterContent) {
+} */
+/* function renderIndexFilter(filterContent) {
   const changeLanguage = localStorage.getItem("language") || "en";
   const filterContainer = document.querySelector(".second-sect-lower");
   filterContent.map((item) => {
@@ -86,9 +87,9 @@ function renderIndexFilter(filterContent) {
     `;
     filterContainer.append(li);
   });
-}
+} */
 
-export async function fetchIndexNewArrivals() {
+/* export async function fetchIndexNewArrivals() {
   const container = document.querySelector(".index-third-sect");
   const fetchDataArr = await fetchProductData({
     sheetName: "shop-articles",
@@ -97,8 +98,8 @@ export async function fetchIndexNewArrivals() {
   });
   if (fetchDataArr.length === 0) return;
   renderNewArrivals(fetchDataArr);
-}
-
+} */
+/* 
 export function renderNewArrivals(newArrivals) {
   const changeLanguage = localStorage.getItem("language") || "en";
   const newArrivalContainer = document.querySelector(".new-product-list");
@@ -143,7 +144,7 @@ export function renderNewArrivals(newArrivals) {
   restoreLikedProducts();
   productLikeToggle();
   //updatePriceDisplay();
-}
+} */
 
 function productLikeToggle() {
   const heartBtn = document.querySelectorAll(".liked-product");

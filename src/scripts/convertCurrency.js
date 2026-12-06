@@ -50,6 +50,7 @@ export function getExchangeRates() {
 }
 //React
 export function convertCurrency(amount, currency, rates) {
+  if (!rates) return amount;
   const rate = rates[currency];
   if (rate === undefined) {
     throw new Error(`Exchange rate for ${currency} not found`);

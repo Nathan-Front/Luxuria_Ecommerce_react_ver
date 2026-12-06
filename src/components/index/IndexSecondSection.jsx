@@ -5,13 +5,16 @@ import { fetchProductData } from "../../scripts/fetchProducts.js";
 import { languages } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
 import Loaders from "../../util/loaders.jsx";
+import LoadersError from "../../util/loadersError.jsx";
 function IndexSecondSection({ selectedLanguage, settings }) {
   const [fetchFilters, setFetchFilters] = useState([]);
   const [loader, setLoader] = useState(true);
+  const [loaderError, setLoaderError] = useState(false);
   useEffect(() => {
     async function fetchFiltersCont() {
       setLoader(true);
       try {
+        //throw new Error("Testing error component");
         const fetchDataArr = await fetchProductData({
           sheetName: "indexFilter",
           dataKey: "indexFilters",
@@ -21,6 +24,7 @@ function IndexSecondSection({ selectedLanguage, settings }) {
         setLoader(false);
       } catch (error) {
         console.log(error);
+        setLoaderError(true);
       } finally {
         setLoader(false);
       }
@@ -31,7 +35,8 @@ function IndexSecondSection({ selectedLanguage, settings }) {
     <>
       <section className="index-second-sect">
         {loader && <Loaders />}
-        {!loader && (
+        {loaderError && <LoadersError selectedLanguage={selectedLanguage} />}
+        {!loader && !loaderError && (
           <>
             <ul className="second-sect-upper">
               <li>
