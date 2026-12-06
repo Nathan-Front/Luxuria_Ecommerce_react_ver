@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { fetchProductData } from "../../scripts/fetchProducts.js";
 import {
   formatCurrency,
-  getExchangeRates,
   convertCurrency,
   initializeCurrency,
 } from "../../scripts/convertCurrency.js";
@@ -50,6 +49,22 @@ function IndexThirdSection({ selectedLanguage }) {
     fetchRates();
   }, []);
 
+  const [likedProducts, setLikedProducts] = useState(() => {
+    return JSON.parse(localStorage.getItem("likedProducts")) || [];
+  });
+  function loadLikedProducts(productId) {
+    setLikedProducts((prevLiked) => {
+      let updatedLiked;
+      if (prevLiked.includes(productId)) {
+        updatedLiked = prevLiked.filter((id) => id !== productId); //remove if already liked
+      } else {
+        updatedLiked = [...prevLiked, productId]; //add if not already liked
+      }
+
+      localStorage.setItem("likedProducts", JSON.stringify(updatedLiked));
+      return updatedLiked; //need to return the new state of array
+    });
+  }
   return (
     <>
       <section className="index-third-sect">
@@ -61,9 +76,14 @@ function IndexThirdSection({ selectedLanguage }) {
               <li key={item.No}>
                 <div className="heart-cont">
                   <img
-                    src="./images/nav/heart-svgrepo-com.svg"
+                    src={
+                      likedProducts.includes(item.No)
+                        ? "./images/index/thirdSection/heart-alt-svgrepo-com.svg"
+                        : "./images/nav/heart-svgrepo-com.svg"
+                    }
                     alt="heart-icon"
                     className="liked-product"
+                    onClick={() => loadLikedProducts(item.No)}
                   />
                 </div>
                 <div className="product-image-cont">
