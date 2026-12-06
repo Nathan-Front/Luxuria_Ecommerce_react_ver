@@ -8,11 +8,16 @@ import {
   initializeCurrency,
 } from "../../scripts/convertCurrency.js";
 import { languages } from "../../scripts/translation.js";
+import Loaders from "../../util/loaders.jsx";
+import LoadersError from "../../util/loadersError.jsx";
 function IndexThirdSection({ selectedLanguage }) {
   const [newArrivals, setNewArrivals] = useState([]);
+  const [loader, setLoader] = useState(true);
+  const [loaderError, setLoaderError] = useState(false);
   useEffect(() => {
     async function fetchNewArrivals() {
       try {
+        setLoader(true);
         const fetchDataArr = await fetchProductData({
           sheetName: "shop-articles",
           dataKey: "products",
@@ -24,6 +29,9 @@ function IndexThirdSection({ selectedLanguage }) {
         setNewArrivals(newProducts);
       } catch (error) {
         console.log("Error fetching new arrivals:", error);
+        setLoaderError(true);
+      } finally {
+        setLoader(false);
       }
     }
     fetchNewArrivals();
@@ -70,6 +78,8 @@ function IndexThirdSection({ selectedLanguage }) {
       <section className="index-third-sect">
         <h3>{languages[selectedLanguage]?.newArrivals}</h3>
         <Link to="./shop.html">{languages[selectedLanguage]?.viewAll}</Link>
+        {loader && <Loaders />}
+        {loaderError && <LoadersError selectedLanguage={selectedLanguage} />}
         <ul className="new-product-list">
           {newArrivals.length > 0 &&
             newArrivals.map((item) => (
