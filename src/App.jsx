@@ -1,4 +1,5 @@
 import Navigation from "./components/navigation/Navigation.jsx";
+import Footer from "./components/footer/Footer.jsx";
 import Home from "./components/index/Home.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -43,6 +44,7 @@ function App() {
             }
           ></Route>
         </Routes>
+        <Footer selectedLanguage={selectedLanguage} />
       </HashRouter>
     </>
   );
