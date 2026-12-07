@@ -6,7 +6,12 @@ import {
   initializeCurrency,
   formatWholeCurrency,
 } from "../../scripts/convertCurrency.js";
-function Navigation({ selectedLanguage, setSelectedLanguage, settings }) {
+function Navigation({
+  selectedLanguage,
+  setSelectedLanguage,
+  settings,
+  loginHandler,
+}) {
   //save selected language
   const handleLanguageChange = (language) => {
     setSelectedLanguage(language);
@@ -33,6 +38,7 @@ function Navigation({ selectedLanguage, setSelectedLanguage, settings }) {
       : Number(settings[0].difference);
     return formatWholeCurrency(Number(displayPrice), currency, rates);
   }, [selectedLanguage, settings, rates]);
+
   return (
     <>
       <nav>
@@ -143,7 +149,11 @@ function Navigation({ selectedLanguage, setSelectedLanguage, settings }) {
               </button>
             </div>
             <div className="user-con">
-              <button type="button" className="user-icon-btn">
+              <button
+                type="button"
+                className="user-icon-btn"
+                onClick={loginHandler}
+              >
                 <img
                   src="./images/nav/user-svgrepo-com.svg"
                   alt="user-icon"

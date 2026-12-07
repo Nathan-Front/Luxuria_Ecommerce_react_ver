@@ -1,5 +1,6 @@
 import Navigation from "./components/navigation/Navigation.jsx";
 import Footer from "./components/footer/Footer.jsx";
+import ModalBackground from "./util/modalBackground.jsx";
 import Home from "./components/index/Home.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -28,6 +29,10 @@ function App() {
     FetchSettings();
   }, []);
 
+  const [loginModal, setLoginModal] = useState(false);
+  const loginHandler = () => {
+    setLoginModal(true);
+  };
   return (
     <>
       <HashRouter>
@@ -35,6 +40,12 @@ function App() {
           selectedLanguage={selectedLanguage}
           setSelectedLanguage={setSelectedLanguage}
           settings={settings}
+          loginHandler={loginHandler}
+        />
+        <ModalBackground
+          loginModal={loginModal}
+          closeLogin={() => setLoginModal(false)}
+          selectedLanguage={selectedLanguage}
         />
         <Routes>
           <Route
