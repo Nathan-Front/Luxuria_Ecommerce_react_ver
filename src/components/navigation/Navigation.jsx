@@ -11,6 +11,7 @@ function Navigation({
   setSelectedLanguage,
   settings,
   loginHandler,
+  loggedUser,
 }) {
   //save selected language
   const handleLanguageChange = (language) => {
@@ -155,7 +156,7 @@ function Navigation({
                 onClick={loginHandler}
               >
                 <img
-                  src="./images/nav/user-svgrepo-com.svg"
+                  src={loggedUser || "./images/nav/user-svgrepo-com.svg"}
                   alt="user-icon"
                   className="nav-user-icon"
                 />

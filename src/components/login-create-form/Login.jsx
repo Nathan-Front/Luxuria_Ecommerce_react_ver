@@ -1,32 +1,120 @@
 import "./login.css";
 import { languages } from "../../scripts/translation.js";
-function Login({ loginModal, closeLogin, selectedLanguage }) {
+import { GOOGLE_APPS_SCRIPT_URL } from "../../scripts/index.js";
+import { validateEmail } from "../../scripts/emailValidator.js";
+import { useState } from "react";
+function Login({
+  activeModal,
+  setActiveModal,
+  closeModalHandler,
+  selectedLanguage,
+  setLoggedUser,
+  setLoggedIn,
+}) {
+  const [email, setEmail] = useState(() => {
+    const savedEmail = localStorage.getItem("rememberUserName");
+    return savedEmail ? JSON.parse(savedEmail) : "";
+  });
+  const [password, setPassword] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [errorBorder, setErrorBorder] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+  async function loginHandler(e) {
+    e.preventDefault();
+    if (honeypot !== "") {
+      return;
+    }
+    if (email === "" || password === "") {
+      alert(`${languages[selectedLanguage]?.inputFieldMessage}`);
+      return;
+    }
+    const isValidEmail = validateEmail(email);
+    if (!isValidEmail) {
+      setErrorBorder("error");
+      return;
+    }
+    const params = {
+      formType: "login",
+      email: email,
+      password: password,
+    };
+    try {
+      const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(params),
+      });
+      const result = await response.json();
+      console.log("fetch result", result);
+      if (!result.success) {
+        alert(result.message);
+        return;
+      }
+      const paramReturn = {
+        userID: result.user.userID,
+        firstName: result.user.firstName,
+        lastName: result.user.lastName,
+        email: result.user.email,
+        avatar: result.user.avatar,
+        loggedIn: true,
+      };
+      if (rememberMe) {
+        localStorage.setItem(
+          "rememberUserName",
+          JSON.stringify(result.user.email),
+        );
+      } else {
+        localStorage.removeItem("rememberUserName");
+      }
+      const loggedUserIcon = "./images/nav/user-logged-in.svg";
+      localStorage.setItem("savedUser", JSON.stringify(loggedUserIcon));
+      localStorage.setItem("loggedIn", JSON.stringify(paramReturn));
+      setLoggedIn(paramReturn);
+      setLoggedUser(loggedUserIcon);
+      setActiveModal(null);
+    } catch (error) {
+      console.log("failed to fetch user", error);
+    }
+  }
   return (
     <>
-      <div className={`login-overlay${loginModal ? " loginForm" : ""}`}>
+      <div className={`login-overlay${activeModal ? " loginForm" : ""}`}>
         <div className="login-modal">
-          <button className="close-login" type="button" onClick={closeLogin}>
+          <button
+            className="close-login"
+            type="button"
+            onClick={closeModalHandler}
+          >
             ×
           </button>
 
           <h2>{languages[selectedLanguage].loginTitle}</h2>
           <p>{languages[selectedLanguage].loginTitleText}</p>
-          <form className="login-form">
+          <form className="login-form" onSubmit={loginHandler}>
             <input
               type="email"
               placeholder={languages[selectedLanguage].emailPlaceholder}
-              autocomplete="email"
+              autoComplete="email"
               id="email-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={errorBorder ? errorBorder : ""}
             />
             <input
               type="password"
               placeholder={languages[selectedLanguage].passwordPlaceholder}
               id="password-input"
-              autocomplete="current-password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
 
             <div>
-              <input type="checkbox" value="lsRememberMe" id="rememberMe" />
+              <input
+                type="checkbox"
+                value="lsRememberMe"
+                id="rememberMe"
+                onChange={(e) => setRememberMe(e.target.checked)}
+              />
               <label for="rememberMe">
                 {languages[selectedLanguage].loginRememberMe}
               </label>
@@ -37,6 +125,9 @@ function Login({ loginModal, closeLogin, selectedLanguage }) {
               name="website"
               className="login_honeypot"
               placeholder="Leave this field empty"
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
             />
             <button type="submit" className="login-btn">
               {languages[selectedLanguage]?.loginLoginBtn}

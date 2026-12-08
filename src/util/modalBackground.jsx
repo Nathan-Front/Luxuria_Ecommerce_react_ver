@@ -1,9 +1,20 @@
 import Login from "../components/login-create-form/Login.jsx";
+import UserWindow from "../components/login-create-form/UserWindow.jsx";
+import LogoutModal from "../components/login-create-form/LogoutModal.jsx";
 import { useEffect } from "react";
-function ModalBackground({ loginModal, closeLogin, selectedLanguage }) {
+function ModalBackground({
+  activeModal,
+  setActiveModal,
+  selectedLanguage,
+  setLoggedUser,
+  setLoggedIn,
+  closeModalHandler,
+  logoutModalHandler,
+  logoutHandler,
+}) {
   // Prevent background scrolling when modal is open
   useEffect(() => {
-    if (loginModal) {
+    if (activeModal) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -12,20 +23,32 @@ function ModalBackground({ loginModal, closeLogin, selectedLanguage }) {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [loginModal]);
+  }, [activeModal]);
   return (
     <>
       <div
         id="auth-modals"
-        className={`auth-overlay${loginModal ? " authOpen" : ""}`}
+        className={`auth-overlay${activeModal ? " authOpen" : ""}`}
       >
-        {loginModal && (
-          <Login
-            loginModal={loginModal}
-            closeLogin={closeLogin}
-            selectedLanguage={selectedLanguage}
-          />
-        )}
+        <Login
+          activeModal={activeModal === "login-modal"}
+          setActiveModal={setActiveModal}
+          closeModalHandler={closeModalHandler}
+          selectedLanguage={selectedLanguage}
+          setLoggedUser={setLoggedUser}
+          setLoggedIn={setLoggedIn}
+        />
+        <UserWindow
+          activeModal={activeModal === "user-window"}
+          closeModalHandler={closeModalHandler}
+          selectedLanguage={selectedLanguage}
+          logoutModalHandler={logoutModalHandler}
+        />
+        <LogoutModal
+          selectedLanguage={selectedLanguage}
+          activeModal={activeModal === "logout-modal"}
+          logoutHandler={logoutHandler}
+        />
       </div>
     </>
   );

@@ -29,9 +29,41 @@ function App() {
     FetchSettings();
   }, []);
 
-  const [loginModal, setLoginModal] = useState(false);
+  //retrieve logged in user
+  const [loggedIn, setLoggedIn] = useState(
+    JSON.parse(localStorage.getItem("loggedIn")),
+  );
+
+  //open active clicked modal
+  const [activeModal, setActiveModal] = useState(null);
   const loginHandler = () => {
-    setLoginModal(true);
+    if (!loggedIn || !loggedIn.loggedIn) {
+      setActiveModal("login-modal");
+    } else {
+      setActiveModal("user-window");
+    }
+  };
+
+  //for user icon color change when logged in
+  const [loggedUser, setLoggedUser] = useState(() =>
+    JSON.parse(localStorage.getItem("savedUser")),
+  );
+
+  //close active modal
+  const closeModalHandler = () => {
+    setActiveModal(null);
+  };
+
+  //logout modal handler
+  const logoutModalHandler = () => {
+    setActiveModal("logout-modal");
+  };
+  //logout handler
+  const logoutHandler = () => {
+    setActiveModal(null);
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("savedUser");
+    setLoggedUser("./images/nav/user-svgrepo-com.svg");
   };
   return (
     <>
@@ -40,12 +72,19 @@ function App() {
           selectedLanguage={selectedLanguage}
           setSelectedLanguage={setSelectedLanguage}
           settings={settings}
+          setLoggedIn={setLoggedIn}
           loginHandler={loginHandler}
+          loggedUser={loggedUser}
         />
         <ModalBackground
-          loginModal={loginModal}
-          closeLogin={() => setLoginModal(false)}
+          activeModal={activeModal}
+          setActiveModal={setActiveModal}
           selectedLanguage={selectedLanguage}
+          setLoggedUser={setLoggedUser}
+          setLoggedIn={setLoggedIn}
+          closeModalHandler={closeModalHandler}
+          logoutModalHandler={logoutModalHandler}
+          logoutHandler={logoutHandler}
         />
         <Routes>
           <Route

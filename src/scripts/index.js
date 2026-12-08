@@ -413,16 +413,16 @@ function goToCartSummary() {
 }
 
 //show/hide login form
-function showLoginForm() {
+/* function showLoginForm() {
   const loginForm = document.querySelector(".login-overlay");
   loginForm.classList.add("loginForm");
-}
-function hideLoginForm() {
+} */
+/* function hideLoginForm() {
   const loginForm = document.querySelector(".login-overlay");
   loginForm.classList.remove("loginForm");
-}
+} */
 //login form
-function displayLoginForm() {
+/* function displayLoginForm() {
   const userBtn = document.querySelectorAll(".user-icon-btn");
   userBtn.forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -445,7 +445,7 @@ function displayLoginForm() {
   });
   openCreateAccountModal();
   loginHandler();
-}
+} */
 
 function loginHandler() {
   const form = document.querySelector(".login-form");
