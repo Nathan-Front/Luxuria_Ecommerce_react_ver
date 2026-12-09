@@ -54,6 +54,11 @@ function App() {
     setActiveModal(null);
   };
 
+  //create account modal
+  const createAccountModalHandler = () => {
+    setActiveModal("create-account-modal");
+  };
+
   //logout modal handler
   const logoutModalHandler = () => {
     setActiveModal("logout-modal");
@@ -64,6 +69,9 @@ function App() {
     localStorage.removeItem("loggedIn");
     localStorage.removeItem("savedUser");
     setLoggedUser("./images/nav/user-svgrepo-com.svg");
+  };
+  const cancelLogoutHandler = () => {
+    setActiveModal(null);
   };
   return (
     <>
@@ -82,9 +90,11 @@ function App() {
           selectedLanguage={selectedLanguage}
           setLoggedUser={setLoggedUser}
           setLoggedIn={setLoggedIn}
+          createAccountModalHandler={createAccountModalHandler}
           closeModalHandler={closeModalHandler}
           logoutModalHandler={logoutModalHandler}
           logoutHandler={logoutHandler}
+          cancelLogoutHandler={cancelLogoutHandler}
         />
         <Routes>
           <Route

@@ -10,6 +10,7 @@ function Login({
   selectedLanguage,
   setLoggedUser,
   setLoggedIn,
+  createAccountModalHandler,
 }) {
   const [email, setEmail] = useState(() => {
     const savedEmail = localStorage.getItem("rememberUserName");
@@ -148,7 +149,11 @@ function Login({
           <p className="to-create-acnt">
             <span>{languages[selectedLanguage]?.loginNoAccount}</span>
 
-            <button type="button" className="create-account-btn">
+            <button
+              type="button"
+              className="create-account-btn"
+              onClick={createAccountModalHandler}
+            >
               {languages[selectedLanguage]?.loginCreateAcc}
             </button>
           </p>

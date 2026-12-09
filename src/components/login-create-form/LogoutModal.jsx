@@ -1,6 +1,11 @@
 import "./logoutModal.css";
 import { languages } from "../../scripts/translation";
-function LogoutModal({ selectedLanguage, activeModal, logoutHandler }) {
+function LogoutModal({
+  selectedLanguage,
+  activeModal,
+  logoutHandler,
+  cancelLogoutHandler,
+}) {
   return (
     <>
       <div className={`logout-modal${activeModal ? " logoutModal" : ""}`}>
@@ -8,9 +13,13 @@ function LogoutModal({ selectedLanguage, activeModal, logoutHandler }) {
           src="./images/login-create/logout-svgrepo-com.svg"
           alt="logout-icon"
         />
-        <p data-i18n="userLogoutText"></p>
+        <p>{languages[selectedLanguage]?.userLogoutText}</p>
         <div>
-          <button type="button" className="cancel-logout">
+          <button
+            type="button"
+            className="cancel-logout"
+            onClick={cancelLogoutHandler}
+          >
             {languages[selectedLanguage]?.userLogoutCancel}
           </button>
           <button
