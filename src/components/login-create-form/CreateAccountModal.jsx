@@ -1,10 +1,10 @@
 import "./createAccount.css";
 import { languages } from "../../scripts/translation";
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { validateEmail } from "../../scripts/emailValidator";
 import { GOOGLE_APPS_SCRIPT_URL } from "../../scripts";
-import Loaders from "../../util/loaders";
-import LoadersError from "../../util/loadersError";
+
 function CreateAccountModal({
   activeModal,
   setActiveModal,
@@ -14,12 +14,13 @@ function CreateAccountModal({
   //processing message
   const [processing, setProcessing] = useState(false);
   //params
-  const [formData, setFormData] = useState({
+  const initialFormData = {
     firstName: "",
     familyName: "",
     email: "",
     password: "",
-  });
+  };
+  const [formData, setFormData] = useState(initialFormData);
 
   //input handler
   const inputHandler = (e) => {
@@ -89,6 +90,8 @@ function CreateAccountModal({
         lastSent.current = now;
         alert(result.message);
         setActiveModal("login-modal");
+        setFormData(initialFormData);
+        setIsEULA(false);
       }
     } catch (error) {
       console.log("Creating account error", error);
@@ -191,13 +194,13 @@ function CreateAccountModal({
               </label>
               <p>
                 <span>{languages[selectedLanguage]?.createAccountAgree}</span>
-                <a href="#">
+                <Link to="#">
                   {languages[selectedLanguage]?.createAccountTerms}
-                </a>
+                </Link>
                 <span>{languages[selectedLanguage]?.createAccountAnd}</span>
-                <a href="#">
+                <Link to="#">
                   {languages[selectedLanguage]?.createAccountPolicy}
-                </a>
+                </Link>
               </p>
             </div>
             <button

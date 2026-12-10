@@ -12,6 +12,7 @@ function Login({
   setLoggedIn,
   createAccountModalHandler,
 }) {
+  const [logging, setLogging] = useState(false);
   const [email, setEmail] = useState(() => {
     const savedEmail = localStorage.getItem("rememberUserName");
     return savedEmail ? JSON.parse(savedEmail) : "";
@@ -40,12 +41,12 @@ function Login({
       password: password,
     };
     try {
+      setLogging(true);
       const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
         method: "POST",
         body: JSON.stringify(params),
       });
       const result = await response.json();
-      console.log("fetch result", result);
       if (!result.success) {
         alert(result.message);
         return;
@@ -72,6 +73,9 @@ function Login({
       setLoggedIn(paramReturn);
       setLoggedUser(loggedUserIcon);
       setActiveModal(null);
+      setLogging(false);
+      setEmail("");
+      setPassword("");
     } catch (error) {
       console.log("failed to fetch user", error);
     }
@@ -131,7 +135,9 @@ function Login({
               onChange={(e) => setHoneypot(e.target.value)}
             />
             <button type="submit" className="login-btn">
-              {languages[selectedLanguage]?.loginLoginBtn}
+              {logging
+                ? languages[selectedLanguage]?.processing
+                : languages[selectedLanguage]?.loginLoginBtn}
             </button>
           </form>
         </div>

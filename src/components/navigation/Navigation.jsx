@@ -12,6 +12,8 @@ function Navigation({
   settings,
   loginHandler,
   loggedUser,
+  likedListModalHandler,
+  fetchLike,
 }) {
   //save selected language
   const handleLanguageChange = (language) => {
@@ -135,12 +137,16 @@ function Navigation({
               </button>
             </form>
             <div className="heart-con">
-              <button type="button" className="show-liked-items">
+              <button
+                type="button"
+                className="show-liked-items"
+                onClick={likedListModalHandler}
+              >
                 <img
                   src="./images/nav/heart-svgrepo-com.svg"
                   alt="heart-icon"
                 />
-                <span className="likes-cnt"></span>
+                <span className="likes-cnt">{fetchLike?.length}</span>
               </button>
             </div>
             <div className="cart-con">

@@ -1,7 +1,6 @@
 import "./indexThirdSection.css";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { fetchProductData } from "../../scripts/fetchProducts.js";
 import {
   formatCurrency,
   convertCurrency,
@@ -10,34 +9,13 @@ import {
 import { languages } from "../../scripts/translation.js";
 import Loaders from "../../util/loaders.jsx";
 import LoadersError from "../../util/loadersError.jsx";
-function IndexThirdSection({ selectedLanguage }) {
-  const [newArrivals, setNewArrivals] = useState([]);
-  const [loader, setLoader] = useState(true);
-  const [loaderError, setLoaderError] = useState(false);
-  useEffect(() => {
-    async function fetchNewArrivals() {
-      try {
-        setLoader(true);
-        const fetchDataArr = await fetchProductData({
-          sheetName: "shop-articles",
-          dataKey: "products",
-          container: "",
-        });
-        const newProducts = fetchDataArr
-          .filter((item) => item.condition === "new")
-          .reverse();
-        setNewArrivals(newProducts);
-      } catch (error) {
-        console.log("Error fetching new arrivals:", error);
-        setLoaderError(true);
-      } finally {
-        setLoader(false);
-      }
-    }
-    fetchNewArrivals();
-  }, []);
+function IndexThirdSection({
+  selectedLanguage,
+  newArrivals,
+  loader,
+  loaderError,
+}) {
   const [checkRates, setCheckRates] = useState(null);
-
   const currency = selectedLanguage === "ja" ? "JPY" : "USD";
   const locale = selectedLanguage === "ja" ? "ja-JP" : "en-US";
 
@@ -73,6 +51,7 @@ function IndexThirdSection({ selectedLanguage }) {
       return updatedLiked; //need to return the new state of array
     });
   }
+
   return (
     <>
       <section className="index-third-sect">

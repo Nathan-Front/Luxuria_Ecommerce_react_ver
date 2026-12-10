@@ -2,6 +2,7 @@ import "./userWindow.css";
 import { languages } from "../../scripts/translation";
 function UserWindow({
   activeModal,
+  loggedIn,
   closeModalHandler,
   selectedLanguage,
   logoutModalHandler,
@@ -35,8 +36,8 @@ function UserWindow({
             <input type="file" id="avatarUpload" accept="image/*" />
           </div>
           <div>
-            <span className="user-name"></span>
-            <span className="user-email"></span>
+            <span className="user-name">{`${loggedIn?.lastName}, ${loggedIn?.firstName}`}</span>
+            <span className="user-email">{loggedIn?.email}</span>
           </div>
         </div>
         <ul className="settings-opt">

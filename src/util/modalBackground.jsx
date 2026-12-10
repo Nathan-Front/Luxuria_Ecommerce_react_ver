@@ -2,18 +2,22 @@ import Login from "../components/login-create-form/Login.jsx";
 import CreateAccountModal from "../components/login-create-form/CreateAccountModal.jsx";
 import UserWindow from "../components/login-create-form/UserWindow.jsx";
 import LogoutModal from "../components/login-create-form/LogoutModal.jsx";
+import LikedModal from "../components/navigation/LikedModal.jsx";
 import { useEffect } from "react";
 function ModalBackground({
   activeModal,
   setActiveModal,
   selectedLanguage,
   setLoggedUser,
+  loggedIn,
   setLoggedIn,
   createAccountModalHandler,
   closeModalHandler,
   logoutModalHandler,
   logoutHandler,
   cancelLogoutHandler,
+  fetchLike,
+  products,
 }) {
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -50,6 +54,7 @@ function ModalBackground({
         />
         <UserWindow
           activeModal={activeModal === "user-window"}
+          loggedIn={loggedIn}
           closeModalHandler={closeModalHandler}
           selectedLanguage={selectedLanguage}
           logoutModalHandler={logoutModalHandler}
@@ -59,6 +64,13 @@ function ModalBackground({
           activeModal={activeModal === "logout-modal"}
           logoutHandler={logoutHandler}
           cancelLogoutHandler={cancelLogoutHandler}
+        />
+        <LikedModal
+          selectedLanguage={selectedLanguage}
+          activeModal={activeModal === "liked-list-modal"}
+          closeModalHandler={closeModalHandler}
+          fetchLike={fetchLike}
+          products={products}
         />
       </div>
     </>
