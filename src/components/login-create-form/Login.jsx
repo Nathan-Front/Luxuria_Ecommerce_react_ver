@@ -20,7 +20,16 @@ function Login({
   const [password, setPassword] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [errorBorder, setErrorBorder] = useState("");
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(
+    localStorage.getItem("rememberMe") === "true",
+  );
+  const resetLoginForm = () => {
+    const savedEmail = localStorage.getItem("rememberUserName");
+    setEmail(savedEmail ? JSON.parse(savedEmail) : "");
+    setPassword("");
+    setErrorBorder("");
+    setHoneypot("");
+  };
   async function loginHandler(e) {
     e.preventDefault();
     if (honeypot !== "") {
@@ -64,9 +73,8 @@ function Login({
           "rememberUserName",
           JSON.stringify(result.user.email),
         );
-      } else {
-        localStorage.removeItem("rememberUserName");
       }
+
       const loggedUserIcon = "./images/nav/user-logged-in.svg";
       localStorage.setItem("savedUser", JSON.stringify(loggedUserIcon));
       localStorage.setItem("loggedIn", JSON.stringify(paramReturn));
@@ -74,8 +82,8 @@ function Login({
       setLoggedUser(loggedUserIcon);
       setActiveModal(null);
       setLogging(false);
-      setEmail("");
-      setPassword("");
+
+      resetLoginForm();
     } catch (error) {
       console.log("failed to fetch user", error);
     }

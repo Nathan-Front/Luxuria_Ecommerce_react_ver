@@ -8,8 +8,9 @@ function Home({
   newArrivals,
   loader,
   loaderError,
-  likedList,
-  loggedIn,
+  likedProducts,
+  addToLikedHandler,
+  likedLoading,
 }) {
   return (
     <>
@@ -23,8 +24,9 @@ function Home({
         newArrivals={newArrivals}
         loader={loader}
         loaderError={loaderError}
-        likedList={likedList}
-        loggedIn={loggedIn}
+        likedProducts={likedProducts}
+        addToLikedHandler={addToLikedHandler}
+        likedLoading={likedLoading}
       />
       <IndexFourthSection selectedLanguage={selectedLanguage} />
     </>

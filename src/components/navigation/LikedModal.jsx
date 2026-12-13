@@ -5,13 +5,15 @@ function LikedModal({
   selectedLanguage,
   activeModal,
   closeModalHandler,
-  fetchLike,
+  likedProducts,
   products,
 }) {
   const likedItems = products.filter((product) =>
-    fetchLike.includes(String(product.No)),
+    likedProducts.includes(String(product.No)),
   );
-  console.log(likedItems);
+  /* const likedItems = products.filter((product) =>
+    (Array.isArray(fetchLike) ? fetchLike : []).includes(String(product.No)),
+  ); */
   return (
     <>
       <aside className={`liked-modal${activeModal ? " openLikedModal" : ""}`}>
@@ -37,26 +39,26 @@ function LikedModal({
                   alt={item.articleAlt}
                   loading="lazy"
                 />
-                <span class="liked-product-title">
+                <span className="liked-product-title">
                   {selectedLanguage === "en" ? item.article : item.articleJA}
                 </span>{" "}
-                {/*<p class="liked-product-price">{selectedLanguage === "en" ? formatPrice(product.price) : formatCurrency(displayPrice, displayCurrency, displayLocale)}</p> */}
+                {/*<p className="liked-product-price">{selectedLanguage === "en" ? formatPrice(product.price) : formatCurrency(displayPrice, displayCurrency, displayLocale)}</p> */}
                 <div>
-                  <button class="liked-add-button">
+                  <button className="liked-add-button">
                     <img
                       src="./images/shop/secondSection/cart-bag.svg"
                       alt="cart"
                     />
-                    <span class="tooltip">
+                    <span className="tooltip">
                       {languages[selectedLanguage]?.likedAddToCart}
                     </span>
                   </button>
-                  <button class="liked-remove-button">
+                  <button className="liked-remove-button">
                     <img
                       src="./images/cart/secondSection/delete.svg"
                       alt="delete-button"
                     />
-                    <span class="tooltip">
+                    <span className="tooltip">
                       {languages[selectedLanguage]?.likedDeleteBtn}
                     </span>
                   </button>

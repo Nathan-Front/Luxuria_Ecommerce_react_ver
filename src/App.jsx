@@ -3,7 +3,7 @@ import Footer from "./components/footer/Footer.jsx";
 import ModalBackground from "./util/modalBackground.jsx";
 import Home from "./components/index/Home.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
 import { languages } from "./scripts/translation.js";
 import { GOOGLE_APPS_SCRIPT_URL } from "./scripts/index.js";
@@ -79,23 +79,29 @@ function App() {
   const [loggedUser, setLoggedUser] = useState(() =>
     JSON.parse(localStorage.getItem("savedUser")),
   );
-
-  //close active modal
-  const closeModalHandler = () => {
-    setActiveModal(null);
-  };
-
-  //create account modal
-  const createAccountModalHandler = () => {
-    setActiveModal("create-account-modal");
-  };
-
+  //for updating wishist
+  const updatedByClick = useRef(false);
+  //wishlist loader
+  const [likedLoading, setLikedLoading] = useState("all");
+  //fetch liked list
+  const [likedProducts, setLikedProducts] = useState(() => {
+    const savedLikes = localStorage.getItem("likedProducts");
+    return savedLikes ? JSON.parse(savedLikes) : [];
+  });
+  //update the localstorage
+  useEffect(() => {
+    localStorage.setItem("likedProducts", JSON.stringify(likedProducts));
+  }, [likedProducts]);
   //fetch liked list data
-  const [fetchLike, setFetchLikes] = useState([]);
   useEffect(() => {
     async function fetchLikes() {
+      if (!loggedIn?.userID) {
+        setLikedProducts([]);
+        setLikedLoading(null);
+        return;
+      }
       try {
-        if (!loggedIn) return [];
+        setLikedLoading("all");
         const fetchDataArr = await fetchProductData({
           sheetName: "getLikedItems",
           dataKey: "retrieveWishlist",
@@ -104,26 +110,42 @@ function App() {
             userID: loggedIn.userID,
           },
         });
-        //localStorage.setItem("likedProducts", JSON.stringify(fetchDataArr || []));
-        setFetchLikes(fetchDataArr || []);
-        //return fetchDataArr || [];
+        setLikedProducts(fetchDataArr || []);
       } catch (error) {
         console.log("failed to fetch likes", error);
         return;
+      } finally {
+        setLikedLoading(null);
       }
     }
     fetchLikes();
-  }, [loggedIn]);
+  }, [loggedIn?.userID]);
 
-  //add to liked list handlers
-  /*  const [likedProducts, setLikedProducts] = useState(
-    () => localStorage.getItem("likedProducts") || [],
-  );
-  const [likedList, setLikedList] = useState(null);
+  //add to liked list
+  const addToLikedHandler = (productId) => {
+    if (!loggedIn?.userID) {
+      alert(languages[selectedLanguage]?.mustBeloggedLikeText);
+      return;
+    }
+    updatedByClick.current = true;
+    setLikedLoading(String(productId));
+    setLikedProducts((prevLiked) => {
+      const id = String(productId);
+      return prevLiked?.includes(id)
+        ? prevLiked?.filter((item) => item !== id)
+        : [...prevLiked, id];
+    });
+  };
+
   useEffect(() => {
-    async function saveLikesHandler() {
+    if (!updatedByClick.current || !loggedIn?.userID) {
+      return;
+    }
+    async function saveToLikedListHandler() {
+      if (!loggedIn?.userID) {
+        return;
+      }
       try {
-        if (!loggedIn || !loggedIn.userID) return;
         const params = {
           formType: "liked-items",
           userID: loggedIn.userID,
@@ -145,19 +167,24 @@ function App() {
               : languages.ja.likedDeleteSuccess,
           );
         }
-        setLikedList(result);
-        return result;
       } catch (error) {
-        console.log("failed to update liked list", error);
-        return null;
+        console.log("failed to add to list", error);
+      } finally {
+        updatedByClick.current = false;
+        setLikedLoading(null);
       }
     }
-    saveLikesHandler();
-  }, []);
- */
-  //liked list modal handler
-  const likedListModalHandler = () => {
-    setActiveModal("liked-list-modal");
+    saveToLikedListHandler();
+  }, [likedProducts, loggedIn, selectedLanguage]);
+
+  //close active modal
+  const closeModalHandler = () => {
+    setActiveModal(null);
+  };
+
+  //create account modal
+  const createAccountModalHandler = () => {
+    setActiveModal("create-account-modal");
   };
   //logout modal handler
   const logoutModalHandler = () => {
@@ -170,10 +197,15 @@ function App() {
     setLoggedIn(null);
     setLoggedUser("./images/nav/user-svgrepo-com.svg");
     setActiveModal(null);
-    setFetchLikes([]);
+    //setFetchLikes([]);
+    setLikedProducts([]);
   };
   const cancelLogoutHandler = () => {
     setActiveModal(null);
+  };
+  //liked list modal handler
+  const likedListModalHandler = () => {
+    setActiveModal("liked-list-modal");
   };
   return (
     <>
@@ -186,7 +218,7 @@ function App() {
           loginHandler={loginHandler}
           loggedUser={loggedUser}
           likedListModalHandler={likedListModalHandler}
-          fetchLike={fetchLike}
+          likedProducts={likedProducts}
         />
         <ModalBackground
           activeModal={activeModal}
@@ -200,7 +232,7 @@ function App() {
           logoutModalHandler={logoutModalHandler}
           logoutHandler={logoutHandler}
           cancelLogoutHandler={cancelLogoutHandler}
-          fetchLike={fetchLike}
+          likedProducts={likedProducts}
           products={products}
         />
         <Routes>
@@ -214,7 +246,9 @@ function App() {
                 newArrivals={newArrivals}
                 loader={loader}
                 loaderError={loaderError}
-                loggedIn={loggedIn}
+                likedProducts={likedProducts}
+                addToLikedHandler={addToLikedHandler}
+                likedLoading={likedLoading}
               />
             }
           ></Route>

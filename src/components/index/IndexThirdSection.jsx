@@ -14,7 +14,11 @@ function IndexThirdSection({
   newArrivals,
   loader,
   loaderError,
+  likedProducts,
+  addToLikedHandler,
+  likedLoading,
 }) {
+  //Currency formats
   const [checkRates, setCheckRates] = useState(null);
   const currency = selectedLanguage === "ja" ? "JPY" : "USD";
   const locale = selectedLanguage === "ja" ? "ja-JP" : "en-US";
@@ -35,23 +39,6 @@ function IndexThirdSection({
     fetchRates();
   }, []);
 
-  const [likedProducts, setLikedProducts] = useState(() => {
-    return JSON.parse(localStorage.getItem("likedProducts")) || [];
-  });
-  function loadLikedProducts(productId) {
-    setLikedProducts((prevLiked) => {
-      let updatedLiked;
-      if (prevLiked.includes(productId)) {
-        updatedLiked = prevLiked.filter((id) => id !== productId); //remove if already liked
-      } else {
-        updatedLiked = [...prevLiked, productId]; //add if not already liked
-      }
-
-      localStorage.setItem("likedProducts", JSON.stringify(updatedLiked));
-      return updatedLiked; //need to return the new state of array
-    });
-  }
-
   return (
     <>
       <section className="index-third-sect">
@@ -62,17 +49,20 @@ function IndexThirdSection({
         <ul className="new-product-list">
           {newArrivals.length > 0 &&
             newArrivals.map((item) => (
-              <li key={item.No}>
+              <li
+                key={item.No}
+                className={`${likedLoading === "all" || likedLoading === String(item.No) ? "loading" : ""}`}
+              >
                 <div className="heart-cont">
                   <img
                     src={
-                      likedProducts.includes(item.No)
+                      likedProducts?.includes(String(item.No))
                         ? "./images/index/thirdSection/heart-alt-svgrepo-com.svg"
                         : "./images/nav/heart-svgrepo-com.svg"
                     }
                     alt="heart-icon"
                     className="liked-product"
-                    onClick={() => loadLikedProducts(item.No)}
+                    onClick={() => addToLikedHandler(item.No)}
                   />
                 </div>
                 <div className="product-image-cont">

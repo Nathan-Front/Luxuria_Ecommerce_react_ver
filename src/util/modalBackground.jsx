@@ -16,7 +16,8 @@ function ModalBackground({
   logoutModalHandler,
   logoutHandler,
   cancelLogoutHandler,
-  fetchLike,
+  likedProducts,
+  setFetchLikes,
   products,
 }) {
   // Prevent background scrolling when modal is open
@@ -45,6 +46,7 @@ function ModalBackground({
           setLoggedUser={setLoggedUser}
           setLoggedIn={setLoggedIn}
           createAccountModalHandler={createAccountModalHandler}
+          setFetchLikes={setFetchLikes}
         />
         <CreateAccountModal
           activeModal={activeModal === "create-account-modal"}
@@ -69,7 +71,7 @@ function ModalBackground({
           selectedLanguage={selectedLanguage}
           activeModal={activeModal === "liked-list-modal"}
           closeModalHandler={closeModalHandler}
-          fetchLike={fetchLike}
+          likedProducts={likedProducts}
           products={products}
         />
       </div>
