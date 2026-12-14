@@ -6,6 +6,7 @@ function UserWindow({
   closeModalHandler,
   selectedLanguage,
   logoutModalHandler,
+  likedListModalHandler,
 }) {
   return (
     <>
@@ -47,9 +48,12 @@ function UserWindow({
           </li>
           <li>
             <img src="./images/nav/heart-svgrepo-com.svg" alt="user-icon" />
-            <span className="wish-list-button">
+            <button
+              className="wish-list-button"
+              onClick={likedListModalHandler}
+            >
               {languages[selectedLanguage]?.userWish}
-            </span>
+            </button>
           </li>
         </ul>
         <div className="logout-container">

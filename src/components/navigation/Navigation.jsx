@@ -112,7 +112,9 @@ function Navigation({
               <Link to="/">{languages[selectedLanguage].navigationNew}</Link>
             </li>
             <li>
-              <Link to="/">{languages[selectedLanguage].navigationShop}</Link>
+              <Link to="/Shop">
+                {languages[selectedLanguage].navigationShop}
+              </Link>
             </li>
             <li>
               <Link to="/">{languages[selectedLanguage].navigationStyles}</Link>

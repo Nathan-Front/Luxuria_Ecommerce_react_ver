@@ -43,7 +43,13 @@ function LikedModal({
                   alt={item.articleAlt}
                   loading="lazy"
                 />
-                <span className="liked-product-title">
+                <span
+                  className={
+                    selectedLanguage === "en"
+                      ? "liked-product-title"
+                      : "liked-product-title-ja"
+                  }
+                >
                   {selectedLanguage === "en" ? item.article : item.articleJA}
                 </span>{" "}
                 <p className="liked-product-price">

@@ -2,6 +2,7 @@ import Navigation from "./components/navigation/Navigation.jsx";
 import Footer from "./components/footer/Footer.jsx";
 import ModalBackground from "./util/modalBackground.jsx";
 import Home from "./components/index/Home.jsx";
+import Shop from "./components/shop/Shop.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
@@ -277,6 +278,7 @@ function App() {
           products={products}
           deleteLikedItemHandler={deleteLikedItemHandler}
           likedLoading={likedLoading}
+          likedListModalHandler={likedListModalHandler}
         />
         <Routes>
           <Route
@@ -294,7 +296,11 @@ function App() {
                 likedLoading={likedLoading}
               />
             }
-          ></Route>
+          />
+          <Route
+            path="/Shop"
+            element={<Shop selectedLanguage={selectedLanguage} />}
+          />
         </Routes>
         <Footer selectedLanguage={selectedLanguage} />
       </HashRouter>

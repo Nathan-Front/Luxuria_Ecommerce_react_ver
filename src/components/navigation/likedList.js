@@ -2,16 +2,13 @@ import { fetchProductData } from "../../script/fetchProducts.js";
 import { openGlobalAuth, hideGlobalAuth } from "../../script/globalAuth.js";
 import { formatPrice } from "../../script/priceFormat.js";
 import { displayLikedCount } from "../../script/navigation.js";
-import {
-  renderProducts,
-  displayPage,
-} from "../../../original files/shop/shopData.js";
+import { renderProducts, displayPage } from "../shop/shopData.js";
 import { renderNewArrivals, updateWishlist } from "../index/indexData.js";
 import {
   formatCurrency,
   getExchangeRates,
   convertCurrency,
-} from "../../../original files/shop/filters.js";
+} from "../shop/filters.js";
 import { hideUserWindow } from "../../script/index.js";
 import { languages } from "../../script/translation.js";
 

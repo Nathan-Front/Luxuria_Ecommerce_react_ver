@@ -95,6 +95,10 @@
     font-size: var(--text-base);
     font-weight: 600;
 }
+.liked-product-title-ja {
+    font-size: var(--text-small);
+    font-weight: 600;
+}
 .like-item-details> div {
     width: 100%;
     display: flex;
