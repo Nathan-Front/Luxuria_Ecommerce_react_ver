@@ -7,11 +7,13 @@ import { useState, useEffect, useRef } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
 import { languages } from "./scripts/translation.js";
 import { GOOGLE_APPS_SCRIPT_URL } from "./scripts/index.js";
+
 function App() {
   //select language
   const [selectedLanguage, setSelectedLanguage] = useState(
     () => localStorage.getItem("language") || "en",
   );
+
   //setting fetch
   const [settings, setSettings] = useState([]);
   useEffect(() => {
@@ -176,6 +178,13 @@ function App() {
     }
     saveToLikedListHandler();
   }, [likedProducts, loggedIn, selectedLanguage]);
+
+  //Delete liked item from list handler
+  /* const deleteLikedItemHandler = () => {
+    likedProducts = likedProducts.filter((id) => String(id) !== String(productId));
+      localStorage.setItem("likedProducts", JSON.stringify(likedArr));
+      await updateWishlist(likedArr);
+  } */
 
   //close active modal
   const closeModalHandler = () => {

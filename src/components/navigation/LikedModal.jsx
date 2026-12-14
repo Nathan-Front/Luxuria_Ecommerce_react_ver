@@ -1,6 +1,6 @@
 import "./likedList.css";
 import { languages } from "../../scripts/translation";
-
+import CurrencyDisplay from "../../util/updateCurrecyDisplay";
 function LikedModal({
   selectedLanguage,
   activeModal,
@@ -11,9 +11,6 @@ function LikedModal({
   const likedItems = products.filter((product) =>
     likedProducts.includes(String(product.No)),
   );
-  /* const likedItems = products.filter((product) =>
-    (Array.isArray(fetchLike) ? fetchLike : []).includes(String(product.No)),
-  ); */
   return (
     <>
       <aside className={`liked-modal${activeModal ? " openLikedModal" : ""}`}>
@@ -42,7 +39,12 @@ function LikedModal({
                 <span className="liked-product-title">
                   {selectedLanguage === "en" ? item.article : item.articleJA}
                 </span>{" "}
-                {/*<p className="liked-product-price">{selectedLanguage === "en" ? formatPrice(product.price) : formatCurrency(displayPrice, displayCurrency, displayLocale)}</p> */}
+                <p className="liked-product-price">
+                  <CurrencyDisplay
+                    amount={item.price}
+                    language={selectedLanguage}
+                  />
+                </p>
                 <div>
                   <button className="liked-add-button">
                     <img
