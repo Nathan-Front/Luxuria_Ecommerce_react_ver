@@ -180,11 +180,43 @@ function App() {
   }, [likedProducts, loggedIn, selectedLanguage]);
 
   //Delete liked item from list handler
-  /* const deleteLikedItemHandler = () => {
-    likedProducts = likedProducts.filter((id) => String(id) !== String(productId));
-      localStorage.setItem("likedProducts", JSON.stringify(likedArr));
-      await updateWishlist(likedArr);
-  } */
+  const deleteLikedItemHandler = async (productId) => {
+    const id = String(productId);
+    if (!loggedIn?.loggedIn) return;
+    setLikedLoading(String(productId));
+    // Create the updated array
+    const updatedLiked = likedProducts.filter((item) => item !== id);
+    //setLikedProducts(id); //for immediate update of the list
+
+    try {
+      const params = {
+        formType: "liked-items",
+        userID: loggedIn.userID,
+        email: loggedIn.email,
+        likedProducts: updatedLiked,
+      };
+      const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(params),
+      });
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(result.message || "Failed to update wishlist");
+      }
+      setLikedProducts(updatedLiked);
+      if (result.success) {
+        alert(
+          selectedLanguage === "en"
+            ? result.message
+            : languages.ja.likedDeleteSuccess,
+        );
+      }
+    } catch (error) {
+      console.log("failed to delete item", error);
+    } finally {
+      setLikedLoading(null);
+    }
+  };
 
   //close active modal
   const closeModalHandler = () => {
@@ -243,6 +275,8 @@ function App() {
           cancelLogoutHandler={cancelLogoutHandler}
           likedProducts={likedProducts}
           products={products}
+          deleteLikedItemHandler={deleteLikedItemHandler}
+          likedLoading={likedLoading}
         />
         <Routes>
           <Route

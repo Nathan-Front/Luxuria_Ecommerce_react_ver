@@ -19,6 +19,8 @@ function ModalBackground({
   likedProducts,
   setFetchLikes,
   products,
+  deleteLikedItemHandler,
+  likedLoading = { likedLoading },
 }) {
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -73,6 +75,8 @@ function ModalBackground({
           closeModalHandler={closeModalHandler}
           likedProducts={likedProducts}
           products={products}
+          deleteLikedItemHandler={deleteLikedItemHandler}
+          likedLoading={likedLoading}
         />
       </div>
     </>

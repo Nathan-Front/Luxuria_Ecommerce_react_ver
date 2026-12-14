@@ -7,6 +7,8 @@ function LikedModal({
   closeModalHandler,
   likedProducts,
   products,
+  deleteLikedItemHandler,
+  likedLoading,
 }) {
   const likedItems = products.filter((product) =>
     likedProducts.includes(String(product.No)),
@@ -30,7 +32,12 @@ function LikedModal({
         <ul className="list-liked-items">
           {likedItems &&
             likedItems.map((item, index) => (
-              <li key={index} className="like-item-details">
+              <li
+                key={index}
+                className={`like-item-details${
+                  likedLoading === String(item.No) ? " loading" : ""
+                }`}
+              >
                 <img
                   src={`./images/shop/secondSection/${item.articleImg}.webp`}
                   alt={item.articleAlt}
@@ -55,7 +62,10 @@ function LikedModal({
                       {languages[selectedLanguage]?.likedAddToCart}
                     </span>
                   </button>
-                  <button className="liked-remove-button">
+                  <button
+                    className="liked-remove-button"
+                    onClick={() => deleteLikedItemHandler(item.No)}
+                  >
                     <img
                       src="./images/cart/secondSection/delete.svg"
                       alt="delete-button"

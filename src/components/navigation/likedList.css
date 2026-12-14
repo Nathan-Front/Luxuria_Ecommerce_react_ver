@@ -74,6 +74,7 @@
     background: #B5A078;
 }
 .like-item-details {
+    position: relative;
     width: 100%;
     max-width: 200px;
     box-sizing: border-box;
