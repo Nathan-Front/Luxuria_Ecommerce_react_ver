@@ -43,8 +43,12 @@
 .rotate-arrow {
     transform: rotate(180deg);
 }
-.shop-second-sec> aside> div h4 {
+.filter-title {
     font-size: var(--text-large);
+    font-weight: 600;
+}
+.filter-title-ja {
+    font-size: var(--text-base);
     font-weight: 600;
 }
 .reset-filters-con {
@@ -58,11 +62,17 @@
     width: clamp(8px, 5vw, 20px);
     display: none;
 }
-.reset-filter {
+.reset-filter,
+.reset-filter-ja {
     margin-left: auto;
     text-decoration: underline;
     color: #B8963E;
+}
+.reset-filter {
     font-size: var(--text-base);
+}
+.reset-filter-ja {
+    font-size: var(--text-small);
 }
 .shop-second-sec input {
     width: 18px;
@@ -246,9 +256,12 @@
     .hide-select-cont {
         max-height: 0;
         overflow: hidden;
-        transition: max-height 0.3s ease-out, padding 0.3s ease;
+        transition: max-height 0.4s ease-out, padding 0.4s ease;
         line-height: 1.7;
         background-color: rgba(255, 253, 251, 0.35);
+    }
+    .hide-select-cont.activeFilterOpt {
+        max-height: 500px;
     }
     .shop-second-sec {
         flex-direction: column;

@@ -1,0 +1,257 @@
+import "./shopSecondSection.css";
+import { languages } from "../../scripts/translation";
+import { useEffect, useState, useRef } from "react";
+import CurrencyDisplay from "../../util/updateCurrecyDisplay";
+function ShopSecondSection({ selectedLanguage }) {
+  //for displaying of filter content
+  const [showFilters, setShowFilters] = useState(false);
+  const showFiltersHandler = () => {
+    setShowFilters((prev) => !prev);
+  };
+
+  //display the category contents
+  const [activeFilter, setActiveFilter] = useState(null);
+  const showContentsHandler = (filterName) => {
+    setActiveFilter((prev) => {
+      if (window.innerWidth > 768) return;
+      return prev === filterName ? null : filterName;
+    });
+  };
+
+  //price filter
+  const [minPrice, setMinPrice] = useState(0);
+  const [maxPrice, setMaxPrice] = useState(200);
+  const minSlider = useRef(null);
+  const maxSlider = useRef(null);
+  const minMaxPrice = () => {
+    const min = Number(minSlider.current.value);
+    const max = Number(maxSlider.current.value);
+    if (min > max) {
+      minSlider.value = max;
+      return;
+    }
+    setMinPrice(min);
+    setMaxPrice(max);
+  };
+  const left = (minPrice / 200) * 100;
+  const right = (maxPrice / 200) * 100;
+  //useref to directly point out to specific element
+  const tracker = useRef(null);
+  useEffect(() => {
+    if (!tracker.current) return;
+    tracker.current.style.background = `
+    linear-gradient(
+      to right,
+      #B8963E ${left}%,
+      #657153 ${left}%,
+      #657153 ${right}%,
+      #B8963E ${right}%
+    )
+  `;
+  }, [left, right]);
+  return (
+    <>
+      <section className="shop-second-sec">
+        <aside className="aside">
+          <div className="reset-filters-con">
+            <img
+              src="./images/shop/secondSection/filter-options.svg"
+              alt="filter-options"
+              className="display-filter-tablet"
+              onClick={showFiltersHandler}
+            />
+            <h4
+              className={
+                selectedLanguage === "en" ? "filter-title" : "filter-title-ja"
+              }
+            >
+              {languages[selectedLanguage]?.filter}
+            </h4>
+            <button
+              type="button"
+              className={
+                selectedLanguage === "en" ? "reset-filter" : "reset-filter-ja"
+              }
+            >
+              {languages[selectedLanguage]?.clearAll}
+            </button>
+          </div>
+          <div
+            className={`category-fieldset-con filter-tablet ${showFilters ? "displayFilter" : ""}`}
+          >
+            <div
+              className="filter-titles"
+              onClick={() => showContentsHandler("category-filter")}
+            >
+              <h4
+                className={
+                  selectedLanguage === "en" ? "filter-title" : "filter-title-ja"
+                }
+              >
+                {languages[selectedLanguage]?.category}
+              </h4>
+              <img
+                src="./images/shop/secondSection/arrow-down.svg"
+                alt="arrow-icon"
+                className={`filters-arrow ${activeFilter === "category-filter" ? "rotate-arrow" : ""}`}
+              />
+            </div>
+
+            <fieldset
+              className={`category-fieldset hide-select-cont ${activeFilter === "category-filter" ? "activeFilterOpt" : ""}`}
+            >
+              <label>
+                <input type="checkbox" name="category" value="men" />
+                <span>{languages[selectedLanguage]?.filterMen}</span>
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="women" />
+                <span>{languages[selectedLanguage]?.filterWomen}</span>
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="dress" />
+                <span>{languages[selectedLanguage]?.filterDresses}</span>
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="tops" />
+                <span>{languages[selectedLanguage]?.filterTops}</span>
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="bags" />
+                <span>{languages[selectedLanguage]?.filterBags}</span>
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="accessory" />
+                <span>{languages[selectedLanguage]?.filterAccessories}</span>
+              </label>
+            </fieldset>
+          </div>
+          <div
+            className={`price-sliders-con filter-tablet ${showFilters ? "displayFilter" : ""}`}
+          >
+            <div
+              className="filter-titles"
+              onClick={() => showContentsHandler("price-filter")}
+            >
+              <h4
+                className={
+                  selectedLanguage === "en" ? "filter-title" : "filter-title-ja"
+                }
+              >
+                {languages[selectedLanguage]?.filterPriceRange}
+              </h4>
+              <img
+                src="./images/shop/secondSection/arrow-down.svg"
+                alt="arrow-icon"
+                className={`filters-arrow ${activeFilter === "price-filter" ? "rotate-arrow" : ""}`}
+              />
+            </div>
+            <div
+              className={`price-sliders hide-select-cont ${activeFilter === "price-filter" ? "activeFilterOpt" : ""}`}
+            >
+              <div className="category-list price-filter">
+                <span>
+                  <span id="min-value">
+                    <CurrencyDisplay
+                      amount={Math.round(minPrice)}
+                      language={selectedLanguage}
+                      wholeNumber={true}
+                    />
+                  </span>
+                </span>
+                <span>
+                  <span id="max-value">
+                    <CurrencyDisplay
+                      amount={Math.round(maxPrice)}
+                      language={selectedLanguage}
+                      wholeNumber={true}
+                    />
+                  </span>
+                </span>
+              </div>
+              <div className="range-slider">
+                <div className="slider-tracker" ref={tracker}></div>
+                <input
+                  type="range"
+                  id="min-price"
+                  min="0"
+                  max="199"
+                  value={minPrice}
+                  aria-label="min-price"
+                  ref={minSlider}
+                  onChange={minMaxPrice}
+                />
+                <input
+                  type="range"
+                  id="max-price"
+                  min="1"
+                  max="200"
+                  value={maxPrice}
+                  aria-label="max-price"
+                  ref={maxSlider}
+                  onChange={minMaxPrice}
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            className={`feature-con filter-tablet ${showFilters ? "displayFilter" : ""}`}
+          >
+            <div
+              className="filter-titles"
+              onClick={() => showContentsHandler("features-filter")}
+            >
+              <h4
+                className={
+                  selectedLanguage === "en" ? "filter-title" : "filter-title-ja"
+                }
+              >
+                {languages[selectedLanguage]?.filterFeatures}
+              </h4>
+              <img
+                src="./images/shop/secondSection/arrow-down.svg"
+                alt="arrow-icon"
+                className={`filters-arrow ${activeFilter === "features-filter" ? "rotate-arrow" : ""}`}
+              />
+            </div>
+            <div
+              className={`sort-by hide-select-cont ${activeFilter === "features-filter" ? "activeFilterOpt" : ""}`}
+            >
+              <label for="features">
+                {languages[selectedLanguage]?.filterSortBy}
+              </label>
+              <select name="feature" id="features">
+                <option value="">
+                  {languages[selectedLanguage]?.filterSortByDefault}
+                </option>
+                <option value="new">
+                  {languages[selectedLanguage]?.filterSortByNew}
+                </option>
+                <option value="best-seller">
+                  {languages[selectedLanguage]?.filterSortByBestSeller}
+                </option>
+                <option value="sale">
+                  {languages[selectedLanguage]?.filterSortBySale}
+                </option>
+              </select>
+            </div>
+          </div>
+        </aside>
+        <article className="shop-article-section">
+          <p>
+            <span data-i18n="countShowing"></span>
+            <span className="start-count"></span> -{" "}
+            <span className="end-count"></span>
+            <span data-i18n="countOutOF"></span>
+            <span className="total-count"></span>
+            <span data-i18n="countTotalJA"></span>
+          </p>
+          <ul className="products-lists"></ul>
+          <div className="pagination"></div>
+        </article>
+      </section>
+    </>
+  );
+}
+
+export default ShopSecondSection;

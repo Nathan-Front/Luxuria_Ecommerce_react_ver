@@ -33,8 +33,8 @@ window.addEventListener("resize", () => {
     }
   });
 });
-/* 
-export function displayFiltersTablet() {
+
+/* export function displayFiltersTablet() {
   const display = document.querySelector(".display-filter-tablet");
   display.addEventListener("click", () => {
     const filterOpt = document.querySelectorAll(".filter-tablet");
@@ -46,8 +46,8 @@ export function displayFiltersTablet() {
       }
     });
   });
-}
-
+} */
+/* 
 let exchangeRates = null;
 
 export async function initializeCurrency() {

@@ -17,7 +17,7 @@ import {
 import { fetchProductData } from "../../script/fetchProducts.js";
 import { updatePriceDisplay } from "../../components/shop/filters.js";
 import { updateWishlist } from "../index/indexData.js";
-
+/* 
 export async function fetchShopHeroCont() {
   const container = document.querySelector(".shop-first-sec");
   const fetchDataArr = await fetchProductData({
@@ -53,7 +53,7 @@ function renderShopCont(shopHeroCon) {
       ? shopHeroCon[0].heroImgAlt
       : shopHeroCon[0].heroImgAltJA;
   shopHeroImg.src = `./images/shop/firstSection/${shopHeroCon[0].heroImg}.webp`;
-}
+} */
 
 let productArray = [];
 let originalProducts = [];

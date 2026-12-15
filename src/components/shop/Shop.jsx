@@ -1,18 +1,29 @@
 import ShopFirstSection from "./ShopFirstSection.jsx";
+import ShopSecondSection from "./ShopSecondSection.jsx";
 import { useState, useEffect } from "react";
 import { fetchProductData } from "../../scripts/fetchProducts.js";
 function Shop({ selectedLanguage }) {
   const [firstSection, setFirstSection] = useState([]);
+  const [loader, setLoader] = useState(true);
+  const [loaderError, setLoaderError] = useState(false);
   useEffect(() => {
     async function fetchShopHeroCont() {
-      const fetchDataArr = await fetchProductData({
-        sheetName: "shopHero",
-        dataKey: "shopHero",
-        container: "",
-      });
-      if (fetchDataArr.length === 0) return;
-      console.log("shop hero", fetchDataArr);
-      setFirstSection(fetchDataArr);
+      setLoader(true);
+      try {
+        const fetchDataArr = await fetchProductData({
+          sheetName: "shopHero",
+          dataKey: "shopHero",
+          container: "",
+        });
+        if (fetchDataArr.length === 0) return;
+        setFirstSection(fetchDataArr);
+      } catch (error) {
+        console.log("failed to fetch hero content", error);
+        setLoaderError(true);
+        return;
+      } finally {
+        setLoader(false);
+      }
     }
     fetchShopHeroCont();
   }, []);
@@ -21,7 +32,10 @@ function Shop({ selectedLanguage }) {
       <ShopFirstSection
         selectedLanguage={selectedLanguage}
         firstSection={firstSection}
+        loader={loader}
+        loaderError={loaderError}
       />
+      <ShopSecondSection selectedLanguage={selectedLanguage} />
     </>
   );
 }
