@@ -2,7 +2,7 @@ import "./shopSecondSection.css";
 import { languages } from "../../scripts/translation";
 import { useEffect, useState, useRef } from "react";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay";
-function ShopSecondSection({ selectedLanguage }) {
+function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
   //for displaying of filter content
   const [showFilters, setShowFilters] = useState(false);
   const showFiltersHandler = () => {
@@ -246,7 +246,66 @@ function ShopSecondSection({ selectedLanguage }) {
             <span className="total-count"></span>
             <span data-i18n="countTotalJA"></span>
           </p>
-          <ul className="products-lists"></ul>
+          <ul className="products-lists">
+            {products.reverse().map((item) => (
+              <li key={item.No}>
+                {item.condition &&
+                  (item.condition ? (
+                    <span className={`condition-tag ${item.condition}`}>
+                      {item.condition}
+                    </span>
+                  ) : (
+                    ""
+                  ))}
+                <div className="heart-cont">
+                  <img
+                    src={
+                      likedProducts.includes(String(item.No))
+                        ? "./images/nav/heart-alt-svgrepo-com.svg"
+                        : "./images/nav/heart-svgrepo-com.svg"
+                    }
+                    alt="heart-icon"
+                    className="shop-liked-product"
+                    loading="lazy"
+                  />
+                </div>
+                <img
+                  src={`./images/shop/secondSection/${item.articleImg}.webp`}
+                  alt={item.articleAlt}
+                  className="article-image"
+                />
+                <span
+                  className={
+                    selectedLanguage === "en"
+                      ? "article-title"
+                      : "article-title-jp"
+                  }
+                >
+                  {selectedLanguage === "en" ? item.article : item.articleJA}
+                </span>
+                <span
+                  className={
+                    selectedLanguage === "en"
+                      ? "article-price"
+                      : "article-price-jp"
+                  }
+                  data-original-price={item.price}
+                >
+                  <CurrencyDisplay
+                    amount={Math.round(item.price)}
+                    language={selectedLanguage}
+                    wholeNumber={false}
+                  />
+                </span>
+                <button type="button" className="add-to-cart">
+                  <img
+                    src="./images/shop/secondSection/cart-bag.svg"
+                    alt="cart"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
           <div className="pagination"></div>
         </article>
       </section>

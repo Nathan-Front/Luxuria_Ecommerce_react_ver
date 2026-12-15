@@ -2,7 +2,7 @@ import ShopFirstSection from "./ShopFirstSection.jsx";
 import ShopSecondSection from "./ShopSecondSection.jsx";
 import { useState, useEffect } from "react";
 import { fetchProductData } from "../../scripts/fetchProducts.js";
-function Shop({ selectedLanguage }) {
+function Shop({ selectedLanguage, products, likedProducts }) {
   const [firstSection, setFirstSection] = useState([]);
   const [loader, setLoader] = useState(true);
   const [loaderError, setLoaderError] = useState(false);
@@ -35,7 +35,11 @@ function Shop({ selectedLanguage }) {
         loader={loader}
         loaderError={loaderError}
       />
-      <ShopSecondSection selectedLanguage={selectedLanguage} />
+      <ShopSecondSection
+        selectedLanguage={selectedLanguage}
+        products={products}
+        likedProducts={likedProducts}
+      />
     </>
   );
 }

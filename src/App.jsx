@@ -299,7 +299,13 @@ function App() {
           />
           <Route
             path="/Shop"
-            element={<Shop selectedLanguage={selectedLanguage} />}
+            element={
+              <Shop
+                selectedLanguage={selectedLanguage}
+                products={products}
+                likedProducts={likedProducts}
+              />
+            }
           />
         </Routes>
         <Footer selectedLanguage={selectedLanguage} />

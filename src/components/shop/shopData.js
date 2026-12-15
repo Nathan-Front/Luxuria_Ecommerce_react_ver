@@ -250,7 +250,7 @@ export function filtersHandler() {
   createPagination(productArray);
   displayPage(currentPage);
 }
-
+/* 
 function priceSliderHandler() {
   const tracker = document.querySelector(".slider-tracker");
   const minSlider = document.getElementById("min-price");
@@ -301,7 +301,7 @@ function priceSliderHandler() {
         )
     `;
   filtersHandler();
-}
+} */
 
 export function resetFiltersHandler() {
   const resetBtn = document.querySelector(".reset-filter");
