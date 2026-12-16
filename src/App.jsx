@@ -304,6 +304,12 @@ function App() {
                 selectedLanguage={selectedLanguage}
                 products={products}
                 likedProducts={likedProducts}
+                addToLikedHandler={addToLikedHandler}
+                likedLoading={likedLoading}
+                loader={loader}
+                setLoader={setLoader}
+                loaderError={loaderError}
+                setLoaderError={setLoaderError}
               />
             }
           />

@@ -31,9 +31,9 @@ function LikedModal({
         </div>
         <ul className="list-liked-items">
           {likedItems &&
-            likedItems.map((item, index) => (
+            likedItems.map((item) => (
               <li
-                key={index}
+                key={item.No}
                 className={`like-item-details${
                   likedLoading === String(item.No) ? " loading" : ""
                 }`}

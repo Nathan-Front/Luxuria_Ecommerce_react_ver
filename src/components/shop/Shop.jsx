@@ -2,10 +2,20 @@ import ShopFirstSection from "./ShopFirstSection.jsx";
 import ShopSecondSection from "./ShopSecondSection.jsx";
 import { useState, useEffect } from "react";
 import { fetchProductData } from "../../scripts/fetchProducts.js";
-function Shop({ selectedLanguage, products, likedProducts }) {
+function Shop({
+  selectedLanguage,
+  products,
+  likedProducts,
+  addToLikedHandler,
+  likedLoading,
+  loader,
+  setLoader,
+  loaderError,
+  setLoaderError,
+}) {
   const [firstSection, setFirstSection] = useState([]);
-  const [loader, setLoader] = useState(true);
-  const [loaderError, setLoaderError] = useState(false);
+  /* const [loader, setLoader] = useState(true);
+  const [loaderError, setLoaderError] = useState(false); */
   useEffect(() => {
     async function fetchShopHeroCont() {
       setLoader(true);
@@ -26,7 +36,7 @@ function Shop({ selectedLanguage, products, likedProducts }) {
       }
     }
     fetchShopHeroCont();
-  }, []);
+  }, [setLoader, setLoaderError]);
   return (
     <>
       <ShopFirstSection
@@ -39,6 +49,10 @@ function Shop({ selectedLanguage, products, likedProducts }) {
         selectedLanguage={selectedLanguage}
         products={products}
         likedProducts={likedProducts}
+        addToLikedHandler={addToLikedHandler}
+        likedLoading={likedLoading}
+        loader={loader}
+        loaderError={loaderError}
       />
     </>
   );

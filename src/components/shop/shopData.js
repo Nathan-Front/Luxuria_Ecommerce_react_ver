@@ -54,7 +54,7 @@ function renderShopCont(shopHeroCon) {
       : shopHeroCon[0].heroImgAltJA;
   shopHeroImg.src = `./images/shop/firstSection/${shopHeroCon[0].heroImg}.webp`;
 } */
-
+/* 
 let productArray = [];
 let originalProducts = [];
 export async function fetchProducts() {
@@ -249,7 +249,7 @@ export function filtersHandler() {
   renderProducts(productArray);
   createPagination(productArray);
   displayPage(currentPage);
-}
+} */
 /* 
 function priceSliderHandler() {
   const tracker = document.querySelector(".slider-tracker");

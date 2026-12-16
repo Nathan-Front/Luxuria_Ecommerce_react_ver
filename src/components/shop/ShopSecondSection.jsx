@@ -3,7 +3,17 @@ import { languages } from "../../scripts/translation";
 import { useEffect, useState, useRef, useMemo } from "react";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
 import Pagination from "../../util/pagination.jsx";
-function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
+import Loaders from "../../util/loaders.jsx";
+import LoadersError from "../../util/loadersError.jsx";
+function ShopSecondSection({
+  selectedLanguage,
+  products,
+  likedProducts,
+  addToLikedHandler,
+  likedLoading,
+  loader,
+  loaderError,
+}) {
   //for displaying of filter content
   const [showFilters, setShowFilters] = useState(false);
   const showFiltersHandler = () => {
@@ -74,6 +84,7 @@ function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
   const startCount =
     products.length === 0 ? 0 : (currentPage - 1) * cardsPerPage + 1;
   const endCount = Math.min(currentPage * cardsPerPage, products.length);
+
   return (
     <>
       <section className="shop-second-sec">
@@ -271,71 +282,86 @@ function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
             <span className="total-count">{` ${products.length}`}</span>
             <span>{languages[selectedLanguage]?.countTotalJA}</span>
           </p>
-          <ul className="products-lists">
-            {productPerPage.map((item) => (
-              <li key={item.No}>
-                {item.condition &&
-                  (item.condition ? (
-                    <span className={`condition-tag ${item.condition}`}>
-                      {item.condition}
+          {loader && <Loaders />}
+          {loaderError && <LoadersError selectedLanguage={selectedLanguage} />}
+          {!loader && !loaderError && (
+            <>
+              <ul className="products-lists">
+                {productPerPage.map((item, index) => (
+                  <li
+                    key={item.No}
+                    className={`${likedLoading === "all" || likedLoading === String(item.No) ? "shop-loading" : ""}`}
+                    style={{
+                      animationDelay: `${index * 0.05}s`,
+                    }}
+                  >
+                    {item.condition &&
+                      (item.condition ? (
+                        <span className={`condition-tag ${item.condition}`}>
+                          {item.condition}
+                        </span>
+                      ) : (
+                        ""
+                      ))}
+                    <div className="heart-cont">
+                      <img
+                        src={
+                          likedProducts.includes(String(item.No))
+                            ? "./images/nav/heart-alt-svgrepo-com.svg"
+                            : "./images/nav/heart-svgrepo-com.svg"
+                        }
+                        alt="heart-icon"
+                        className="shop-liked-product"
+                        loading="lazy"
+                        onClick={() => addToLikedHandler(item.No)}
+                      />
+                    </div>
+                    <img
+                      src={`./images/shop/secondSection/${item.articleImg}.webp`}
+                      alt={item.articleAlt}
+                      className="article-image"
+                    />
+                    <span
+                      className={
+                        selectedLanguage === "en"
+                          ? "article-title"
+                          : "article-title-jp"
+                      }
+                    >
+                      {selectedLanguage === "en"
+                        ? item.article
+                        : item.articleJA}
                     </span>
-                  ) : (
-                    ""
-                  ))}
-                <div className="heart-cont">
-                  <img
-                    src={
-                      likedProducts.includes(String(item.No))
-                        ? "./images/nav/heart-alt-svgrepo-com.svg"
-                        : "./images/nav/heart-svgrepo-com.svg"
-                    }
-                    alt="heart-icon"
-                    className="shop-liked-product"
-                    loading="lazy"
-                  />
-                </div>
-                <img
-                  src={`./images/shop/secondSection/${item.articleImg}.webp`}
-                  alt={item.articleAlt}
-                  className="article-image"
-                />
-                <span
-                  className={
-                    selectedLanguage === "en"
-                      ? "article-title"
-                      : "article-title-jp"
-                  }
-                >
-                  {selectedLanguage === "en" ? item.article : item.articleJA}
-                </span>
-                <span
-                  className={
-                    selectedLanguage === "en"
-                      ? "article-price"
-                      : "article-price-jp"
-                  }
-                  data-original-price={item.price}
-                >
-                  <CurrencyDisplay
-                    amount={Math.round(item.price)}
-                    language={selectedLanguage}
-                    wholeNumber={false}
-                  />
-                </span>
-                <button type="button" className="add-to-cart">
-                  <img
-                    src="./images/shop/secondSection/cart-bag.svg"
-                    alt="cart"
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
-          <Pagination
-            currentPage={currentPage}
-            totalPage={totalPage}
-            clickPageChange={handlePageChange}
-          />
+                    <span
+                      className={
+                        selectedLanguage === "en"
+                          ? "article-price"
+                          : "article-price-jp"
+                      }
+                      data-original-price={item.price}
+                    >
+                      <CurrencyDisplay
+                        amount={Math.round(item.price)}
+                        language={selectedLanguage}
+                        wholeNumber={false}
+                      />
+                    </span>
+                    <button type="button" className="add-to-cart">
+                      <img
+                        src="./images/shop/secondSection/cart-bag.svg"
+                        alt="cart"
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <Pagination
+                currentPage={currentPage}
+                totalPage={totalPage}
+                clickPageChange={handlePageChange}
+              />
+            </>
+          )}
         </article>
       </section>
     </>
