@@ -1,7 +1,8 @@
 import "./shopSecondSection.css";
 import { languages } from "../../scripts/translation";
-import { useEffect, useState, useRef } from "react";
-import CurrencyDisplay from "../../util/updateCurrecyDisplay";
+import { useEffect, useState, useRef, useMemo } from "react";
+import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
+import Pagination from "../../util/pagination.jsx";
 function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
   //for displaying of filter content
   const [showFilters, setShowFilters] = useState(false);
@@ -49,6 +50,30 @@ function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
     )
   `;
   }, [left, right]);
+
+  //pagination
+  const cardsPerPage = 12; //max 12 product per page
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPage = Math.ceil(products.length / cardsPerPage); //compute total page
+  //get products per page
+  const productPerPage = useMemo(() => {
+    const reversedProducts = [...products].reverse(); //do reverse here
+    const start = (currentPage - 1) * cardsPerPage;
+    const end = start + cardsPerPage;
+    return reversedProducts.slice(start, end);
+  }, [products, currentPage]);
+  //onClick change page
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    document.querySelector(".shop-second-sec")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+  //display counters
+  const startCount =
+    products.length === 0 ? 0 : (currentPage - 1) * cardsPerPage + 1;
+  const endCount = Math.min(currentPage * cardsPerPage, products.length);
   return (
     <>
       <section className="shop-second-sec">
@@ -239,15 +264,15 @@ function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
         </aside>
         <article className="shop-article-section">
           <p>
-            <span data-i18n="countShowing"></span>
-            <span className="start-count"></span> -{" "}
-            <span className="end-count"></span>
-            <span data-i18n="countOutOF"></span>
-            <span className="total-count"></span>
-            <span data-i18n="countTotalJA"></span>
+            <span>{languages[selectedLanguage]?.countShowing}</span>
+            <span className="start-count">{startCount}</span> -{" "}
+            <span className="end-count">{endCount}</span>
+            <span>{` ${languages[selectedLanguage]?.countOutOF}`}</span>
+            <span className="total-count">{` ${products.length}`}</span>
+            <span>{languages[selectedLanguage]?.countTotalJA}</span>
           </p>
           <ul className="products-lists">
-            {products.reverse().map((item) => (
+            {productPerPage.map((item) => (
               <li key={item.No}>
                 {item.condition &&
                   (item.condition ? (
@@ -306,7 +331,11 @@ function ShopSecondSection({ selectedLanguage, products, likedProducts }) {
               </li>
             ))}
           </ul>
-          <div className="pagination"></div>
+          <Pagination
+            currentPage={currentPage}
+            totalPage={totalPage}
+            clickPageChange={handlePageChange}
+          />
         </article>
       </section>
     </>
