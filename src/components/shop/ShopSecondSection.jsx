@@ -13,6 +13,7 @@ function ShopSecondSection({
   likedLoading,
   loader,
   loaderError,
+  cartModalHandler,
 }) {
   //for displaying of filter content
   const [showFilters, setShowFilters] = useState(false);
@@ -346,7 +347,11 @@ function ShopSecondSection({
                         wholeNumber={false}
                       />
                     </span>
-                    <button type="button" className="add-to-cart">
+                    <button
+                      type="button"
+                      className="add-to-cart"
+                      onClick={() => cartModalHandler(item.No)}
+                    >
                       <img
                         src="./images/shop/secondSection/cart-bag.svg"
                         alt="cart"

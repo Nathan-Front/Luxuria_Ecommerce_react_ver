@@ -115,11 +115,21 @@
     flex-wrap: wrap;
     gap: 8px;
 }
-.color-select> label> input { 
+.color-select> div> label> input { 
     display: none;
 }
 .product-color {
     text-transform: uppercase;
+}
+.color-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.color-label {
+    width: fit-content;
 }
 .checkmark {
     display: flex;
@@ -132,10 +142,10 @@
     border-radius: 50%;
     border: 1px solid rgb(67, 67, 67);
 } 
-.color-select> label> input:checked + span {
+.color-select> div> label> input:checked + span {
     position: relative; 
 }
-.color-select> label> input:checked + span::after {
+.color-select> div> label> input:checked + span::after {
     content: "";
     position: absolute;
     width: 100%;
@@ -146,9 +156,6 @@
     left: 50%;
     transform: translate(-50%, -50%);
     border: 2px solid #B8963E;
-}
-.color-label {
-    width: fit-content;
 }
 .size-indicator {
     margin-top: 40px;

@@ -87,6 +87,7 @@ export const languages = {
     countOutOF: "out of",
     countTotalJA: "",
     /* Cart modal */
+    inStock: "In Stock",
     cartModalQuick: "Quick Shop",
     cartModalView: "View product details",
     cartModalColor: "Select Color",
@@ -321,6 +322,7 @@ export const languages = {
     countOutOF: "/",
     countTotalJA: "件",
     /* Cart modal */
+    inStock: "在庫あり",
     cartModalQuick: "簡単購入",
     cartModalView: "商品詳細を見る",
     cartModalColor: "色選択",

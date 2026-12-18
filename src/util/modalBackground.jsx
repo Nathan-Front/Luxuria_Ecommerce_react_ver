@@ -3,6 +3,7 @@ import CreateAccountModal from "../components/login-create-form/CreateAccountMod
 import UserWindow from "../components/login-create-form/UserWindow.jsx";
 import LogoutModal from "../components/login-create-form/LogoutModal.jsx";
 import LikedModal from "../components/navigation/LikedModal.jsx";
+import CartModal from "../components/shop/CartModal.jsx";
 import { useEffect } from "react";
 function ModalBackground({
   activeModal,
@@ -22,6 +23,12 @@ function ModalBackground({
   deleteLikedItemHandler,
   likedLoading,
   likedListModalHandler,
+  colorArr,
+  cartOptModal,
+  selectedColor,
+  setSelectedColor,
+  selectedImage,
+  setSelectedImage = { setSelectedImage },
 }) {
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -79,6 +86,18 @@ function ModalBackground({
           products={products}
           deleteLikedItemHandler={deleteLikedItemHandler}
           likedLoading={likedLoading}
+        />
+        <CartModal
+          selectedLanguage={selectedLanguage}
+          activeModal={activeModal === "cart-modal"}
+          closeModalHandler={closeModalHandler}
+          colorArr={colorArr}
+          cartOptModal={cartOptModal}
+          products={products}
+          selectedColor={selectedColor}
+          setSelectedColor={setSelectedColor}
+          selectedImage={selectedImage}
+          setSelectedImage={setSelectedImage}
         />
       </div>
     </>

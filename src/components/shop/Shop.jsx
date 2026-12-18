@@ -12,6 +12,7 @@ function Shop({
   setLoader,
   loaderError,
   setLoaderError,
+  cartModalHandler,
 }) {
   const [firstSection, setFirstSection] = useState([]);
   /* const [loader, setLoader] = useState(true);
@@ -53,6 +54,7 @@ function Shop({
         likedLoading={likedLoading}
         loader={loader}
         loaderError={loaderError}
+        cartModalHandler={cartModalHandler}
       />
     </>
   );

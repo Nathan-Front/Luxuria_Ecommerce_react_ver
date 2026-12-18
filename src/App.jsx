@@ -249,6 +249,44 @@ function App() {
   const likedListModalHandler = () => {
     setActiveModal("liked-list-modal");
   };
+  //cart modal handler
+  const [selectedColor, setSelectedColor] = useState("");
+  const [cartOptModal, setCartOptModal] = useState(null);
+  const [selectedImage, setSelectedImage] = useState("");
+  const [colorArr, setColorArr] = useState([]);
+  const cartModalHandler = (productId) => {
+    const addItem = [...products].find(
+      (item) => Number(item.No) === Number(productId),
+    );
+    const colors = addItem.color
+      .split(",")
+      .map((color) => color.trim().replaceAll('"', ""));
+
+    const initialColor = colors[0] === "none" ? "" : colors[0];
+    const baseName = String(addItem.articleImg ?? "").replace(/\.webp$/i, "");
+    const imageSrc = initialColor
+      ? `./images/shop/secondSection/articleOptions/${baseName}_${initialColor.replace(/\s+/g, "_")}.webp`
+      : `./images/shop/secondSection/${baseName}.webp`;
+
+    setSelectedColor(initialColor);
+    setColorArr(colors);
+    setSelectedImage(imageSrc);
+    setCartOptModal(addItem);
+    setActiveModal("cart-modal");
+  };
+
+  //cart modal options
+  useEffect(() => {
+    const openCartColors = () => {
+      if (!cartOptModal) return;
+      const colorArr = cartOptModal.color
+        .split(",")
+        .map((color) => color.trim().replaceAll('"', ""));
+      setColorArr(colorArr);
+    };
+    openCartColors();
+  }, [cartOptModal, products]);
+
   return (
     <>
       <HashRouter>
@@ -279,6 +317,12 @@ function App() {
           deleteLikedItemHandler={deleteLikedItemHandler}
           likedLoading={likedLoading}
           likedListModalHandler={likedListModalHandler}
+          colorArr={colorArr}
+          cartOptModal={cartOptModal}
+          selectedColor={selectedColor}
+          setSelectedColor={setSelectedColor}
+          selectedImage={selectedImage}
+          setSelectedImage={setSelectedImage}
         />
         <Routes>
           <Route
@@ -310,6 +354,7 @@ function App() {
                 setLoader={setLoader}
                 loaderError={loaderError}
                 setLoaderError={setLoaderError}
+                cartModalHandler={cartModalHandler}
               />
             }
           />
