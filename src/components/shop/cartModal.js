@@ -240,7 +240,6 @@ function saveToCartHandler(articleSelected) {
       );
       let message = "";
       //Save to Google Sheets only for logged-in users
-
       if (itemExist) {
         itemExist.quantity += articleSelected.quantity;
         message =

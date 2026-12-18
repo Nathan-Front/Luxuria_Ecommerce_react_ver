@@ -1,7 +1,7 @@
 import "./cartModal.css";
 import { languages, translateColors } from "../../scripts/translation.js";
 import { colorOptions } from "../../scripts/colors.js";
-import { useMemo, useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
 function CartModal({
   selectedLanguage,
@@ -40,6 +40,79 @@ function CartModal({
   };
   //select size
   const [selectedSize, setSelectedSize] = useState("m");
+  //select quantity
+  const [selectQuantity, setSelectQuantity] = useState(1);
+  const inputQuantity = (val) => {
+    if (val === "increase") {
+      setSelectQuantity((prev) => prev + 1);
+    } else {
+      setSelectQuantity((prev) => Math.max(1, prev - 1));
+    }
+  };
+  //view product detail
+  const viewProduct = () => {
+    alert(
+      `${selectedLanguage === "en" ? "view details not yet available at the moment!" : "ただいま詳細準備中です！"}`,
+    );
+  };
+
+  //save temporary cart
+  const [tempStorage, setTempStorage] = useState(() => {
+    return JSON.parse(localStorage.getItem("luxuriaTemp")) || [];
+  });
+  useEffect(() => {
+    localStorage.setItem("luxuriaTemp", JSON.stringify(tempStorage));
+  }, [tempStorage]);
+
+  const addToCartHandler = () => {
+    const colorName = selectedColor.replace(/\s+/g, "_");
+    const imageName = `${cartOptModal.articleImg}_${colorName}`;
+    const articleSelected = {
+      No: cartOptModal?.No,
+      color: selectedColor !== "none" ? selectedColor : "-",
+      size: noAvailableSize ? "-" : selectedSize,
+      quantity: 1,
+      articleImg:
+        selectedColor !== "none" ? selectedImage : cartOptModal?.articleImg,
+      imageName: selectedColor !== "none" ? imageName : selectedColor,
+    };
+    let itemExist = tempStorage.find(
+      (item) =>
+        String(item?.No) === String(articleSelected?.No) &&
+        String(item?.color || "-") === String(articleSelected?.color || "-") &&
+        String(item?.size || "-") === String(articleSelected?.size || "-"),
+    );
+    setTempStorage((prev) => {
+      const existingItem = prev.find(
+        (item) =>
+          String(item?.No) === String(articleSelected?.No) &&
+          String(item?.color || "-") ===
+            String(articleSelected?.color || "-") &&
+          String(item?.size || "-") === String(articleSelected?.size || "-"),
+      );
+      if (existingItem) {
+        return prev.map((item) =>
+          item === existingItem
+            ? {
+                ...item,
+                quantity: item?.quantity + articleSelected?.quantity,
+              }
+            : item,
+        );
+      }
+      return [...prev, articleSelected];
+    });
+
+    alert(
+      itemExist
+        ? selectedLanguage === "en"
+          ? `${languages.en.saveToCartText1}\n${languages.en.saveToCartText2}`
+          : `${languages.ja.saveToCartText1}\n${languages.ja.saveToCartText2}`
+        : selectedLanguage === "en"
+          ? languages.en.addedToCartText
+          : languages.ja.addedToCartText,
+    );
+  };
 
   return (
     <>
@@ -98,7 +171,11 @@ function CartModal({
                 </span>
               </div>
             </div>
-            <button type="button" className="view-product-details">
+            <button
+              type="button"
+              className="view-product-details"
+              onClick={viewProduct}
+            >
               {languages[selectedLanguage]?.cartModalView}
             </button>
           </div>
@@ -230,15 +307,23 @@ function CartModal({
         </div>
         <div className="bottom-cart-con">
           <div>
-            <button type="button" id="decrease-count">
+            <button
+              type="button"
+              id="decrease-count"
+              onClick={() => inputQuantity("decrease")}
+            >
               -
             </button>
-            <span id="cart-count">1</span>
-            <button type="button" id="increase-count">
+            <span id="cart-count">{selectQuantity}</span>
+            <button
+              type="button"
+              id="increase-count"
+              onClick={() => inputQuantity("increase")}
+            >
               +
             </button>
           </div>
-          <button type="button" className="add-item">
+          <button type="button" className="add-item" onClick={addToCartHandler}>
             {languages[selectedLanguage]?.cartModalAddToCart}
           </button>
         </div>
