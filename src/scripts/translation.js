@@ -98,6 +98,7 @@ export const languages = {
     saveToCartText1: "Same item is already in the cart.",
     saveToCartText2: "Quantity increased",
     addedToCartText: "Item added to cart.",
+    cantAddError: "Could not save cart.",
     /* Footer Section */
     footerText:
       "Discover timeless pieces crafted for those who appreciate refined style, quality, and individuality.",
@@ -333,6 +334,7 @@ export const languages = {
     saveToCartText1: "同じ商品がすでにカートにあります。",
     saveToCartText2: "数量を更新しました",
     addedToCartText: "商品をカートに追加しました。",
+    cantAddError: "カートを保存できませんでした。",
     /* Footer Section */
     footerText:
       "洗練されたスタイル、品質、個性を重視する方のために作られた、時代を超えたアイテムを発見してください。",

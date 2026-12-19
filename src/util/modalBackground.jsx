@@ -28,7 +28,7 @@ function ModalBackground({
   selectedColor,
   setSelectedColor,
   selectedImage,
-  setSelectedImage = { setSelectedImage },
+  setSelectedImage,
 }) {
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -98,6 +98,7 @@ function ModalBackground({
           setSelectedColor={setSelectedColor}
           selectedImage={selectedImage}
           setSelectedImage={setSelectedImage}
+          loggedIn={loggedIn}
         />
       </div>
     </>

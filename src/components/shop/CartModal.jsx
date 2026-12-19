@@ -1,8 +1,10 @@
 import "./cartModal.css";
 import { languages, translateColors } from "../../scripts/translation.js";
 import { colorOptions } from "../../scripts/colors.js";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
+import { GOOGLE_APPS_SCRIPT_URL } from "../../scripts/index.js";
+import UpdatingLoader from "../../util/updatingLoader.jsx";
 function CartModal({
   selectedLanguage,
   activeModal,
@@ -14,6 +16,7 @@ function CartModal({
   setSelectedColor,
   selectedImage,
   setSelectedImage,
+  loggedIn,
 }) {
   const noAvailableSize = useMemo(() => {
     const noSize = products.find(
@@ -64,7 +67,11 @@ function CartModal({
     localStorage.setItem("luxuriaTemp", JSON.stringify(tempStorage));
   }, [tempStorage]);
 
-  const addToCartHandler = () => {
+  //add to cart
+  const shouldCloseModal = useRef(false);
+  const [updateLoader, setUpdateLoader] = useState(false);
+  const addToCartHandler = async () => {
+    shouldCloseModal.current = true; //set close cart ref flag
     const colorName = selectedColor.replace(/\s+/g, "_");
     const imageName = `${cartOptModal.articleImg}_${colorName}`;
     const articleSelected = {
@@ -76,7 +83,7 @@ function CartModal({
         selectedColor !== "none" ? selectedImage : cartOptModal?.articleImg,
       imageName: selectedColor !== "none" ? imageName : selectedColor,
     };
-    let itemExist = tempStorage.find(
+    const itemExist = tempStorage.find(
       (item) =>
         String(item?.No) === String(articleSelected?.No) &&
         String(item?.color || "-") === String(articleSelected?.color || "-") &&
@@ -102,6 +109,28 @@ function CartModal({
       }
       return [...prev, articleSelected];
     });
+    //for synchronizing with saving to googlesheet
+    const updatedCart = (() => {
+      const existingItem = tempStorage.find(
+        (item) =>
+          String(item.No) === String(articleSelected.No) &&
+          String(item.color || "-") === String(articleSelected.color) &&
+          String(item.size || "-") === String(articleSelected.size),
+      );
+      return existingItem
+        ? tempStorage.map((item) =>
+            item === existingItem
+              ? { ...item, quantity: Number(item.quantity) + 1 }
+              : item,
+          )
+        : [...tempStorage, articleSelected];
+    })();
+    setTempStorage(updatedCart);
+    if (loggedIn?.userID) {
+      const success = await syncUserCart(updatedCart);
+      if (!success) return;
+      closeModalHandler();
+    }
 
     alert(
       itemExist
@@ -114,8 +143,47 @@ function CartModal({
     );
   };
 
+  //sync user cart
+  const syncUserCart = async () => {
+    if (!shouldCloseModal.current) return;
+    if (!loggedIn?.userID || !tempStorage?.length) return;
+    try {
+      setUpdateLoader(true);
+      const cartData = tempStorage.map((item) => ({
+        article_ID: item.No,
+        article_Color: item.color || "-",
+        article_Size: item.size || "-",
+        article_Quantity: Number(item.quantity),
+        article_Image: item.articleImg || "",
+        article_Name: item.imageName || "",
+      }));
+      const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          formType: "userCartCont",
+          userID: loggedIn.userID,
+          cart: cartData,
+        }),
+      });
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(
+          result.message || alert(languages[selectedLanguage]?.cantAddError),
+        );
+      }
+      return true;
+    } catch (error) {
+      console.error("Cart synchronization failed:", error);
+      alert(languages[selectedLanguage]?.cantAddError);
+    } finally {
+      setUpdateLoader(false);
+    }
+  };
+
   return (
     <>
+      {updateLoader && <UpdatingLoader selectedLanguage={selectedLanguage} />}
+
       <aside className={`cart-modal ${activeModal ? "cartModal" : ""}`}>
         <div className="upper-cart-con">
           <span data-i18n="cartModalQuick"></span>
@@ -130,13 +198,7 @@ function CartModal({
         <div className="middle-cart-con">
           <div className="product-summary">
             <div>
-              <img
-                className="cart-article-image"
-                src={selectedImage}
-                onLoad={() => console.log("Image loaded:", selectedImage)}
-                onError={() => console.log("Image failed:", selectedImage)}
-                alt=""
-              />
+              <img className="cart-article-image" src={selectedImage} alt="" />
               <div>
                 <span className="product-title">
                   {selectedLanguage === "en"
