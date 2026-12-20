@@ -1,9 +1,8 @@
 import "./cartModal.css";
 import { languages, translateColors } from "../../scripts/translation.js";
 import { colorOptions } from "../../scripts/colors.js";
-import { useEffect, useMemo, useState, useRef } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
-import { GOOGLE_APPS_SCRIPT_URL } from "../../scripts/index.js";
 import UpdatingLoader from "../../util/updatingLoader.jsx";
 function CartModal({
   selectedLanguage,
@@ -17,6 +16,12 @@ function CartModal({
   selectedImage,
   setSelectedImage,
   loggedIn,
+  tempStorage,
+  setTempStorage,
+  setCartCount,
+  syncUserCart,
+  updateLoader,
+  setShouldCloseModal,
 }) {
   const noAvailableSize = useMemo(() => {
     const noSize = products.find(
@@ -55,30 +60,25 @@ function CartModal({
   //view product detail
   const viewProduct = () => {
     alert(
-      `${selectedLanguage === "en" ? "view details not yet available at the moment!" : "ただいま詳細準備中です！"}`,
+      `${selectedLanguage === "en" ? "view details not yet available at the moment!" : "ただいま詳細作成中です！"}`,
     );
   };
 
   //save temporary cart
-  const [tempStorage, setTempStorage] = useState(() => {
-    return JSON.parse(localStorage.getItem("luxuriaTemp")) || [];
-  });
   useEffect(() => {
     localStorage.setItem("luxuriaTemp", JSON.stringify(tempStorage));
   }, [tempStorage]);
 
   //add to cart
-  const shouldCloseModal = useRef(false);
-  const [updateLoader, setUpdateLoader] = useState(false);
   const addToCartHandler = async () => {
-    shouldCloseModal.current = true; //set close cart ref flag
+    setShouldCloseModal(true); //set close cart ref flag
     const colorName = selectedColor.replace(/\s+/g, "_");
     const imageName = `${cartOptModal.articleImg}_${colorName}`;
     const articleSelected = {
       No: cartOptModal?.No,
       color: selectedColor !== "none" ? selectedColor : "-",
       size: noAvailableSize ? "-" : selectedSize,
-      quantity: 1,
+      quantity: selectQuantity,
       articleImg:
         selectedColor !== "none" ? selectedImage : cartOptModal?.articleImg,
       imageName: selectedColor !== "none" ? imageName : selectedColor,
@@ -127,8 +127,10 @@ function CartModal({
     })();
     setTempStorage(updatedCart);
     if (loggedIn?.userID) {
-      const success = await syncUserCart(updatedCart);
+      const success = await syncUserCart(loggedIn.userID, updatedCart, true);
       if (!success) return;
+      closeModalHandler();
+    } else {
       closeModalHandler();
     }
 
@@ -143,42 +145,17 @@ function CartModal({
     );
   };
 
-  //sync user cart
-  const syncUserCart = async () => {
-    if (!shouldCloseModal.current) return;
-    if (!loggedIn?.userID || !tempStorage?.length) return;
-    try {
-      setUpdateLoader(true);
-      const cartData = tempStorage.map((item) => ({
-        article_ID: item.No,
-        article_Color: item.color || "-",
-        article_Size: item.size || "-",
-        article_Quantity: Number(item.quantity),
-        article_Image: item.articleImg || "",
-        article_Name: item.imageName || "",
-      }));
-      const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          formType: "userCartCont",
-          userID: loggedIn.userID,
-          cart: cartData,
-        }),
-      });
-      const result = await response.json();
-      if (!result.success) {
-        throw new Error(
-          result.message || alert(languages[selectedLanguage]?.cantAddError),
-        );
-      }
-      return true;
-    } catch (error) {
-      console.error("Cart synchronization failed:", error);
-      alert(languages[selectedLanguage]?.cantAddError);
-    } finally {
-      setUpdateLoader(false);
-    }
-  };
+  //cart count
+  const cartCnt = useMemo(() => {
+    const totalCnt = tempStorage.reduce(
+      (total, item) => total + Number(item.quantity),
+      0,
+    );
+    return tempStorage.length > 0 ? totalCnt : 0;
+  }, [tempStorage]);
+  useEffect(() => {
+    setCartCount(cartCnt);
+  }, [cartCnt, setCartCount]);
 
   return (
     <>

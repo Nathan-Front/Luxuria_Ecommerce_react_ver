@@ -11,6 +11,9 @@ function Login({
   setLoggedUser,
   setLoggedIn,
   createAccountModalHandler,
+  setCartCount,
+  setTempStorage,
+  mergeUserCartAfterLogin,
 }) {
   const [logging, setLogging] = useState(false);
   const [email, setEmail] = useState(() => {
@@ -74,12 +77,36 @@ function Login({
           JSON.stringify(result.user.email),
         );
       }
+      //fetch and update cart count for user
+      const cartResponse = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain",
+        },
+        body: JSON.stringify({
+          formType: "get-cart-content",
+          userID: result.user.userID,
+        }),
+      });
+      const cartResult = await cartResponse.json();
+      if (cartResult.success) {
+        const tempCart = cartResult.cart || [];
+        localStorage.setItem("luxuriaTemp", JSON.stringify(cartResult.cart));
+        const totalCnt = cartResult.cart.reduce(
+          (total, item) => total + Number(item.quantity),
+          0,
+        );
+
+        setTempStorage(tempCart); //need update the temporary storage
+        setCartCount(totalCnt);
+      }
 
       const loggedUserIcon = "./images/nav/user-logged-in.svg";
       localStorage.setItem("savedUser", JSON.stringify(loggedUserIcon));
       localStorage.setItem("loggedIn", JSON.stringify(paramReturn));
       setLoggedIn(paramReturn);
       setLoggedUser(loggedUserIcon);
+      mergeUserCartAfterLogin(result.user.userID);
       setActiveModal(null);
       setLogging(false);
 

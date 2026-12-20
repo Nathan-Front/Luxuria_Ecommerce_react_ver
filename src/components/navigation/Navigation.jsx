@@ -14,6 +14,7 @@ function Navigation({
   loggedUser,
   likedListModalHandler,
   likedProducts,
+  cartCount,
 }) {
   //save selected language
   const handleLanguageChange = (language) => {
@@ -154,7 +155,7 @@ function Navigation({
             <div className="cart-con">
               <button type="button" id="to-cart">
                 <img src="./images/nav/bag-svgrepo-com.svg" alt="cart-icon" />
-                <span className="cart-cnt"></span>
+                <span className="cart-cnt">{cartCount}</span>
               </button>
             </div>
             <div className="user-con">

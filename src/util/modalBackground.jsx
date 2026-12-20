@@ -29,6 +29,13 @@ function ModalBackground({
   setSelectedColor,
   selectedImage,
   setSelectedImage,
+  tempStorage,
+  setTempStorage,
+  setCartCount,
+  syncUserCart,
+  updateLoader,
+  setShouldCloseModal,
+  mergeUserCartAfterLogin,
 }) {
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -57,6 +64,9 @@ function ModalBackground({
           setLoggedIn={setLoggedIn}
           createAccountModalHandler={createAccountModalHandler}
           setFetchLikes={setFetchLikes}
+          setCartCount={setCartCount}
+          setTempStorage={setTempStorage}
+          mergeUserCartAfterLogin={mergeUserCartAfterLogin}
         />
         <CreateAccountModal
           activeModal={activeModal === "create-account-modal"}
@@ -99,6 +109,12 @@ function ModalBackground({
           selectedImage={selectedImage}
           setSelectedImage={setSelectedImage}
           loggedIn={loggedIn}
+          tempStorage={tempStorage}
+          setTempStorage={setTempStorage}
+          setCartCount={setCartCount}
+          syncUserCart={syncUserCart}
+          updateLoader={updateLoader}
+          setShouldCloseModal={setShouldCloseModal}
         />
       </div>
     </>

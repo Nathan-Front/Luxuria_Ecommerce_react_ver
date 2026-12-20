@@ -219,36 +219,6 @@ function App() {
     }
   };
 
-  //close active modal
-  const closeModalHandler = () => {
-    setActiveModal(null);
-  };
-
-  //create account modal
-  const createAccountModalHandler = () => {
-    setActiveModal("create-account-modal");
-  };
-  //logout modal handler
-  const logoutModalHandler = () => {
-    setActiveModal("logout-modal");
-  };
-  //logout handler
-  const logoutHandler = () => {
-    localStorage.removeItem("loggedIn");
-    localStorage.removeItem("savedUser");
-    setLoggedIn(null);
-    setLoggedUser("./images/nav/user-svgrepo-com.svg");
-    setActiveModal(null);
-    //setFetchLikes([]);
-    setLikedProducts([]);
-  };
-  const cancelLogoutHandler = () => {
-    setActiveModal(null);
-  };
-  //liked list modal handler
-  const likedListModalHandler = () => {
-    setActiveModal("liked-list-modal");
-  };
   //cart modal handler
   const [selectedColor, setSelectedColor] = useState("");
   const [cartOptModal, setCartOptModal] = useState(null);
@@ -287,6 +257,165 @@ function App() {
     openCartColors();
   }, [cartOptModal, products]);
 
+  //temporary cart storage
+  const [tempStorage, setTempStorage] = useState(() => {
+    return JSON.parse(localStorage.getItem("luxuriaTemp")) || [];
+  });
+  //cart counter
+  const [cartCount, setCartCount] = useState(0);
+
+  //sync user cart
+  const shouldCloseModal = useRef(false);
+  const setShouldCloseModal = (value) => {
+    shouldCloseModal.current = value;
+  };
+  const [updateLoader, setUpdateLoader] = useState(false);
+  const syncUserCart = async (loggedUserID, mergedCart, closeModal = false) => {
+    if (closeModal) {
+      setShouldCloseModal(false);
+    }
+    try {
+      setUpdateLoader(true);
+      const cartData = mergedCart.map((item) => ({
+        article_ID: item.No,
+        article_Color: item.color || "-",
+        article_Size: item.size || "-",
+        article_Quantity: Number(item.quantity),
+        article_Image: item.articleImg || "",
+        article_Name: item.imageName || "",
+      }));
+      const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          formType: "userCartCont",
+          userID: loggedUserID,
+          cart: cartData,
+        }),
+      });
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(
+          result.message || alert(languages[selectedLanguage]?.cantAddError),
+        );
+      }
+      return true;
+    } catch (error) {
+      console.error("Cart synchronization failed:", error);
+      alert(languages[selectedLanguage]?.cantAddError);
+    } finally {
+      setUpdateLoader(false);
+    }
+  };
+
+  //merge cart handler
+  const mergeCarts = (savedCart, guestCart) => {
+    //Copies of the items already saved in the user's account
+    const mergedCart = savedCart.map((item) => ({ ...item }));
+
+    guestCart.forEach((guestItem) => {
+      const existingItem = mergedCart.find(
+        (item) =>
+          String(item.No) === String(guestItem.No) &&
+          (item.color || "-") === (guestItem.color || "-") &&
+          (item.size || "-") === (guestItem.size || "-"),
+      );
+
+      if (existingItem) {
+        //If same item add quantity
+        existingItem.quantity =
+          Number(existingItem.quantity) + Number(guestItem.quantity);
+      } else {
+        //Add to merge cart if new item
+        mergedCart.push({ ...guestItem });
+      }
+    });
+    return mergedCart;
+  };
+  //merge user cart and guess cart after login
+  const mergeUserCartAfterLogin = async (userID) => {
+    try {
+      const localCart = JSON.parse(localStorage.getItem("luxuriaTemp") || "[]");
+      if (!localCart.length) return;
+      const cartOwner = localStorage.getItem("luxuriaCartOwner");
+
+      // Only merge guest cart items
+      const guestCart = cartOwner === userID ? [] : localCart;
+      console.log("LOCAL CART:", localCart);
+      console.log("CART OWNER:", cartOwner);
+      console.log("GUEST CART:", guestCart);
+
+      // Retrieve the user's saved cart.
+      const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain",
+        },
+        body: JSON.stringify({
+          formType: "get-cart-content",
+          userID: userID,
+        }),
+      });
+
+      const result = await response.json();
+      console.log("result from merge", result);
+      if (!result.success) {
+        throw new Error(result.message || "Could not retrieve saved cart.");
+      }
+
+      const savedCart = result.cart || [];
+      console.log("SAVED USER CART:", savedCart);
+      // Merge only genuine guest items with the saved account cart.
+      const mergedCart = mergeCarts(savedCart, guestCart);
+      console.log("GUEST CART:", guestCart);
+      console.log("SAVED CART:", savedCart);
+      console.log("MERGED CART:", mergedCart);
+      console.log("MERGED COUNT:", mergedCart.length);
+      // Save the final cart.
+      await syncUserCart(userID, mergedCart, true);
+      const synced = await syncUserCart(userID, mergedCart);
+      console.log("SYNC SUCCESS:", synced);
+      // Update localStorage and identify its owner.
+      localStorage.setItem("luxuriaTemp", JSON.stringify(mergedCart));
+      localStorage.setItem("luxuriaCartOwner", userID);
+      //setCartCount()
+
+      return mergedCart;
+    } catch (error) {
+      console.error("Cart merge failed:", error);
+      throw error;
+    }
+  };
+
+  //close active modal
+  const closeModalHandler = () => {
+    setActiveModal(null);
+  };
+
+  //create account modal
+  const createAccountModalHandler = () => {
+    setActiveModal("create-account-modal");
+  };
+  //logout modal handler
+  const logoutModalHandler = () => {
+    setActiveModal("logout-modal");
+  };
+  //logout handler
+  const logoutHandler = () => {
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("savedUser");
+    setLoggedIn(null);
+    setLoggedUser("./images/nav/user-svgrepo-com.svg");
+    setActiveModal(null);
+    setTempStorage([]);
+    setLikedProducts([]);
+  };
+  const cancelLogoutHandler = () => {
+    setActiveModal(null);
+  };
+  //liked list modal handler
+  const likedListModalHandler = () => {
+    setActiveModal("liked-list-modal");
+  };
   return (
     <>
       <HashRouter>
@@ -299,6 +428,7 @@ function App() {
           loggedUser={loggedUser}
           likedListModalHandler={likedListModalHandler}
           likedProducts={likedProducts}
+          cartCount={cartCount}
         />
         <ModalBackground
           activeModal={activeModal}
@@ -323,6 +453,13 @@ function App() {
           setSelectedColor={setSelectedColor}
           selectedImage={selectedImage}
           setSelectedImage={setSelectedImage}
+          tempStorage={tempStorage}
+          setTempStorage={setTempStorage}
+          setCartCount={setCartCount}
+          syncUserCart={syncUserCart}
+          updateLoader={updateLoader}
+          setShouldCloseModal={setShouldCloseModal}
+          mergeUserCartAfterLogin={mergeUserCartAfterLogin}
         />
         <Routes>
           <Route
