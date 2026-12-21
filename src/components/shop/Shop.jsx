@@ -1,6 +1,7 @@
 import ShopFirstSection from "./ShopFirstSection.jsx";
 import ShopSecondSection from "./ShopSecondSection.jsx";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { fetchProductData } from "../../scripts/fetchProducts.js";
 function Shop({
   selectedLanguage,
@@ -38,6 +39,32 @@ function Shop({
     }
     fetchShopHeroCont();
   }, [setLoader, setLoaderError]);
+
+  //search params
+  const [searchParams, setSearchParams] = useSearchParams();
+  const openCartOfLikedProduct = searchParams.get("addProduct");
+  //use ref to set searched params flag preventing duplicate renderings
+  const processedProduct = useRef(null);
+
+  useEffect(() => {
+    if (!openCartOfLikedProduct || !products.length) return;
+    if (processedProduct.current === openCartOfLikedProduct) return;
+    const addItem = products.find(
+      (item) => Number(item.No) === Number(openCartOfLikedProduct),
+    );
+    if (!addItem) return;
+    processedProduct.current = openCartOfLikedProduct; //set the flag to be true
+    cartModalHandler(addItem.No);
+    const params = new URLSearchParams(searchParams);
+    params.delete("addProduct");
+    setSearchParams(params, { replace: true });
+  }, [
+    openCartOfLikedProduct,
+    products,
+    cartModalHandler,
+    searchParams,
+    setSearchParams,
+  ]);
   return (
     <>
       <ShopFirstSection

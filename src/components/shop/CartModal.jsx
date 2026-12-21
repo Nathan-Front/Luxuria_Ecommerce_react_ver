@@ -4,6 +4,7 @@ import { colorOptions } from "../../scripts/colors.js";
 import { useEffect, useMemo, useState } from "react";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
 import UpdatingLoader from "../../util/updatingLoader.jsx";
+
 function CartModal({
   selectedLanguage,
   activeModal,

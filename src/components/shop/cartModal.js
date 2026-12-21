@@ -1,4 +1,4 @@
-import { displayCartCount } from "../../script/navigation.js";
+/* import { displayCartCount } from "../../script/navigation.js";
 import { colorOptions } from "../../script/colors.js";
 import { hideGlobalAuth, openGlobalAuth } from "../../script/globalAuth.js";
 import { formatPrice } from "../../script/priceFormat.js";
@@ -9,14 +9,14 @@ import {
 } from "../shop/filters.js";
 import { languages, translateColors } from "../../script/translation.js";
 import { GOOGLE_APPS_SCRIPT_URL } from "../../script/index.js";
-import { showSpinner, hideSpinner } from "../../script/index.js";
+import { showSpinner, hideSpinner } from "../../script/index.js"; */
 
-function hideCartModal() {
+/* function hideCartModal() {
   const cartModal = document.querySelector(".cart-modal");
   cartModal.classList.remove("cartModal");
-}
+} */
 
-export function hideModalCartHandler() {
+/* export function hideModalCartHandler() {
   const close = document.querySelector(".close-cart-modal");
   close.addEventListener("click", () => {
     document.querySelector(".product-color").textContent = "";
@@ -35,9 +35,9 @@ export function viewProductDetails() {
       `${changeLanguage === "en" ? "view details not yet available at the moment!" : "ただいま詳細準備中です！"}`,
     );
   };
-}
+} */
 
-export function renderColors(colorArr) {
+/* export function renderColors(colorArr) {
   const changeLanguage = localStorage.getItem("language") || "en";
   const colorCont = document.querySelector(".color-select");
   colorCont.innerHTML = "";
@@ -67,8 +67,8 @@ export function renderColors(colorArr) {
     `;
       colorCont.appendChild(label);
     });
-}
-export function colorInit() {
+} */
+/* export function colorInit() {
   const changeLanguage = localStorage.getItem("language") || "en";
   const colorCont = document.querySelector(".color-select");
   const colorDisplay = document.querySelector(".product-color");
@@ -81,9 +81,9 @@ export function colorInit() {
     selectedColor = "none";
   }
   return selectedColor;
-}
+} */
 
-export function renderCartModalHandler(selectedItem) {
+/* export function renderCartModalHandler(selectedItem) {
   const changeLanguage = localStorage.getItem("language") || "en";
   const colorCont = document.querySelector(".color-select");
   const article = document.querySelector(".cart-article-image");
@@ -164,8 +164,8 @@ export function renderCartModalHandler(selectedItem) {
   sizeSelectHandler(articleSelected);
   productCountHandler(articleSelected);
   saveToCartHandler(articleSelected);
-}
-export function disableSizeHandler(noSize) {
+} */
+/* export function disableSizeHandler(noSize) {
   const sizeContainer = document.querySelector(".size-fieldset");
   const sizeText = document.querySelector(".product-size");
   if (noSize) {
@@ -174,8 +174,8 @@ export function disableSizeHandler(noSize) {
   } else {
     sizeContainer.classList.remove("disabledSize");
   }
-}
-
+} */
+/* 
 export function colorSelectHandler(articleSelected) {
   const colors = document.querySelectorAll('input[name="color"]');
   const colorIndicator = document.querySelector(".product-color");
@@ -199,9 +199,9 @@ export function sizeSelectHandler(articleSelected) {
       saveToCartHandler(articleSelected);
     });
   });
-}
+} */
 
-export function productCountHandler(articleSelected) {
+/* export function productCountHandler(articleSelected) {
   const add = document.getElementById("increase-count");
   const minus = document.getElementById("decrease-count");
   if (!add || !minus) return;
@@ -220,8 +220,8 @@ export function productCountHandler(articleSelected) {
     articleSelected.quantity = cnt;
     saveToCartHandler(articleSelected);
   });
-}
-
+} */
+/* 
 function saveToCartHandler(articleSelected) {
   const changeLanguage = localStorage.getItem("language") || "en";
   const addTocartBtn = document.querySelector(".add-item");
@@ -271,9 +271,9 @@ function saveToCartHandler(articleSelected) {
       hideGlobalAuth();
     }
   };
-}
+} */
 
-export async function syncUserCart(userID, cart) {
+/* export async function syncUserCart(userID, cart) {
   const cartData = cart.map((item) => ({
     article_ID: item.No,
     article_Color: item.color || "-",
@@ -297,7 +297,7 @@ export async function syncUserCart(userID, cart) {
     throw new Error(result.message || "Could not save cart.");
   }
   return result;
-}
+} */
 
 export async function fetchUserCart() {
   const loggedUser = JSON.parse(localStorage.getItem("loggedIn") || "null");
@@ -325,7 +325,7 @@ export async function fetchUserCart() {
   }
 }
 
-function mergeCarts(savedCart, guestCart) {
+/* function mergeCarts(savedCart, guestCart) {
   //Copies of the items already saved in the user's account
   const mergedCart = savedCart.map((item) => ({ ...item }));
 
@@ -395,4 +395,4 @@ export async function mergeUserCartAfterLogin(userID) {
     console.error("Cart merge failed:", error);
     throw error;
   }
-}
+} */

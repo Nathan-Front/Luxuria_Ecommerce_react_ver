@@ -181,15 +181,13 @@ function App() {
     saveToLikedListHandler();
   }, [likedProducts, loggedIn, selectedLanguage]);
 
-  //Delete liked item from list handler
-  const deleteLikedItemHandler = async (productId) => {
+  //Delete liked item from list handler/when opening cart modal from wishlist
+  const deleteLikedItemHandler = async (productId, fromWishList = false) => {
     const id = String(productId);
     if (!loggedIn?.loggedIn) return;
     setLikedLoading(String(productId));
     // Create the updated array
     const updatedLiked = likedProducts.filter((item) => item !== id);
-    //setLikedProducts(id); //for immediate update of the list
-
     try {
       const params = {
         formType: "liked-items",
@@ -206,7 +204,8 @@ function App() {
         throw new Error(result.message || "Failed to update wishlist");
       }
       setLikedProducts(updatedLiked);
-      if (result.success) {
+
+      if (!fromWishList) {
         alert(
           selectedLanguage === "en"
             ? result.message
@@ -229,6 +228,7 @@ function App() {
     const addItem = [...products].find(
       (item) => Number(item.No) === Number(productId),
     );
+    if (!addItem) return;
     const colors = addItem.color
       .split(",")
       .map((color) => color.trim().replaceAll('"', ""));
@@ -247,7 +247,7 @@ function App() {
   };
 
   //cart modal options
-  useEffect(() => {
+  /*  useEffect(() => {
     const openCartColors = () => {
       if (!cartOptModal) return;
       const colorArr = cartOptModal.color
@@ -256,7 +256,7 @@ function App() {
       setColorArr(colorArr);
     };
     openCartColors();
-  }, [cartOptModal, products]);
+  }, [cartOptModal, products]); */
 
   //temporary cart storage
   const [tempStorage, setTempStorage] = useState(() => {
@@ -312,7 +312,6 @@ function App() {
   const mergeCarts = (savedCart, guestCart) => {
     //Copies of the items already saved in the user's account
     const mergedCart = savedCart.map((item) => ({ ...item }));
-
     guestCart.forEach((guestItem) => {
       const existingItem = mergedCart.find(
         (item) =>
@@ -338,10 +337,8 @@ function App() {
       //const localCart = JSON.parse(localStorage.getItem("luxuriaTemp") || "[]");
       if (!tempStorage.length) return;
       const cartOwner = localStorage.getItem("luxuriaCartOwner");
-
       // Only merge guest cart items
       const guestCart = cartOwner ? [] : tempStorage;
-
       // Retrieve the user's saved cart.
       const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
         method: "POST",
@@ -353,19 +350,15 @@ function App() {
           userID: userID,
         }),
       });
-
       const result = await response.json();
-
       if (!result.success) {
         throw new Error(result.message || "Could not retrieve saved cart.");
       }
-
       const savedCart = result.cart || [];
       // Merge only genuine guest items with the saved account cart.
       const mergedCart = mergeCarts(savedCart, guestCart);
       // Save the final cart.
       await syncUserCart(userID, mergedCart, true);
-
       // Update localStorage and identify its owner.
       localStorage.setItem("luxuriaTemp", JSON.stringify(mergedCart));
       localStorage.setItem("luxuriaCartOwner", userID);
@@ -374,7 +367,6 @@ function App() {
         0,
       );
       setCartCount(mergedCart.length > 0 ? totalCnt : 0);
-
       return mergedCart;
     } catch (error) {
       console.error("Cart merge failed:", error);

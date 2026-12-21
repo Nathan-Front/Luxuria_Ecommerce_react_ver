@@ -1,6 +1,7 @@
 import "./likedList.css";
 import { languages } from "../../scripts/translation";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay";
+import { useNavigate } from "react-router-dom";
 function LikedModal({
   selectedLanguage,
   activeModal,
@@ -10,9 +11,15 @@ function LikedModal({
   deleteLikedItemHandler,
   likedLoading,
 }) {
-  const likedItems = products.filter((product) =>
+  let likedItems = products.filter((product) =>
     likedProducts.includes(String(product.No)),
   );
+  //redirect to shop cart modal
+  const navigate = useNavigate();
+  const addToCarLikedItemHandler = async (productId) => {
+    await deleteLikedItemHandler(productId, true);
+    navigate(`/Shop?addProduct=${productId}`);
+  };
   return (
     <>
       <aside className={`liked-modal${activeModal ? " openLikedModal" : ""}`}>
@@ -59,7 +66,10 @@ function LikedModal({
                   />
                 </p>
                 <div>
-                  <button className="liked-add-button">
+                  <button
+                    className="liked-add-button"
+                    onClick={() => addToCarLikedItemHandler(item.No)}
+                  >
                     <img
                       src="./images/shop/secondSection/cart-bag.svg"
                       alt="cart"
@@ -70,7 +80,7 @@ function LikedModal({
                   </button>
                   <button
                     className="liked-remove-button"
-                    onClick={() => deleteLikedItemHandler(item.No)}
+                    onClick={() => deleteLikedItemHandler(item.No, false)}
                   >
                     <img
                       src="./images/cart/secondSection/delete.svg"

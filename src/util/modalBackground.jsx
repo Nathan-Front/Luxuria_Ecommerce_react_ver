@@ -36,6 +36,7 @@ function ModalBackground({
   updateLoader,
   setShouldCloseModal,
   mergeUserCartAfterLogin,
+  addToCarLikedItemHandler,
 }) {
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -96,6 +97,8 @@ function ModalBackground({
           products={products}
           deleteLikedItemHandler={deleteLikedItemHandler}
           likedLoading={likedLoading}
+          addToCarLikedItemHandler={addToCarLikedItemHandler}
+          setCartCount={setCartCount}
         />
         <CartModal
           selectedLanguage={selectedLanguage}

@@ -13,7 +13,7 @@ import { hideUserWindow } from "../../script/index.js";
 import { languages } from "../../script/translation.js";
 
 //get product data from reusable fetch function
-export async function likedItemsModal() {
+/* export async function likedItemsModal() {
   const container = document.querySelector(".liked-modal");
   const fetchDataArr = await fetchProductData({
     sheetName: "shop-articles",
@@ -95,7 +95,7 @@ export function showLikedItemModal(products) {
   });
 
   closeLikedModal();
-}
+} */
 
 function addToCarLikedItem() {
   const addToCartBtn = document.querySelectorAll(".liked-add-button");
