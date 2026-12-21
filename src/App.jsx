@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
 import { languages } from "./scripts/translation.js";
 import { GOOGLE_APPS_SCRIPT_URL } from "./scripts/index.js";
+import UpdatingLoader from "./util/updatingLoader.jsx";
 
 function App() {
   //select language
@@ -270,7 +271,7 @@ function App() {
     shouldCloseModal.current = value;
   };
   const [updateLoader, setUpdateLoader] = useState(false);
-  const syncUserCart = async (loggedUserID, mergedCart, closeModal = false) => {
+  const syncUserCart = async (userID, mergedCart, closeModal = false) => {
     if (closeModal) {
       setShouldCloseModal(false);
     }
@@ -288,7 +289,7 @@ function App() {
         method: "POST",
         body: JSON.stringify({
           formType: "userCartCont",
-          userID: loggedUserID,
+          userID,
           cart: cartData,
         }),
       });
@@ -319,7 +320,6 @@ function App() {
           (item.color || "-") === (guestItem.color || "-") &&
           (item.size || "-") === (guestItem.size || "-"),
       );
-
       if (existingItem) {
         //If same item add quantity
         existingItem.quantity =
@@ -334,15 +334,13 @@ function App() {
   //merge user cart and guess cart after login
   const mergeUserCartAfterLogin = async (userID) => {
     try {
-      const localCart = JSON.parse(localStorage.getItem("luxuriaTemp") || "[]");
-      if (!localCart.length) return;
+      setUpdateLoader(true);
+      //const localCart = JSON.parse(localStorage.getItem("luxuriaTemp") || "[]");
+      if (!tempStorage.length) return;
       const cartOwner = localStorage.getItem("luxuriaCartOwner");
 
       // Only merge guest cart items
-      const guestCart = cartOwner === userID ? [] : localCart;
-      console.log("LOCAL CART:", localCart);
-      console.log("CART OWNER:", cartOwner);
-      console.log("GUEST CART:", guestCart);
+      const guestCart = cartOwner ? [] : tempStorage;
 
       // Retrieve the user's saved cart.
       const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
@@ -357,32 +355,32 @@ function App() {
       });
 
       const result = await response.json();
-      console.log("result from merge", result);
+
       if (!result.success) {
         throw new Error(result.message || "Could not retrieve saved cart.");
       }
 
       const savedCart = result.cart || [];
-      console.log("SAVED USER CART:", savedCart);
       // Merge only genuine guest items with the saved account cart.
       const mergedCart = mergeCarts(savedCart, guestCart);
-      console.log("GUEST CART:", guestCart);
-      console.log("SAVED CART:", savedCart);
-      console.log("MERGED CART:", mergedCart);
-      console.log("MERGED COUNT:", mergedCart.length);
       // Save the final cart.
       await syncUserCart(userID, mergedCart, true);
-      const synced = await syncUserCart(userID, mergedCart);
-      console.log("SYNC SUCCESS:", synced);
+
       // Update localStorage and identify its owner.
       localStorage.setItem("luxuriaTemp", JSON.stringify(mergedCart));
       localStorage.setItem("luxuriaCartOwner", userID);
-      //setCartCount()
+      const totalCnt = mergedCart.reduce(
+        (total, item) => total + Number(item.quantity),
+        0,
+      );
+      setCartCount(mergedCart.length > 0 ? totalCnt : 0);
 
       return mergedCart;
     } catch (error) {
       console.error("Cart merge failed:", error);
       throw error;
+    } finally {
+      setUpdateLoader(false);
     }
   };
 
@@ -403,6 +401,7 @@ function App() {
   const logoutHandler = () => {
     localStorage.removeItem("loggedIn");
     localStorage.removeItem("savedUser");
+    localStorage.removeItem("luxuriaCartOwner");
     setLoggedIn(null);
     setLoggedUser("./images/nav/user-svgrepo-com.svg");
     setActiveModal(null);
@@ -419,6 +418,7 @@ function App() {
   return (
     <>
       <HashRouter>
+        {updateLoader && <UpdatingLoader selectedLanguage={selectedLanguage} />}
         <Navigation
           selectedLanguage={selectedLanguage}
           setSelectedLanguage={setSelectedLanguage}
