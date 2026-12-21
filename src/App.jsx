@@ -3,6 +3,7 @@ import Footer from "./components/footer/Footer.jsx";
 import ModalBackground from "./util/modalBackground.jsx";
 import Home from "./components/index/Home.jsx";
 import Shop from "./components/shop/Shop.jsx";
+import Cart from "./components/cart/Cart.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
@@ -484,6 +485,18 @@ function App() {
                 loaderError={loaderError}
                 setLoaderError={setLoaderError}
                 cartModalHandler={cartModalHandler}
+              />
+            }
+          />
+          <Route
+            path="/Cart"
+            element={
+              <Cart
+                selectedLanguage={selectedLanguage}
+                loader={loader}
+                setLoader={setLoader}
+                loaderError={loaderError}
+                setLoaderError={setLoaderError}
               />
             }
           />

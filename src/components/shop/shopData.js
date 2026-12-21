@@ -13,7 +13,7 @@ import {
   disableSizeHandler,
   renderColors,
   viewProductDetails,
-} from "../../../original files/cart/cartModal.js";
+} from "../cart/cartModal.js";
 import { fetchProductData } from "../../script/fetchProducts.js";
 import { updatePriceDisplay } from "../../components/shop/filters.js";
 import { updateWishlist } from "../index/indexData.js";

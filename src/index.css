@@ -228,11 +228,19 @@ nav {
 .search> button> img {
     width: 20px;
 }
-.search-info-con> div> button {
+.search-info-con> div> button,
+.search-info-con> div> .go-to-cart {
     width: 20px;
     position: relative;
+    display: inline-block;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: center;
 }
-.search-info-con> div> button> img {
+.search-info-con> div> button> img,
+.search-info-con> div> .go-to-cart> img {
     width: 100%;
 }
 .likes-cnt {

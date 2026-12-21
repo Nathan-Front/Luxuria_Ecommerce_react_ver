@@ -153,10 +153,10 @@ function Navigation({
               </button>
             </div>
             <div className="cart-con">
-              <button type="button" id="to-cart">
+              <Link to={"/Cart"} id="to-cart" className="go-to-cart">
                 <img src="./images/nav/bag-svgrepo-com.svg" alt="cart-icon" />
                 <span className="cart-cnt">{cartCount}</span>
-              </button>
+              </Link>
             </div>
             <div className="user-con">
               <button
