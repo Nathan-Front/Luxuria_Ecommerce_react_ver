@@ -497,6 +497,7 @@ function App() {
                 setLoader={setLoader}
                 loaderError={loaderError}
                 setLoaderError={setLoaderError}
+                products={products}
               />
             }
           />

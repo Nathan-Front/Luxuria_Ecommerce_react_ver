@@ -1,4 +1,4 @@
-import { fetchProductData } from "../../script/fetchProducts.js";
+/* import { fetchProductData } from "../../script/fetchProducts.js";
 
 export async function fetchCartHeroCont() {
   const container = document.querySelector(".cart-first-sec");
@@ -23,4 +23,4 @@ export function renderCartCont(cartHero) {
     changeLanguage === "en" ? cartHero[0].text : cartHero[0].textJA;
   background.src = `./images/cart/firstSection/${cartHero[0].heroImg}.webp`;
   background.alt = cartHero[0].heroImgAlt;
-}
+} */
