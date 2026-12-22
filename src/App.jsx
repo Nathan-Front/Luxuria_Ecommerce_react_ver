@@ -277,7 +277,9 @@ function App() {
       setShouldCloseModal(false);
     }
     try {
-      setUpdateLoader(true);
+      if (closeModal) {
+        setUpdateLoader(true);
+      }
       const cartData = mergedCart.map((item) => ({
         article_ID: item.No,
         article_Color: item.color || "-",
@@ -498,6 +500,11 @@ function App() {
                 loaderError={loaderError}
                 setLoaderError={setLoaderError}
                 products={products}
+                settings={settings}
+                loggedIn={loggedIn}
+                syncUserCart={syncUserCart}
+                tempStorage={tempStorage}
+                setTempStorage={setTempStorage}
               />
             }
           />

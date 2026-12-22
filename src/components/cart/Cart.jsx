@@ -10,6 +10,11 @@ function Cart({
   loaderError,
   setLoaderError,
   products,
+  settings,
+  loggedIn,
+  syncUserCart,
+  tempStorage,
+  setTempStorage,
 }) {
   //cart hero
   const [cartHero, setCartHero] = useState([]);
@@ -67,6 +72,11 @@ function Cart({
       <CartSecondSection
         selectedLanguage={selectedLanguage}
         products={products}
+        settings={settings}
+        loggedIn={loggedIn}
+        syncUserCart={syncUserCart}
+        tempStorage={tempStorage}
+        setTempStorage={setTempStorage}
       />
     </>
   );

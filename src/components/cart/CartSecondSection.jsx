@@ -1,18 +1,22 @@
 import "./cartSecondSection.css";
 import { languages, translateColors } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 
-function CartSecondSection({ selectedLanguage, products }) {
+function CartSecondSection({
+  selectedLanguage,
+  products,
+  settings,
+  loggedIn,
+  syncUserCart,
+  tempStorage,
+  setTempStorage,
+}) {
   //cart summary
-  const [tempCart, setTempCart] = useState(() => {
-    const tempCart = localStorage.getItem("luxuriaTemp");
-    return tempCart ? JSON.parse(tempCart) : [];
-  });
 
   const newCart = useMemo(() => {
-    if (!products.length || !tempCart.length) return [];
-    return tempCart
+    if (!products.length || !tempStorage.length) return [];
+    return tempStorage
       .map((cartItem) => {
         const product = products.find(
           (item) => String(item.No) === String(cartItem.No),
@@ -27,8 +31,77 @@ function CartSecondSection({ selectedLanguage, products }) {
         };
       })
       .filter(Boolean); //removes falsy values keeps everything true/false only
-  }, [products, tempCart]);
+  }, [products, tempStorage]);
 
+  //increase and decrease quantity handler
+  const increaseHandler = async (productNo, color, size) => {
+    try {
+      const updatedCart = [...tempStorage];
+      const index = updatedCart.findIndex(
+        (item) =>
+          String(item.No) === String(productNo) &&
+          item.color === color &&
+          item.size === size,
+      );
+      if (index !== -1) {
+        updatedCart[index].quantity = Number(updatedCart[index].quantity) + 1;
+      }
+      setTempStorage(updatedCart);
+      //Sync the updated cart with GoogleSheets
+      await syncUserCart(loggedIn.userID, updatedCart, false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const decreaseHandler = async (productNo, color, size) => {
+    try {
+      const updatedCart = [...tempStorage];
+      const index = updatedCart.findIndex(
+        (item) =>
+          String(item.No) === String(productNo) &&
+          item.color === color &&
+          item.size === size,
+      );
+
+      if (index === -1 || Number(updatedCart[index].quantity) <= 1) {
+        return;
+      }
+
+      updatedCart[index].quantity -= 1;
+      setTempStorage(updatedCart);
+      //Sync the updated cart with GoogleSheets
+      await syncUserCart(loggedIn.userID, updatedCart, false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  //cart summary calculations
+  const renderCosts = useMemo(() => {
+    const subtotal = tempStorage.reduce((total, storeItem) => {
+      const foundItem = products.find(
+        (item) => String(item.No) === String(storeItem.No),
+      );
+      if (!foundItem) return total;
+      return total + Number(foundItem.price) * Number(storeItem.quantity);
+    }, 0);
+    const displayDelFee = Number(settings[0]?.shippingFee);
+    const displayTax = Number(settings[0]?.taxFee * subtotal);
+    const displayTotal =
+      Number(subtotal) +
+      Number(settings[0]?.taxFee * subtotal) +
+      Number(
+        subtotal > Number(settings[0]?.difference)
+          ? 0
+          : Number(settings[0]?.shippingFee),
+      );
+    return {
+      subtotal,
+      displayDelFee,
+      displayTax,
+      displayTotal,
+    };
+  }, [products, settings, tempStorage]);
   return (
     <>
       <section className="cart-second-sec">
@@ -92,11 +165,23 @@ function CartSecondSection({ selectedLanguage, products }) {
                     </span>
                   </p>
                   <div>
-                    <button type="button" className="summary-decrease-count">
+                    <button
+                      type="button"
+                      className="summary-decrease-count"
+                      onClick={() =>
+                        decreaseHandler(item.No, item.color, item.size)
+                      }
+                    >
                       -
                     </button>
                     <span className="summary-cart-count">{item?.quantity}</span>
-                    <button type="button" className="summary-increase-count">
+                    <button
+                      type="button"
+                      className="summary-increase-count"
+                      onClick={() =>
+                        increaseHandler(item.No, item.color, item.size)
+                      }
+                    >
                       +
                     </button>
                   </div>
@@ -113,22 +198,46 @@ function CartSecondSection({ selectedLanguage, products }) {
           <div className="summary-totals">
             <p>
               <span>{languages[selectedLanguage]?.summarySubTotal}</span>
-              <span className="summary-subtotal">00</span>
+              <span className="summary-subtotal">
+                <CurrencyDisplay
+                  amount={renderCosts.subtotal}
+                  language={selectedLanguage}
+                  wholeNumber={false}
+                />
+              </span>
             </p>
 
             <p>
               <span>{languages[selectedLanguage]?.summaryDeliveryFee}</span>
-              <span className="summary-del-fee">00</span>
+              <span className="summary-del-fee">
+                <CurrencyDisplay
+                  amount={renderCosts.displayDelFee}
+                  language={selectedLanguage}
+                  wholeNumber={true}
+                />
+              </span>
             </p>
 
             <p>
               <span>{languages[selectedLanguage]?.summaryEstimatedTax}</span>
-              <span className="summary-tax">00</span>
+              <span className="summary-tax">
+                <CurrencyDisplay
+                  amount={renderCosts.displayTax}
+                  language={selectedLanguage}
+                  wholeNumber={false}
+                />
+              </span>
             </p>
 
             <p>
               <span>{languages[selectedLanguage]?.summaryTotal}</span>
-              <span className="summary-total">00</span>
+              <span className="summary-total">
+                <CurrencyDisplay
+                  amount={renderCosts.displayTotal}
+                  language={selectedLanguage}
+                  wholeNumber={true}
+                />
+              </span>
             </p>
           </div>
         </div>
