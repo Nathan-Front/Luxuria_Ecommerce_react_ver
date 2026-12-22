@@ -85,9 +85,6 @@ function CartModal({
         selectedColor !== "none" ? selectedImage : cartOptModal?.articleImg,
       imageName: selectedColor !== "none" ? imageName : selectedColor,
     };
-    console.log("NEW ITEM:", articleSelected);
-    console.log("CURRENT CART:", tempStorage);
-
     tempStorage.forEach((item) => {
       console.log({
         sameNo: String(item.No) === String(articleSelected.No),
@@ -101,7 +98,6 @@ function CartModal({
         String(item?.color || "-") === String(articleSelected?.color || "-") &&
         String(item?.size || "-") === String(articleSelected?.size || "-"),
     );
-
     //for synchronizing with saving to googlesheet
     const updatedCart = (() => {
       const existingItem = tempStorage.find(
@@ -141,9 +137,7 @@ function CartModal({
           : languages.ja.addedToCartText,
     );
   };
-  useEffect(() => {
-    console.log("CART MODAL TEMP STORAGE UPDATED:", tempStorage);
-  }, [tempStorage]);
+
   //cart count
   const cartCnt = useMemo(() => {
     const totalCnt = tempStorage.reduce(

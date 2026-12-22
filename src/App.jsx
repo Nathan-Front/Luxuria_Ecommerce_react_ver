@@ -254,10 +254,6 @@ function App() {
   //cart counter
   const [cartCount, setCartCount] = useState(0);
 
-  useEffect(() => {
-    console.log("PARENT TEMP STORAGE UPDATED:", tempStorage);
-  }, [tempStorage]);
-
   //sync user cart
   const shouldCloseModal = useRef(false);
   const setShouldCloseModal = (value) => {

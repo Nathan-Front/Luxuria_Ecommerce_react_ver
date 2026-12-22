@@ -113,7 +113,7 @@ export async function renderTemporaryCart(products) {
   renderTotalCosts(products);
   deleteItemHandler(products);
 }
-
+/* 
 function increaseDecreaseQuantity(products) {
   const summaryList = document.querySelector(".cart-summary-list");
   const summaryAdd = summaryList.querySelectorAll(".summary-increase-count");
@@ -121,8 +121,7 @@ function increaseDecreaseQuantity(products) {
 
   summaryAdd.forEach((btn) => {
     btn.addEventListener("click", async () => {
-      /* openGlobalAuth();
-      showSpinner(); */
+     
       try {
         const li = btn.closest("li");
         const productNo = String(li.dataset.productNo);
@@ -148,16 +147,12 @@ function increaseDecreaseQuantity(products) {
         displayCartCount();
       } catch (error) {
         console.log(error);
-      } /* finally {
-        hideSpinner();
-        hideGlobalAuth();
-      } */
+      }
     });
   });
   summaryMinus.forEach((btn) => {
     btn.addEventListener("click", async () => {
-      /*  openGlobalAuth();
-      showSpinner(); */
+      
       try {
         const li = btn.closest("li");
         const productNo = String(li.dataset.productNo);
@@ -183,13 +178,10 @@ function increaseDecreaseQuantity(products) {
         displayCartCount();
       } catch (error) {
         console.log(error);
-      } /*  finally {
-        hideSpinner();
-        hideGlobalAuth();
-      } */
+      }
     });
   });
-}
+} */
 
 function deleteItemHandler(products) {
   const delBtn = document.querySelectorAll(".delete-item");

@@ -2,6 +2,7 @@ import "./cartSecondSection.css";
 import { languages, translateColors } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay";
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 
 function CartSecondSection({
   selectedLanguage,
@@ -13,7 +14,6 @@ function CartSecondSection({
   setTempStorage,
 }) {
   //cart summary
-
   const newCart = useMemo(() => {
     if (!products.length || !tempStorage.length) return [];
     return tempStorage
@@ -62,17 +62,34 @@ function CartSecondSection({
           item.color === color &&
           item.size === size,
       );
-
       if (index === -1 || Number(updatedCart[index].quantity) <= 1) {
         return;
       }
-
       updatedCart[index].quantity -= 1;
       setTempStorage(updatedCart);
       //Sync the updated cart with GoogleSheets
       await syncUserCart(loggedIn.userID, updatedCart, false);
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  //delete item
+  const deleteFromCartHandler = async (productNo, color, size) => {
+    try {
+      const newCart = tempStorage.filter(
+        (item) =>
+          !(
+            String(item.No) === String(productNo) &&
+            String(item.color) === String(color) &&
+            String(item.size) === String(size)
+          ),
+      );
+      setTempStorage(newCart);
+      await syncUserCart(loggedIn.userID, newCart, true);
+      alert(languages[selectedLanguage]?.itemDeletedText);
+    } catch (error) {
+      console.log("Failed to delete", error);
     }
   };
 
@@ -91,11 +108,8 @@ function CartSecondSection({
         : subtotal > Number(settings[0]?.difference)
           ? 0
           : Number(settings[0]?.shippingFee);
-
     const displayTax = subtotal * Number(settings[0]?.taxFee || 0);
-
     const displayTotal = subtotal + displayTax + displayDelFee;
-
     return {
       subtotal,
       displayDelFee,
@@ -107,7 +121,7 @@ function CartSecondSection({
     <>
       <section className="cart-second-sec">
         <div className="summary-left-container">
-          <p className="summary-title">
+          <p className="summary-title-p">
             {languages[selectedLanguage]?.yourItems}
           </p>
           {newCart.length === 0 && (
@@ -187,7 +201,13 @@ function CartSecondSection({
                       +
                     </button>
                   </div>
-                  <button type="button" className="delete-item">
+                  <button
+                    type="button"
+                    className="delete-item"
+                    onClick={() =>
+                      deleteFromCartHandler(item.No, item.color, item.size)
+                    }
+                  >
                     <img
                       src="./images/cart/secondSection/delete.svg"
                       alt="delete-button"
@@ -292,10 +312,13 @@ function CartSecondSection({
             </div>
           </div>
           <div>
-            <a href="checkout.html" className="to-checkout">
+            <Link
+              to="checkout.html"
+              className={`to-checkout ${newCart.length !== 0 ? "enableCheckout" : ""}`}
+            >
               <span>{languages[selectedLanguage]?.summaryProceed}</span>
               <span> →</span>
-            </a>
+            </Link>
           </div>
           <div>
             <a href="shop.html" className="continue-shopping">
