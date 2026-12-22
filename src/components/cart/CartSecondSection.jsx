@@ -85,16 +85,17 @@ function CartSecondSection({
       if (!foundItem) return total;
       return total + Number(foundItem.price) * Number(storeItem.quantity);
     }, 0);
-    const displayDelFee = Number(settings[0]?.shippingFee);
-    const displayTax = Number(settings[0]?.taxFee * subtotal);
-    const displayTotal =
-      Number(subtotal) +
-      Number(settings[0]?.taxFee * subtotal) +
-      Number(
-        subtotal > Number(settings[0]?.difference)
+    const displayDelFee =
+      subtotal === 0
+        ? 0
+        : subtotal > Number(settings[0]?.difference)
           ? 0
-          : Number(settings[0]?.shippingFee),
-      );
+          : Number(settings[0]?.shippingFee);
+
+    const displayTax = subtotal * Number(settings[0]?.taxFee || 0);
+
+    const displayTotal = subtotal + displayTax + displayDelFee;
+
     return {
       subtotal,
       displayDelFee,
@@ -106,8 +107,9 @@ function CartSecondSection({
     <>
       <section className="cart-second-sec">
         <div className="summary-left-container">
-          <p>{languages[selectedLanguage]?.yourItems}</p>
-          <div className="cart-product-loading"></div>
+          <p className="summary-title">
+            {languages[selectedLanguage]?.yourItems}
+          </p>
           {newCart.length === 0 && (
             <p className="storage-zero">
               {languages[selectedLanguage]?.noItemOnCartText}
@@ -208,7 +210,7 @@ function CartSecondSection({
             </p>
 
             <p>
-              <span>{languages[selectedLanguage]?.summaryDeliveryFee}</span>
+              <span>{languages[selectedLanguage]?.summaryDeliveryFee}:</span>
               <span className="summary-del-fee">
                 <CurrencyDisplay
                   amount={renderCosts.displayDelFee}
@@ -219,7 +221,7 @@ function CartSecondSection({
             </p>
 
             <p>
-              <span>{languages[selectedLanguage]?.summaryEstimatedTax}</span>
+              <span>{languages[selectedLanguage]?.summaryEstimatedTax}:</span>
               <span className="summary-tax">
                 <CurrencyDisplay
                   amount={renderCosts.displayTax}

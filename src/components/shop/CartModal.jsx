@@ -77,39 +77,31 @@ function CartModal({
     const imageName = `${cartOptModal.articleImg}_${colorName}`;
     const articleSelected = {
       No: cartOptModal?.No,
-      color: selectedColor !== "none" ? selectedColor : "-",
+      color:
+        selectedColor !== "none" && selectedColor !== "" ? selectedColor : "-",
       size: noAvailableSize ? "-" : selectedSize,
       quantity: selectQuantity,
       articleImg:
         selectedColor !== "none" ? selectedImage : cartOptModal?.articleImg,
       imageName: selectedColor !== "none" ? imageName : selectedColor,
     };
+    console.log("NEW ITEM:", articleSelected);
+    console.log("CURRENT CART:", tempStorage);
+
+    tempStorage.forEach((item) => {
+      console.log({
+        sameNo: String(item.No) === String(articleSelected.No),
+        sameColor: String(item.color || "-") === String(articleSelected.color),
+        sameSize: String(item.size || "-") === String(articleSelected.size),
+      });
+    });
     const itemExist = tempStorage.find(
       (item) =>
         String(item?.No) === String(articleSelected?.No) &&
         String(item?.color || "-") === String(articleSelected?.color || "-") &&
         String(item?.size || "-") === String(articleSelected?.size || "-"),
     );
-    setTempStorage((prev) => {
-      const existingItem = prev.find(
-        (item) =>
-          String(item?.No) === String(articleSelected?.No) &&
-          String(item?.color || "-") ===
-            String(articleSelected?.color || "-") &&
-          String(item?.size || "-") === String(articleSelected?.size || "-"),
-      );
-      if (existingItem) {
-        return prev.map((item) =>
-          item === existingItem
-            ? {
-                ...item,
-                quantity: item?.quantity + articleSelected?.quantity,
-              }
-            : item,
-        );
-      }
-      return [...prev, articleSelected];
-    });
+
     //for synchronizing with saving to googlesheet
     const updatedCart = (() => {
       const existingItem = tempStorage.find(
@@ -121,7 +113,11 @@ function CartModal({
       return existingItem
         ? tempStorage.map((item) =>
             item === existingItem
-              ? { ...item, quantity: Number(item.quantity) + 1 }
+              ? {
+                  ...item,
+                  quantity:
+                    Number(item.quantity) + Number(articleSelected.quantity),
+                }
               : item,
           )
         : [...tempStorage, articleSelected];
@@ -145,7 +141,9 @@ function CartModal({
           : languages.ja.addedToCartText,
     );
   };
-
+  useEffect(() => {
+    console.log("CART MODAL TEMP STORAGE UPDATED:", tempStorage);
+  }, [tempStorage]);
   //cart count
   const cartCnt = useMemo(() => {
     const totalCnt = tempStorage.reduce(

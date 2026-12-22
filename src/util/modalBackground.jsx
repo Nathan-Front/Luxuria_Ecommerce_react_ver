@@ -65,8 +65,7 @@ function ModalBackground({
           setLoggedIn={setLoggedIn}
           createAccountModalHandler={createAccountModalHandler}
           setFetchLikes={setFetchLikes}
-          setCartCount={setCartCount}
-          setTempStorage={setTempStorage}
+          tempStorage={tempStorage}
           mergeUserCartAfterLogin={mergeUserCartAfterLogin}
         />
         <CreateAccountModal

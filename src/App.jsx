@@ -247,24 +247,16 @@ function App() {
     setActiveModal("cart-modal");
   };
 
-  //cart modal options
-  /*  useEffect(() => {
-    const openCartColors = () => {
-      if (!cartOptModal) return;
-      const colorArr = cartOptModal.color
-        .split(",")
-        .map((color) => color.trim().replaceAll('"', ""));
-      setColorArr(colorArr);
-    };
-    openCartColors();
-  }, [cartOptModal, products]); */
-
   //temporary cart storage
   const [tempStorage, setTempStorage] = useState(() => {
     return JSON.parse(localStorage.getItem("luxuriaTemp")) || [];
   });
   //cart counter
   const [cartCount, setCartCount] = useState(0);
+
+  useEffect(() => {
+    console.log("PARENT TEMP STORAGE UPDATED:", tempStorage);
+  }, [tempStorage]);
 
   //sync user cart
   const shouldCloseModal = useRef(false);
@@ -334,14 +326,14 @@ function App() {
     return mergedCart;
   };
   //merge user cart and guess cart after login
-  const mergeUserCartAfterLogin = async (userID) => {
+  const mergeUserCartAfterLogin = async (userID, guestCart) => {
     try {
       setUpdateLoader(true);
       //const localCart = JSON.parse(localStorage.getItem("luxuriaTemp") || "[]");
       if (!tempStorage.length) return;
-      const cartOwner = localStorage.getItem("luxuriaCartOwner");
+      //const cartOwner = localStorage.getItem("luxuriaCartOwner");
       // Only merge guest cart items
-      const guestCart = cartOwner ? [] : tempStorage;
+      //const guestCart = cartOwner ? [] : tempStorage;
       // Retrieve the user's saved cart.
       const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
         method: "POST",
@@ -363,6 +355,7 @@ function App() {
       // Save the final cart.
       await syncUserCart(userID, mergedCart, true);
       // Update localStorage and identify its owner.
+      setTempStorage(mergedCart);
       localStorage.setItem("luxuriaTemp", JSON.stringify(mergedCart));
       localStorage.setItem("luxuriaCartOwner", userID);
       const totalCnt = mergedCart.reduce(

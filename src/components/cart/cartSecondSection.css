@@ -17,20 +17,20 @@
     flex-direction: column;
     position: relative;
 }
-.summary-left-container> p {
+.summary-title {
     text-transform: uppercase;
     font-weight: 500;
     padding: 16px;
     position: relative;
 }
-.summary-left-container> p::after {
+.summary-title::after {
     content: "";
     width: 50%;
     height: 2px;
     background-color: #B5A078;
     position: absolute;
     top: 50%;
-    left: 120px;
+    left: 205px;
     transform: translateY(-50%);
     border-radius: 999px;
 }
@@ -302,8 +302,11 @@
         grid-template-columns: 1fr;
         padding: 20px 0;
     }
-    .summary-left-container> p {
+    .summary-title {
         padding: 16px 0;
+    }
+    .summary-title::after {
+        left: 160px;
     }
     .cart-second-sec> div {
         width: 90%;
