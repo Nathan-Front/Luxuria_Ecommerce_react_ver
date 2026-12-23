@@ -30,7 +30,7 @@ function ShopSecondSection({
     });
   };
 
-  //price filter
+  //price filter render
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(200);
   const minSlider = useRef(null);
@@ -62,17 +62,31 @@ function ShopSecondSection({
   `;
   }, [left, right]);
 
-  //pagination
+  const [category, setCategory] = useState([]);
   const cardsPerPage = 12; //max 12 product per page
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPage = Math.ceil(products.length / cardsPerPage); //compute total page
+  //category filter handler
+  const categoryHandler = (value, checked) => {
+    setCategory((prev) =>
+      checked ? [...prev, value] : prev.filter((item) => item !== value),
+    );
+    setCurrentPage(1);
+  };
+
+  //new product array after filtering
+  const filteredProducts = products.filter(
+    (item) => category.length === 0 || category.includes(item.category),
+  );
+
+  //pagination
+  const totalPage = Math.ceil(filteredProducts.length / cardsPerPage); //compute total page
   //get products per page
   const productPerPage = useMemo(() => {
-    const reversedProducts = [...products].reverse(); //do reverse here
+    const reversedProducts = [...filteredProducts].reverse(); //do reverse here
     const start = (currentPage - 1) * cardsPerPage;
     const end = start + cardsPerPage;
     return reversedProducts.slice(start, end);
-  }, [products, currentPage]);
+  }, [filteredProducts, currentPage]);
   //onClick change page
   const handlePageChange = (page) => {
     setCurrentPage(page);
@@ -81,10 +95,14 @@ function ShopSecondSection({
       block: "start",
     });
   };
+
   //display counters
   const startCount =
-    products.length === 0 ? 0 : (currentPage - 1) * cardsPerPage + 1;
-  const endCount = Math.min(currentPage * cardsPerPage, products.length);
+    filteredProducts.length === 0 ? 0 : (currentPage - 1) * cardsPerPage + 1;
+  const endCount = Math.min(
+    currentPage * cardsPerPage,
+    filteredProducts.length,
+  );
 
   return (
     <>
@@ -138,27 +156,69 @@ function ShopSecondSection({
               className={`category-fieldset hide-select-cont ${activeFilter === "category-filter" ? "activeFilterOpt" : ""}`}
             >
               <label>
-                <input type="checkbox" name="category" value="men" />
+                <input
+                  type="checkbox"
+                  name="category"
+                  value="men"
+                  onChange={(e) =>
+                    categoryHandler(e.target.value, e.target.checked)
+                  }
+                />
                 <span>{languages[selectedLanguage]?.filterMen}</span>
               </label>
               <label>
-                <input type="checkbox" name="category" value="women" />
+                <input
+                  type="checkbox"
+                  name="category"
+                  value="women"
+                  onChange={(e) =>
+                    categoryHandler(e.target.value, e.target.checked)
+                  }
+                />
                 <span>{languages[selectedLanguage]?.filterWomen}</span>
               </label>
               <label>
-                <input type="checkbox" name="category" value="dress" />
+                <input
+                  type="checkbox"
+                  name="category"
+                  value="dress"
+                  onChange={(e) =>
+                    categoryHandler(e.target.value, e.target.checked)
+                  }
+                />
                 <span>{languages[selectedLanguage]?.filterDresses}</span>
               </label>
               <label>
-                <input type="checkbox" name="category" value="tops" />
+                <input
+                  type="checkbox"
+                  name="category"
+                  value="tops"
+                  onChange={(e) =>
+                    categoryHandler(e.target.value, e.target.checked)
+                  }
+                />
                 <span>{languages[selectedLanguage]?.filterTops}</span>
               </label>
               <label>
-                <input type="checkbox" name="category" value="bags" />
+                <input
+                  type="checkbox"
+                  name="category"
+                  value="bags"
+                  onChange={(e) =>
+                    categoryHandler(e.target.value, e.target.checked)
+                  }
+                />
                 <span>{languages[selectedLanguage]?.filterBags}</span>
               </label>
               <label>
-                <input type="checkbox" name="category" value="accessory" />
+                <input
+                  type="checkbox"
+                  name="category"
+                  value="accessory"
+                  onChange={(e) =>
+                    categoryHandler(e.target.value, e.target.checked)
+                  }
+                />
                 <span>{languages[selectedLanguage]?.filterAccessories}</span>
               </label>
             </fieldset>
@@ -280,7 +340,7 @@ function ShopSecondSection({
             <span className="start-count">{startCount}</span> -{" "}
             <span className="end-count">{endCount}</span>
             <span>{` ${languages[selectedLanguage]?.countOutOF}`}</span>
-            <span className="total-count">{` ${products.length}`}</span>
+            <span className="total-count">{` ${filteredProducts.length}`}</span>
             <span>{languages[selectedLanguage]?.countTotalJA}</span>
           </p>
           {loader && <Loaders />}
