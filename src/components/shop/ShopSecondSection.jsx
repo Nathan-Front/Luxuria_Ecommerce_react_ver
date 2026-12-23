@@ -63,6 +63,7 @@ function ShopSecondSection({
   }, [left, right]);
 
   const [category, setCategory] = useState([]);
+  const [feature, setFeature] = useState([]);
   const cardsPerPage = 12; //max 12 product per page
   const [currentPage, setCurrentPage] = useState(1);
   //category filter handler
@@ -73,10 +74,21 @@ function ShopSecondSection({
     setCurrentPage(1);
   };
 
+  //category filter handler
+  const featureHandler = (e) => {
+    const selectedFeature = e.target.value;
+    setFeature(selectedFeature);
+    setCurrentPage(1);
+  };
   //new product array after filtering
-  const filteredProducts = products.filter(
-    (item) => category.length === 0 || category.includes(item.category),
-  );
+  const filteredProducts = products.filter((item) => {
+    const categoryMatch =
+      category.length === 0 || category.includes(item.category);
+    const price = Number(item.price);
+    const priceMatch = price >= minPrice && price <= maxPrice;
+    const featureMatch = feature === "" || item.condition === feature;
+    return categoryMatch && priceMatch && featureMatch;
+  });
 
   //pagination
   const totalPage = Math.ceil(filteredProducts.length / cardsPerPage); //compute total page
@@ -317,7 +329,12 @@ function ShopSecondSection({
               <label for="features">
                 {languages[selectedLanguage]?.filterSortBy}
               </label>
-              <select name="feature" id="features">
+              <select
+                name="feature"
+                id="features"
+                value={feature}
+                onChange={featureHandler}
+              >
                 <option value="">
                   {languages[selectedLanguage]?.filterSortByDefault}
                 </option>
