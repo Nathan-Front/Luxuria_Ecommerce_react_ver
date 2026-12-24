@@ -219,7 +219,7 @@ function displayCountPerPage(totalProduct) {
   endCnt.textContent = end;
   totalCnt.textContent = totalProduct;
 }
-
+/* 
 export function filtersHandler() {
   const checkedCategories = [
     ...document.querySelectorAll('input[name="category"]:checked'),
@@ -249,8 +249,8 @@ export function filtersHandler() {
   renderProducts(productArray);
   createPagination(productArray);
   displayPage(currentPage);
-}
-
+} */
+/* 
 function priceSliderHandler() {
   const tracker = document.querySelector(".slider-tracker");
   const minSlider = document.getElementById("min-price");
@@ -301,7 +301,7 @@ function priceSliderHandler() {
         )
     `;
   filtersHandler();
-}
+} */
 
 export function resetFiltersHandler() {
   const resetBtn = document.querySelector(".reset-filter");

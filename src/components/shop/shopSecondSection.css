@@ -288,10 +288,10 @@
         margin: 0 auto;
     }
     .filter-tablet {
-        display: none !important;
+        display: none;
     }
     .filter-tablet.displayFilter {
-       display: flex !important;
+       display: flex;
     }
 }
 

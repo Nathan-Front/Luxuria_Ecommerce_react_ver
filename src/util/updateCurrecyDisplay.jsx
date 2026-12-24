@@ -2,14 +2,30 @@ import {
   formatCurrency,
   convertCurrency,
   getExchangeRates,
+  initializeCurrency,
 } from "../scripts/convertCurrency.js";
+import { useState, useEffect } from "react";
 
 function CurrencyDisplay({ amount, language, wholeNumber = false }) {
-  const rates = getExchangeRates();
-  if (!rates) return null;
+  const [exchangeRates, setExchangeRates] = useState(() => getExchangeRates());
+  useEffect(() => {
+    let active = true;
+    const loadRates = async () => {
+      const rates = await initializeCurrency();
+      if (active) {
+        setExchangeRates(rates);
+      }
+    };
+    loadRates();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!exchangeRates) return <span>...</span>;
   const currency = language === "ja" ? "JPY" : "USD";
   const locale = language === "ja" ? "ja-JP" : "en-US";
-  const converted = convertCurrency(Number(amount), currency, rates);
+  const converted = convertCurrency(Number(amount), currency, exchangeRates);
   const finalAmount = wholeNumber ? Math.round(converted) : converted;
   const parts = formatCurrency(finalAmount, currency, locale);
 

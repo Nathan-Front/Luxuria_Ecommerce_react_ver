@@ -14,11 +14,19 @@ export function displayFiltersTablet() {
 
 //React
 let exchangeRates = null;
+let exchangeRatesPromise = null;
 //React
 export async function initializeCurrency() {
   if (exchangeRates) return exchangeRates;
-  exchangeRates = await fetchExchangeRates();
-  return exchangeRates;
+  //Reuse ongoing request instead of fetching again
+  if (exchangeRatesPromise) return exchangeRatesPromise;
+  exchangeRatesPromise = fetchExchangeRates();
+  try {
+    exchangeRates = await exchangeRatesPromise;
+    return exchangeRates;
+  } finally {
+    exchangeRatesPromise = null;
+  }
 }
 //React
 export async function fetchExchangeRates() {

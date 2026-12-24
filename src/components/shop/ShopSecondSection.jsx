@@ -39,7 +39,8 @@ function ShopSecondSection({
     const min = Number(minSlider.current.value);
     const max = Number(maxSlider.current.value);
     if (min > max) {
-      minSlider.value = max;
+      minSlider.current.value = max;
+      setMinPrice(max);
       return;
     }
     setMinPrice(min);
@@ -63,7 +64,7 @@ function ShopSecondSection({
   }, [left, right]);
 
   const [category, setCategory] = useState([]);
-  const [feature, setFeature] = useState([]);
+  const [feature, setFeature] = useState("all");
   const cardsPerPage = 12; //max 12 product per page
   const [currentPage, setCurrentPage] = useState(1);
   //category filter handler
@@ -86,7 +87,7 @@ function ShopSecondSection({
       category.length === 0 || category.includes(item.category);
     const price = Number(item.price);
     const priceMatch = price >= minPrice && price <= maxPrice;
-    const featureMatch = feature === "" || item.condition === feature;
+    const featureMatch = feature === "all" || item.condition === feature;
     return categoryMatch && priceMatch && featureMatch;
   });
 
@@ -116,6 +117,15 @@ function ShopSecondSection({
     filteredProducts.length,
   );
 
+  //reset filters
+  const resetFiltersHandler = () => {
+    setCategory([]);
+    setMinPrice(0);
+    setMaxPrice(200);
+    setFeature("all");
+    setCurrentPage(1);
+  };
+
   return (
     <>
       <section className="shop-second-sec">
@@ -139,6 +149,7 @@ function ShopSecondSection({
               className={
                 selectedLanguage === "en" ? "reset-filter" : "reset-filter-ja"
               }
+              onClick={resetFiltersHandler}
             >
               {languages[selectedLanguage]?.clearAll}
             </button>
@@ -172,6 +183,7 @@ function ShopSecondSection({
                   type="checkbox"
                   name="category"
                   value="men"
+                  checked={category.includes("men")}
                   onChange={(e) =>
                     categoryHandler(e.target.value, e.target.checked)
                   }
@@ -183,6 +195,7 @@ function ShopSecondSection({
                   type="checkbox"
                   name="category"
                   value="women"
+                  checked={category.includes("women")}
                   onChange={(e) =>
                     categoryHandler(e.target.value, e.target.checked)
                   }
@@ -194,6 +207,7 @@ function ShopSecondSection({
                   type="checkbox"
                   name="category"
                   value="dress"
+                  checked={category.includes("dress")}
                   onChange={(e) =>
                     categoryHandler(e.target.value, e.target.checked)
                   }
@@ -205,6 +219,7 @@ function ShopSecondSection({
                   type="checkbox"
                   name="category"
                   value="tops"
+                  checked={category.includes("tops")}
                   onChange={(e) =>
                     categoryHandler(e.target.value, e.target.checked)
                   }
@@ -216,6 +231,7 @@ function ShopSecondSection({
                   type="checkbox"
                   name="category"
                   value="bags"
+                  checked={category.includes("bags")}
                   onChange={(e) =>
                     categoryHandler(e.target.value, e.target.checked)
                   }
@@ -227,6 +243,7 @@ function ShopSecondSection({
                   type="checkbox"
                   name="category"
                   value="accessory"
+                  checked={category.includes("accessory")}
                   onChange={(e) =>
                     categoryHandler(e.target.value, e.target.checked)
                   }
@@ -255,11 +272,12 @@ function ShopSecondSection({
                 className={`filters-arrow ${activeFilter === "price-filter" ? "rotate-arrow" : ""}`}
               />
             </div>
+
             <div
               className={`price-sliders hide-select-cont ${activeFilter === "price-filter" ? "activeFilterOpt" : ""}`}
             >
-              <div className="category-list price-filter">
-                <span>
+              <div className="price-filter">
+                <span className="price-values">
                   <span id="min-value">
                     <CurrencyDisplay
                       amount={Math.round(minPrice)}
@@ -268,7 +286,7 @@ function ShopSecondSection({
                     />
                   </span>
                 </span>
-                <span>
+                <span className="price-values">
                   <span id="max-value">
                     <CurrencyDisplay
                       amount={Math.round(maxPrice)}
@@ -278,6 +296,7 @@ function ShopSecondSection({
                   </span>
                 </span>
               </div>
+
               <div className="range-slider">
                 <div className="slider-tracker" ref={tracker}></div>
                 <input
@@ -335,7 +354,7 @@ function ShopSecondSection({
                 value={feature}
                 onChange={featureHandler}
               >
-                <option value="">
+                <option value="all">
                   {languages[selectedLanguage]?.filterSortByDefault}
                 </option>
                 <option value="new">
