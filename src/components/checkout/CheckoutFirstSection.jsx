@@ -2,8 +2,22 @@ import "./checkoutFirstSection.css";
 import { languages } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
 import { translateColors } from "../../scripts/translation.js";
+import { useMemo } from "react";
 
-function CheckoutFirstSection({ selectedLanguage, newCart }) {
+function CheckoutFirstSection({
+  selectedLanguage,
+  newCart,
+  renderCosts,
+  settings,
+}) {
+  const isFree = useMemo(() => {
+    console.log(settings[0].difference);
+    console.log(renderCosts.subtotal);
+    const difference =
+      Number(settings[0].difference) - Number(renderCosts.subtotal);
+    return Math.max(0, difference);
+  }, [settings, renderCosts.subtotal]);
+
   return (
     <>
       <section className="checkout-first-sec">
@@ -57,19 +71,43 @@ function CheckoutFirstSection({ selectedLanguage, newCart }) {
           <div className="checkout-totals">
             <p>
               <span>{languages[selectedLanguage]?.checkoutSubTotal}</span>
-              <span className="checkout-subtotal">00</span>
+              <span className="checkout-subtotal">
+                <CurrencyDisplay
+                  amount={renderCosts.subtotal}
+                  language={selectedLanguage}
+                  wholeNumber={false}
+                />
+              </span>
             </p>
             <p>
               <span>{languages[selectedLanguage]?.checkoutDelFee}</span>
-              <span className="checkout-del-fee">00</span>
+              <span className="checkout-del-fee">
+                <CurrencyDisplay
+                  amount={renderCosts.displayDelFee}
+                  language={selectedLanguage}
+                  wholeNumber={true}
+                />
+              </span>
             </p>
             <p>
               <span>{languages[selectedLanguage]?.checkoutTax}</span>
-              <span className="checkout-tax">00</span>
+              <span className="checkout-tax">
+                <CurrencyDisplay
+                  amount={renderCosts.displayTax}
+                  language={selectedLanguage}
+                  wholeNumber={false}
+                />
+              </span>
             </p>
             <p>
               <span>{languages[selectedLanguage]?.checkoutGrand}</span>
-              <span className="checkout-total">00</span>
+              <span className="checkout-total">
+                <CurrencyDisplay
+                  amount={renderCosts.displayTotal}
+                  language={selectedLanguage}
+                  wholeNumber={false}
+                />
+              </span>
             </p>
           </div>
           <div className="free-shipping-cont summary-footer">
@@ -78,8 +116,37 @@ function CheckoutFirstSection({ selectedLanguage, newCart }) {
               alt="shipping-icon"
             />
             <div>
-              <p className="freeShip"></p>
-              <p className="difference"></p>
+              <p className="freeShip">
+                {selectedLanguage === "en" ? (
+                  <>
+                    {languages[selectedLanguage].checkoutFreeShip1} {""}
+                    <CurrencyDisplay
+                      amount={Number(settings[0]?.difference)}
+                      language={selectedLanguage}
+                      wholeNumber={false}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <CurrencyDisplay
+                      amount={Number(settings[0]?.difference)}
+                      language={selectedLanguage}
+                      wholeNumber={false}
+                    />
+                    {""} {languages.ja.checkoutFreeShip1}
+                  </>
+                )}
+              </p>
+              <p className="difference">
+                {languages[selectedLanguage]?.checkoutCheckFree1} {""}
+                <CurrencyDisplay
+                  amount={Number(isFree)}
+                  language={selectedLanguage}
+                  wholeNumber={false}
+                />{" "}
+                {""}
+                {languages[selectedLanguage]?.checkoutCheckFree2}
+              </p>
             </div>
           </div>
           <div className="summary-footer">

@@ -420,7 +420,30 @@ function App() {
       })
       .filter(Boolean); //removes falsy values keeps everything true/false only
   }, [products, tempStorage]);
-
+  //cart summary calculations
+  const renderCosts = useMemo(() => {
+    const subtotal = tempStorage.reduce((total, storeItem) => {
+      const foundItem = products.find(
+        (item) => String(item.No) === String(storeItem.No),
+      );
+      if (!foundItem) return total;
+      return total + Number(foundItem.price) * Number(storeItem.quantity);
+    }, 0);
+    const displayDelFee =
+      subtotal === 0
+        ? 0
+        : subtotal > Number(settings[0]?.difference)
+          ? 0
+          : Number(settings[0]?.shippingFee);
+    const displayTax = subtotal * Number(settings[0]?.taxFee || 0);
+    const displayTotal = subtotal + displayTax + displayDelFee;
+    return {
+      subtotal,
+      displayDelFee,
+      displayTax,
+      displayTotal,
+    };
+  }, [products, settings, tempStorage]);
   return (
     <>
       <HashRouter>
@@ -507,12 +530,11 @@ function App() {
               <Cart
                 selectedLanguage={selectedLanguage}
                 newCart={newCart}
+                renderCosts={renderCosts}
                 loader={loader}
                 setLoader={setLoader}
                 loaderError={loaderError}
                 setLoaderError={setLoaderError}
-                products={products}
-                settings={settings}
                 loggedIn={loggedIn}
                 syncUserCart={syncUserCart}
                 tempStorage={tempStorage}
@@ -523,7 +545,12 @@ function App() {
           <Route
             path="/Checkout"
             element={
-              <Checkout selectedLanguage={selectedLanguage} newCart={newCart} />
+              <Checkout
+                selectedLanguage={selectedLanguage}
+                newCart={newCart}
+                renderCosts={renderCosts}
+                settings={settings}
+              />
             }
           />
         </Routes>

@@ -1,14 +1,13 @@
 import "./cartSecondSection.css";
 import { languages, translateColors } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay";
-import { useMemo } from "react";
+
 import { Link } from "react-router-dom";
 
 function CartSecondSection({
   selectedLanguage,
-  products,
+  renderCosts,
   newCart,
-  settings,
   loggedIn,
   syncUserCart,
   tempStorage,
@@ -74,30 +73,6 @@ function CartSecondSection({
     }
   };
 
-  //cart summary calculations
-  const renderCosts = useMemo(() => {
-    const subtotal = tempStorage.reduce((total, storeItem) => {
-      const foundItem = products.find(
-        (item) => String(item.No) === String(storeItem.No),
-      );
-      if (!foundItem) return total;
-      return total + Number(foundItem.price) * Number(storeItem.quantity);
-    }, 0);
-    const displayDelFee =
-      subtotal === 0
-        ? 0
-        : subtotal > Number(settings[0]?.difference)
-          ? 0
-          : Number(settings[0]?.shippingFee);
-    const displayTax = subtotal * Number(settings[0]?.taxFee || 0);
-    const displayTotal = subtotal + displayTax + displayDelFee;
-    return {
-      subtotal,
-      displayDelFee,
-      displayTax,
-      displayTotal,
-    };
-  }, [products, settings, tempStorage]);
   return (
     <>
       <section className="cart-second-sec">
@@ -238,7 +213,7 @@ function CartSecondSection({
                 <CurrencyDisplay
                   amount={renderCosts.displayTotal}
                   language={selectedLanguage}
-                  wholeNumber={true}
+                  wholeNumber={false}
                 />
               </span>
             </p>
