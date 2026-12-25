@@ -1,6 +1,9 @@
 import "./checkoutFirstSection.css";
 import { languages } from "../../scripts/translation.js";
-function CheckoutFirstSection({ selectedLanguage }) {
+import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
+import { translateColors } from "../../scripts/translation.js";
+
+function CheckoutFirstSection({ selectedLanguage, newCart }) {
   return (
     <>
       <section className="checkout-first-sec">
@@ -10,7 +13,46 @@ function CheckoutFirstSection({ selectedLanguage }) {
           </h2>
           <span className="checkout-quantity"></span>
           <div className="checkout-product-list-loader"></div>
-          <ul className="cart-items"></ul>
+          <ul className="cart-items">
+            {newCart.map((item, index) => (
+              <li key={index}>
+                <img
+                  src={
+                    item.articleImg
+                      ? item.articleImg
+                      : `./images/shop/secondSection/${item?.articleImg}.webp`
+                  }
+                  alt={item.articleName}
+                  className="checkout-image"
+                />
+                <div>
+                  <div className="checkout-product-price">
+                    <p className="checkout-product">
+                      {selectedLanguage === "en"
+                        ? item.article
+                        : item.articleJA}
+                    </p>
+                    <p className="checkout-price">
+                      {
+                        <CurrencyDisplay
+                          amount={Number(item.price) * Number(item.quantity)}
+                          language={selectedLanguage}
+                          false
+                        />
+                      }
+                    </p>
+                  </div>
+                  <p className="checkout-color">
+                    {translateColors(item.color, selectedLanguage)}
+                  </p>
+                  <div className="checkout-size-count">
+                    <span className="checkout-size">{item.size}</span> x
+                    <span className="checkout-count">{item.quantity}</span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
 
           <div className="checkout-totals">
             <p>

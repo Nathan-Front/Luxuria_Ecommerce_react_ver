@@ -6,7 +6,7 @@ import Shop from "./components/shop/Shop.jsx";
 import Cart from "./components/cart/Cart.jsx";
 import Checkout from "./components/checkout/Checkout.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
 import { languages } from "./scripts/translation.js";
 import { GOOGLE_APPS_SCRIPT_URL } from "./scripts/index.js";
@@ -400,6 +400,27 @@ function App() {
   const likedListModalHandler = () => {
     setActiveModal("liked-list-modal");
   };
+
+  //cart summary
+  const newCart = useMemo(() => {
+    if (!products.length || !tempStorage.length) return [];
+    return tempStorage
+      .map((cartItem) => {
+        const product = products.find(
+          (item) => String(item.No) === String(cartItem.No),
+        );
+        if (!product) {
+          console.log(`No product found for ID: ${cartItem.No}`);
+          return null;
+        }
+        return {
+          ...product,
+          ...cartItem,
+        };
+      })
+      .filter(Boolean); //removes falsy values keeps everything true/false only
+  }, [products, tempStorage]);
+
   return (
     <>
       <HashRouter>
@@ -485,6 +506,7 @@ function App() {
             element={
               <Cart
                 selectedLanguage={selectedLanguage}
+                newCart={newCart}
                 loader={loader}
                 setLoader={setLoader}
                 loaderError={loaderError}
@@ -500,7 +522,9 @@ function App() {
           />
           <Route
             path="/Checkout"
-            element={<Checkout selectedLanguage={selectedLanguage} />}
+            element={
+              <Checkout selectedLanguage={selectedLanguage} newCart={newCart} />
+            }
           />
         </Routes>
         <Footer selectedLanguage={selectedLanguage} />

@@ -7,32 +7,13 @@ import { Link } from "react-router-dom";
 function CartSecondSection({
   selectedLanguage,
   products,
+  newCart,
   settings,
   loggedIn,
   syncUserCart,
   tempStorage,
   setTempStorage,
 }) {
-  //cart summary
-  const newCart = useMemo(() => {
-    if (!products.length || !tempStorage.length) return [];
-    return tempStorage
-      .map((cartItem) => {
-        const product = products.find(
-          (item) => String(item.No) === String(cartItem.No),
-        );
-        if (!product) {
-          console.log(`No product found for ID: ${cartItem.No}`);
-          return null;
-        }
-        return {
-          ...product,
-          ...cartItem,
-        };
-      })
-      .filter(Boolean); //removes falsy values keeps everything true/false only
-  }, [products, tempStorage]);
-
   //increase and decrease quantity handler
   const increaseHandler = async (productNo, color, size) => {
     try {

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 
 function Cart({
   selectedLanguage,
+  newCart,
   loader,
   setLoader,
   loaderError,
@@ -72,6 +73,7 @@ function Cart({
       <CartSecondSection
         selectedLanguage={selectedLanguage}
         products={products}
+        newCart={newCart}
         settings={settings}
         loggedIn={loggedIn}
         syncUserCart={syncUserCart}

@@ -1,9 +1,12 @@
 import CheckoutFirstSection from "./CheckoutFirstSection";
 
-function Checkout({ selectedLanguage }) {
+function Checkout({ selectedLanguage, newCart }) {
   return (
     <>
-      <CheckoutFirstSection selectedLanguage={selectedLanguage} />
+      <CheckoutFirstSection
+        selectedLanguage={selectedLanguage}
+        newCart={newCart}
+      />
     </>
   );
 }
