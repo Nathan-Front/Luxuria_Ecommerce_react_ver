@@ -4,6 +4,7 @@ import ModalBackground from "./util/modalBackground.jsx";
 import Home from "./components/index/Home.jsx";
 import Shop from "./components/shop/Shop.jsx";
 import Cart from "./components/cart/Cart.jsx";
+import Checkout from "./components/checkout/Checkout.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
@@ -496,6 +497,10 @@ function App() {
                 setTempStorage={setTempStorage}
               />
             }
+          />
+          <Route
+            path="/Checkout"
+            element={<Checkout selectedLanguage={selectedLanguage} />}
           />
         </Routes>
         <Footer selectedLanguage={selectedLanguage} />

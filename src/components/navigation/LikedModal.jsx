@@ -24,7 +24,12 @@ function LikedModal({
     <>
       <aside className={`liked-modal${activeModal ? " openLikedModal" : ""}`}>
         <div>
-          <h2>{languages[selectedLanguage]?.likeModal}</h2>
+          <h2>
+            {likedItems.length !== 0
+              ? languages[selectedLanguage]?.likeModal
+              : languages[selectedLanguage]?.noLikedItem}
+          </h2>
+
           <button
             type="button"
             className="close-liked-modal-btn"

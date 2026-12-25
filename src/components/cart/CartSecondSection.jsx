@@ -313,7 +313,7 @@ function CartSecondSection({
           </div>
           <div>
             <Link
-              to="checkout.html"
+              to="/Checkout"
               className={`to-checkout ${newCart.length !== 0 ? "enableCheckout" : ""}`}
             >
               <span>{languages[selectedLanguage]?.summaryProceed}</span>

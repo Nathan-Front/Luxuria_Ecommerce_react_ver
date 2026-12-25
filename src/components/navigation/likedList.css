@@ -28,7 +28,7 @@
 }
 .liked-modal> div> h2 {
     width: 100%;
-    font-size: var(--heading-medium);
+    font-size: var(--heading-small);
     font-weight: 900;
     text-align: center;
 }
