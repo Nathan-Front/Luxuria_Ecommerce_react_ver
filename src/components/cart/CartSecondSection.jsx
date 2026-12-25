@@ -1,7 +1,7 @@
 import "./cartSecondSection.css";
 import { languages, translateColors } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay";
-
+import SummaryTotals from "../../util/summaryTotals.jsx";
 import { Link } from "react-router-dom";
 
 function CartSecondSection({
@@ -174,49 +174,13 @@ function CartSecondSection({
             ))}
           </ul>
           <div className="summary-totals">
-            <p>
-              <span>{languages[selectedLanguage]?.summarySubTotal}</span>
-              <span className="summary-subtotal">
-                <CurrencyDisplay
-                  amount={renderCosts.subtotal}
-                  language={selectedLanguage}
-                  wholeNumber={false}
-                />
-              </span>
-            </p>
-
-            <p>
-              <span>{languages[selectedLanguage]?.summaryDeliveryFee}:</span>
-              <span className="summary-del-fee">
-                <CurrencyDisplay
-                  amount={renderCosts.displayDelFee}
-                  language={selectedLanguage}
-                  wholeNumber={true}
-                />
-              </span>
-            </p>
-
-            <p>
-              <span>{languages[selectedLanguage]?.summaryEstimatedTax}:</span>
-              <span className="summary-tax">
-                <CurrencyDisplay
-                  amount={renderCosts.displayTax}
-                  language={selectedLanguage}
-                  wholeNumber={false}
-                />
-              </span>
-            </p>
-
-            <p>
-              <span>{languages[selectedLanguage]?.summaryTotal}</span>
-              <span className="summary-total">
-                <CurrencyDisplay
-                  amount={renderCosts.displayTotal}
-                  language={selectedLanguage}
-                  wholeNumber={false}
-                />
-              </span>
-            </p>
+            <SummaryTotals
+              selectedLanguage={selectedLanguage}
+              subTotal={renderCosts.subtotal}
+              delFee={renderCosts.displayDelFee}
+              taxFee={renderCosts.displayTax}
+              grandTotal={renderCosts.displayTotal}
+            />
           </div>
         </div>
         <div className="summary-right-container">
@@ -277,9 +241,9 @@ function CartSecondSection({
             </Link>
           </div>
           <div>
-            <a href="shop.html" className="continue-shopping">
+            <Link to="/Shop" className="continue-shopping">
               ← <span>{languages[selectedLanguage]?.summaryContinueShop}</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

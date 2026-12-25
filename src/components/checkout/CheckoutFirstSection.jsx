@@ -3,7 +3,7 @@ import { languages } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
 import { translateColors } from "../../scripts/translation.js";
 import { useMemo } from "react";
-
+import SummaryTotals from "../../util/summaryTotals.jsx";
 function CheckoutFirstSection({
   selectedLanguage,
   newCart,
@@ -11,10 +11,10 @@ function CheckoutFirstSection({
   settings,
 }) {
   const isFree = useMemo(() => {
-    console.log(settings[0].difference);
-    console.log(renderCosts.subtotal);
+    console.log(settings[0]?.difference);
+    console.log(renderCosts?.subtotal);
     const difference =
-      Number(settings[0].difference) - Number(renderCosts.subtotal);
+      Number(settings[0]?.difference) - Number(renderCosts?.subtotal);
     return Math.max(0, difference);
   }, [settings, renderCosts.subtotal]);
 
@@ -69,46 +69,13 @@ function CheckoutFirstSection({
           </ul>
 
           <div className="checkout-totals">
-            <p>
-              <span>{languages[selectedLanguage]?.checkoutSubTotal}</span>
-              <span className="checkout-subtotal">
-                <CurrencyDisplay
-                  amount={renderCosts.subtotal}
-                  language={selectedLanguage}
-                  wholeNumber={false}
-                />
-              </span>
-            </p>
-            <p>
-              <span>{languages[selectedLanguage]?.checkoutDelFee}</span>
-              <span className="checkout-del-fee">
-                <CurrencyDisplay
-                  amount={renderCosts.displayDelFee}
-                  language={selectedLanguage}
-                  wholeNumber={true}
-                />
-              </span>
-            </p>
-            <p>
-              <span>{languages[selectedLanguage]?.checkoutTax}</span>
-              <span className="checkout-tax">
-                <CurrencyDisplay
-                  amount={renderCosts.displayTax}
-                  language={selectedLanguage}
-                  wholeNumber={false}
-                />
-              </span>
-            </p>
-            <p>
-              <span>{languages[selectedLanguage]?.checkoutGrand}</span>
-              <span className="checkout-total">
-                <CurrencyDisplay
-                  amount={renderCosts.displayTotal}
-                  language={selectedLanguage}
-                  wholeNumber={false}
-                />
-              </span>
-            </p>
+            <SummaryTotals
+              selectedLanguage={selectedLanguage}
+              subTotal={renderCosts.subtotal}
+              delFee={renderCosts.displayDelFee}
+              taxFee={renderCosts.displayTax}
+              grandTotal={renderCosts.displayTotal}
+            />
           </div>
           <div className="free-shipping-cont summary-footer">
             <img
