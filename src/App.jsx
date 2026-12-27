@@ -6,6 +6,7 @@ import Shop from "./components/shop/Shop.jsx";
 import Cart from "./components/cart/Cart.jsx";
 import Checkout from "./components/checkout/Checkout.jsx";
 import Styles from "./components/styles/Styles.jsx";
+import Occasions from "./components/occasions/Occasions.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
@@ -558,6 +559,18 @@ function App() {
             path="/Styles"
             element={
               <Styles
+                selectedLanguage={selectedLanguage}
+                loader={loader}
+                setLoader={setLoader}
+                loaderError={loaderError}
+                setLoaderError={setLoaderError}
+              />
+            }
+          />
+          <Route
+            path="/Occasions"
+            element={
+              <Occasions
                 selectedLanguage={selectedLanguage}
                 loader={loader}
                 setLoader={setLoader}

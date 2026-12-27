@@ -62,7 +62,7 @@ function StylesSecondSection({
                   ? occasions[0]?.text
                   : occasions[0]?.textJA}
               </p>
-              <Link to="./occasions.html" className="viewAllOccasions">
+              <Link to="/Occasions" className="viewAllOccasions">
                 {selectedLanguage === "en"
                   ? occasions[0]?.linkText
                   : occasions[0]?.linkTextJA}

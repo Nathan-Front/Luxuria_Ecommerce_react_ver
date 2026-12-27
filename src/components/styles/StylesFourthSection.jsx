@@ -42,8 +42,8 @@ function StylesFourthSection({
           <div className="styles-fourth-details">
             <span className="shop-now-sub-title">
               {selectedLanguage === "en"
-                ? shopNow[0].subTitle
-                : shopNow[0].subTitleJA}
+                ? shopNow[0]?.subTitle
+                : shopNow[0]?.subTitleJA}
             </span>
             <h3
               className={
@@ -53,19 +53,21 @@ function StylesFourthSection({
               }
             >
               {selectedLanguage === "en"
-                ? shopNow[0].mainTitle
-                : shopNow[0].mainTitleJA}
+                ? shopNow[0]?.mainTitle
+                : shopNow[0]?.mainTitleJA}
             </h3>
             <p className="shop-now-text">
-              {selectedLanguage === "en" ? shopNow[0].text : shopNow[0].textJA}
+              {selectedLanguage === "en"
+                ? shopNow[0]?.text
+                : shopNow[0]?.textJA}
             </p>
             <Link to="/shop.html">
               {languages[selectedLanguage]?.styleShopNow}
             </Link>
           </div>
           <img
-            src={`./images/styles/fourthSection/${shopNow[0].shopNowImg}.webp`}
-            alt={shopNow[0].shopNowImgAlt}
+            src={`./images/styles/fourthSection/${shopNow[0]?.shopNowImg}.webp`}
+            alt={shopNow[0]?.shopNowImgAlt}
             className="shop-now-image"
           />
         </section>
