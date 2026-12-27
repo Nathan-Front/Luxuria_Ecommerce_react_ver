@@ -1,5 +1,5 @@
 import { fetchProductData } from "../../script/fetchProducts.js";
-
+/* 
 export async function fetchStylesHeroCont() {
   const container = document.querySelector(".styles-first-sec");
   const fetchDataArr = await fetchProductData({
@@ -33,7 +33,7 @@ function renderStyleHero(styleHero) {
       : styleHero[0].textBottomJA;
 
   hero.src = `./images/styles/firstSection/${styleHero[0].heroImg}.webp`;
-}
+} */
 
 export async function fetchStylesOccasionCont() {
   const container = document.querySelector(".styles-second-sec");

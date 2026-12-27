@@ -123,8 +123,8 @@ export const languages = {
     //Cart page
     yourItems: "Your Items",
     summarySubTotal: "Sub Total:",
-    summaryDeliveryFee: "Delivery Fee:",
-    summaryEstimatedTax: "Estimated Tax:",
+    summaryDeliveryFee: "Delivery Fee",
+    summaryEstimatedTax: "Estimated Tax",
     summaryTotal: "Total",
     summaryColor: "Color:",
     summarySize: "Size:",

@@ -5,6 +5,7 @@ import Home from "./components/index/Home.jsx";
 import Shop from "./components/shop/Shop.jsx";
 import Cart from "./components/cart/Cart.jsx";
 import Checkout from "./components/checkout/Checkout.jsx";
+import Styles from "./components/styles/Styles.jsx";
 import { Routes, HashRouter, Route } from "react-router-dom";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { fetchProductData } from "./scripts/fetchProducts.js";
@@ -552,6 +553,10 @@ function App() {
                 settings={settings}
               />
             }
+          />
+          <Route
+            path="/Styles"
+            element={<Styles selectedLanguage={selectedLanguage} />}
           />
         </Routes>
         <Footer selectedLanguage={selectedLanguage} />

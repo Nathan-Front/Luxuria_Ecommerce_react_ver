@@ -170,6 +170,7 @@
 .summary-totals> p {
     width: 100%;
     display: flex;
+    align-items: center;
     font-size: var(--text-large);
 }
 .summary-totals> p> span:nth-child(2) {
