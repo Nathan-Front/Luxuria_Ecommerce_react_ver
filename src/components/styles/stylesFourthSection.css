@@ -23,10 +23,16 @@
     margin-top: 8px;
     letter-spacing: 1px;
 }
-.styles-fourth-details> h3 {
-    font-size: var(--heading-small);
+.shop-now-main-title,
+.shop-now-main-title-ja {
     font-weight: 900;
     color: #fff;
+}
+.shop-now-main-title {
+    font-size: var(--heading-small);
+}
+.shop-now-main-title-ja {
+    font-size: var(--text-large);
 }
 .styles-fourth-details> p {
     font-size: var(--text-base);

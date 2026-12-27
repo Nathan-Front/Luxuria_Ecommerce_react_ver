@@ -556,7 +556,15 @@ function App() {
           />
           <Route
             path="/Styles"
-            element={<Styles selectedLanguage={selectedLanguage} />}
+            element={
+              <Styles
+                selectedLanguage={selectedLanguage}
+                loader={loader}
+                setLoader={setLoader}
+                loaderError={loaderError}
+                setLoaderError={setLoaderError}
+              />
+            }
           />
         </Routes>
         <Footer selectedLanguage={selectedLanguage} />

@@ -22,6 +22,7 @@
     justify-content: center;
     gap: 8px;
 }
+
 .styles-third-details> span {
     font-size: var(--text-small);
     text-transform: uppercase;
@@ -43,7 +44,7 @@
     letter-spacing: 1px;
     line-height: 1.5;
 }
-.styles-third-details> a {
+.viewAllGuides {
     font-size: var(--text-large);
     font-weight: 800;
     width: fit-content;
@@ -62,10 +63,10 @@
     -webkit-text-fill-color: transparent;
     transition: background-position 0.4s ease;
 }
-.styles-third-details> a:hover {
+.viewAllGuides:hover {
     background-position: 0, 0;
 }
-.styles-third-details> a::before {
+.viewAllGuides::before {
     content: "";
     width: 60px;
     height: 2px;

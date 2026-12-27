@@ -34,7 +34,7 @@ function renderStyleHero(styleHero) {
 
   hero.src = `./images/styles/firstSection/${styleHero[0].heroImg}.webp`;
 } */
-
+/* 
 export async function fetchStylesOccasionCont() {
   const container = document.querySelector(".styles-second-sec");
   const fetchDataArr = await fetchProductData({
@@ -87,7 +87,7 @@ function renderStyleOccasion(styleOccasion) {
     }
   });
 }
-
+ */ /* 
 export async function fetchStylesGuidesCont() {
   const container = document.querySelector(".styles-third-sec");
   const fetchDataArr = await fetchProductData({
@@ -136,8 +136,8 @@ function renderStyleGuides(styleOccasion) {
       imageCon.append(li);
     }
   });
-}
-
+} */
+/* 
 export async function fetchStylesShopNowCont() {
   const container = document.querySelector(".styles-fourth-sec");
   const fetchDataArr = await fetchProductData({
@@ -168,3 +168,4 @@ function renderStyleShopNow(styleShopNow) {
   image.src = `./images/styles/fourthSection/${styleShopNow[0].shopNowImg}.webp`;
   image.alt = styleShopNow[0].shopNowImgAlt;
 }
+ */
