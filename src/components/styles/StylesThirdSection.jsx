@@ -60,7 +60,7 @@ function StylesThirdSection({
             <p className="guides-text">
               {selectedLanguage === "en" ? guides[0]?.text : guides[0]?.textJA}
             </p>
-            <Link to="./guides.html" className="viewAllGuides">
+            <Link to="/Guides" className="viewAllGuides">
               {selectedLanguage === "en"
                 ? guides[0]?.linkText
                 : guides[0]?.linkTextJA}
