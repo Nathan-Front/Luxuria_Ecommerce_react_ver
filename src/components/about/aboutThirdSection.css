@@ -65,7 +65,7 @@
     font-weight: 900;
 }
 .journey-main-title-ja {
-    font-size: var(--heading-small-ja);
+    font-size: var(--text-large);
     font-weight: 900;
 }
 .about-us-journey> p {

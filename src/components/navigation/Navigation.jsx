@@ -123,7 +123,9 @@ function Navigation({
               </Link>
             </li>
             <li>
-              <Link to="/">{languages[selectedLanguage].navigationAbout}</Link>
+              <Link to="/About">
+                {languages[selectedLanguage].navigationAbout}
+              </Link>
             </li>
           </ul>
           <div className="search-info-con">
