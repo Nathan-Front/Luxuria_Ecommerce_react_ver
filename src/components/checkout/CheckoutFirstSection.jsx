@@ -2,22 +2,69 @@ import "./checkoutFirstSection.css";
 import { languages } from "../../scripts/translation.js";
 import CurrencyDisplay from "../../util/updateCurrecyDisplay.jsx";
 import { translateColors } from "../../scripts/translation.js";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import SummaryTotals from "../../util/summaryTotals.jsx";
+import PaypalButton from "../../util/PaypalButton.jsx";
 function CheckoutFirstSection({
   selectedLanguage,
   newCart,
   renderCosts,
   settings,
+  products,
 }) {
   const isFree = useMemo(() => {
-    console.log(settings[0]?.difference);
-    console.log(renderCosts?.subtotal);
     const difference =
       Number(settings[0]?.difference) - Number(renderCosts?.subtotal);
     return Math.max(0, difference);
   }, [settings, renderCosts.subtotal]);
 
+  //get paymenth method
+  const [isPaypal, setPaypal] = useState("");
+  const [isSetPayment, setPayment] = useState(false);
+  const selectPaymentMethod = (payment) => {
+    if (payment === "paypal") {
+      setPayment(payment);
+      setPaypal("paypal");
+    } else {
+      setPayment(payment);
+      setPaypal("COD");
+    }
+  };
+  //get customer info
+  const initialForm = {
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+  };
+  const [isInput, setIsInput] = useState(initialForm);
+  const inputHandler = (e) => {
+    const { name, value } = e.target;
+    setIsInput((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+  //create a ref to store live form and payment data
+  const formDataRef = useRef({
+    customer: isInput,
+    paymentMethod: isSetPayment,
+  });
+  //update ref whenever state changes
+  //const [isFormValid, setIsFormValid] = useState(false);
+  const formRef = useRef(null);
+  useEffect(() => {
+    formDataRef.current = {
+      customer: isInput,
+      paymentMethod: isSetPayment,
+    };
+  }, [isInput, isSetPayment]);
+
+  const dataParams = {
+    cart: newCart,
+    customer: isInput,
+    paymentMethod: isPaypal,
+  };
   return (
     <>
       <section className="checkout-first-sec">
@@ -171,6 +218,9 @@ function CheckoutFirstSection({
                       type="text"
                       id="full-name"
                       className="paypal-init"
+                      name="name"
+                      value={isInput.name}
+                      onChange={inputHandler}
                       required
                     />
                   </div>
@@ -180,6 +230,9 @@ function CheckoutFirstSection({
                       type="email"
                       id="email"
                       className="paypal-init"
+                      name="email"
+                      value={isInput.email}
+                      onChange={inputHandler}
                       required
                     />
                   </div>
@@ -193,15 +246,21 @@ function CheckoutFirstSection({
                       type="text"
                       id="contact-number"
                       className="paypal-init"
+                      name="phone"
+                      value={isInput.phone}
+                      onChange={inputHandler}
                       required
                     />
                   </div>
                   <div>
-                    <label>{languages[selectedLanguage?.checkoutShip]}</label>
+                    <label>{languages[selectedLanguage]?.checkoutShip}</label>
                     <input
                       type="text"
                       id="shipping-address"
                       className="paypal-init"
+                      name="address"
+                      value={isInput.address}
+                      onChange={inputHandler}
                       required
                     />
                   </div>
@@ -224,6 +283,7 @@ function CheckoutFirstSection({
                     name="paymentMethod"
                     id="paypal"
                     value="paypal"
+                    onChange={() => selectPaymentMethod("paypal")}
                   />
                   <span>{languages[selectedLanguage]?.checkoutCredit}</span>
                   <div className="payment-card-con">
@@ -236,7 +296,11 @@ function CheckoutFirstSection({
                   </div>
                 </label>
                 <div className="paypal-btn-con">
-                  <div id="paypal-button-container"></div>
+                  <PaypalButton
+                    products={products}
+                    formDataRef={formDataRef}
+                    dataParams={dataParams}
+                  />
                   <p id="result-message"></p>
                 </div>
               </div>
@@ -247,6 +311,7 @@ function CheckoutFirstSection({
                     name="paymentMethod"
                     id="cashOnDelivery"
                     value="cash-on-delivery"
+                    onChange={() => selectPaymentMethod("COD")}
                   />
                   <span>{languages[selectedLanguage]?.checkoutCOD}</span>
                   <div className="payment-card-con">

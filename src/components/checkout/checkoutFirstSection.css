@@ -316,16 +316,16 @@
     margin-top: 16px;
     display: grid;
     grid-template-rows: 0fr;
-    opacity: 0;
+    opacity: 1;
     transition:
         grid-template-rows 0.4s ease,
         opacity 0.3s ease;
 }
 
-.paypal-btn-con> * {
+/* .paypal-btn-con> * {
     min-height: 0;
     overflow: hidden;
-}
+} */
 
 #paypal-button-container,
 .cod-btn-con> button {

@@ -1,6 +1,12 @@
 import CheckoutFirstSection from "./CheckoutFirstSection";
 
-function Checkout({ selectedLanguage, newCart, renderCosts, settings }) {
+function Checkout({
+  selectedLanguage,
+  newCart,
+  renderCosts,
+  settings,
+  products,
+}) {
   return (
     <>
       <CheckoutFirstSection
@@ -8,6 +14,7 @@ function Checkout({ selectedLanguage, newCart, renderCosts, settings }) {
         newCart={newCart}
         renderCosts={renderCosts}
         settings={settings}
+        products={products}
       />
     </>
   );

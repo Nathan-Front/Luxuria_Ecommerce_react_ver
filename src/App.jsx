@@ -554,6 +554,7 @@ function App() {
                 newCart={newCart}
                 renderCosts={renderCosts}
                 settings={settings}
+                products={products}
               />
             }
           />
