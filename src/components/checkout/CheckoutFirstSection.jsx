@@ -80,6 +80,16 @@ function CheckoutFirstSection({
     );
     return { ...storageItem, product };
   });
+  console.log(
+    "Unmatched cart products:",
+    cartData.filter((item) => !item.product),
+  );
+  console.log(
+    "Invalid product prices:",
+    cartData.filter(
+      (item) => !item.product || !Number.isFinite(Number(item.product.price)),
+    ),
+  );
   const cart = cartData.map((item) => ({
     id: item.No,
     article: item.product?.article,
@@ -89,12 +99,13 @@ function CheckoutFirstSection({
     quantity: item.quantity,
     priceTotal: parseFloat(item.product?.price) * item.quantity,
   }));
-
+  console.log("Mapped PayPal cart:", cart);
   const dataParams = {
     cart: cart,
     customer: isInput,
     paymentMethod: isPaypal,
   };
+  console.log("Mapped PayPal cart:", JSON.stringify(cart, null, 2));
   return (
     <>
       <section className="checkout-first-sec">

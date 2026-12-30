@@ -79,6 +79,7 @@ const paymentsController = new PaymentsController(client);
  * Create an order to start the transaction.
  * @see https://developer.paypal.com/docs/api/orders/v2/#orders_create
  */
+
 const createOrder = async (cart) => {
   //9. get settings from google sheet to calculate the total amount and other details
   const response = await fetch(`${GOOGLE_SCRIPT_URL}?type=paymentSettings`);
@@ -169,12 +170,24 @@ const createOrder = async (cart) => {
 
 // createOrder route for paypal
 app.post("/api/orders", async (req, res) => {
+  console.log("FULL REQUEST BODY:", JSON.stringify(req.body, null, 2));
   try {
     /* console.log("🔥 Order received from frontend:");
     console.log(JSON.stringify(req.body, null, 2)); */
     // use the cart information passed from the front-end to calculate the order amount detals
     //15. use the cart information passed from the front-end
     const { cart, customer, paymentMethod } = req.body;
+    console.log("Received cart:", JSON.stringify(cart, null, 2));
+
+    cart?.forEach((item, index) => {
+      console.log(`Item ${index + 1}:`, {
+        id: item.id,
+        article: item.article,
+        articlePrice: item.articlePrice,
+        priceType: typeof item.articlePrice,
+        quantity: item.quantity,
+      });
+    });
     /* console.log("Cart received:", cart);
     console.log("Customer received:", customer);
     console.log("Payment method received:", paymentMethod); */

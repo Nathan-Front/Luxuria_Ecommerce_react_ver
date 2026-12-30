@@ -5,7 +5,7 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
   const initialized = useRef(false);
   const dataParamsRef = useRef(dataParams);
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-
+  console.log("Current dataParams:", dataParams);
   useEffect(() => {
     if (!window.paypal) {
       console.error("PayPal SDK has not loaded.");
@@ -35,9 +35,11 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
           },
 
           async createOrder() {
+            console.log("Current dataParams ref:", dataParamsRef.current);
+            console.log("Cart:", dataParamsRef.current?.cart);
             try {
-              const currentParams = dataParamsRef.current;
-              if (!currentParams?.cart?.length) {
+              const params = dataParamsRef.current;
+              if (!params?.cart?.length) {
                 throw new Error("cart is empty.");
               }
               const response = await fetch(`${SERVER_URL}/api/orders`, {
@@ -45,16 +47,18 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
                 headers: {
                   "Content-Type": "application/json",
                 },
-                body: JSON.stringify(currentParams),
+                body: JSON.stringify(params.current),
               });
 
-              const orderData = await response.json();
-
-              if (!response.ok || !orderData.id) {
+              //const orderData = await response.json();
+              const result = await response.json();
+              console.log("Backend status:", response.status);
+              console.log("Backend result:", result);
+              if (!response.ok || !result.id) {
                 throw new Error("Unable to create PayPal order.");
               }
 
-              return orderData.id;
+              return result.id;
             } catch (error) {
               console.log("create order error", error);
               throw error;
