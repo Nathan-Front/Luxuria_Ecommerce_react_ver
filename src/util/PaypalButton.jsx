@@ -47,7 +47,7 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
                 headers: {
                   "Content-Type": "application/json",
                 },
-                body: JSON.stringify(params.current),
+                body: JSON.stringify(params),
               });
 
               //const orderData = await response.json();
