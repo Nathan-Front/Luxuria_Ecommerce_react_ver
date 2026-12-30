@@ -124,9 +124,7 @@
     font-size: var(--heading-small);
     padding: 16px 0 0 0;
     border-top: 1px solid #B5A078;
-    
 }
-
 .summary-footer {
     width: 100%;
     margin: 0 auto;
@@ -322,10 +320,10 @@
         opacity 0.3s ease;
 }
 
-/* .paypal-btn-con> * {
+.paypal-btn-con> * {
     min-height: 0;
     overflow: hidden;
-} */
+} 
 
 #paypal-button-container,
 .cod-btn-con> button {

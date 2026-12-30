@@ -11,12 +11,16 @@ function CheckoutFirstSection({
   renderCosts,
   settings,
   products,
+  tempStorage,
 }) {
   const isFree = useMemo(() => {
     const difference =
       Number(settings[0]?.difference) - Number(renderCosts?.subtotal);
     return Math.max(0, difference);
   }, [settings, renderCosts.subtotal]);
+
+  //diable form if cart not yet rendered
+  const isCartReady = products.length > 0 && newCart.length > 0;
 
   //get paymenth method
   const [isPaypal, setPaypal] = useState("");
@@ -45,13 +49,22 @@ function CheckoutFirstSection({
       [name]: value,
     }));
   };
+
+  //check if all inputs are filled
+  const filled = useMemo(() => {
+    const allFilled = Object.values(isInput).every(
+      (value) => value.trim() !== "",
+    );
+    return allFilled;
+  }, [isInput]);
+
   //create a ref to store live form and payment data
   const formDataRef = useRef({
     customer: isInput,
     paymentMethod: isSetPayment,
   });
+
   //update ref whenever state changes
-  //const [isFormValid, setIsFormValid] = useState(false);
   const formRef = useRef(null);
   useEffect(() => {
     formDataRef.current = {
@@ -60,8 +73,25 @@ function CheckoutFirstSection({
     };
   }, [isInput, isSetPayment]);
 
+  //summarize user cart
+  const cartData = tempStorage.map((storageItem) => {
+    const product = products.find(
+      (item) => String(item.No) === String(storageItem.No),
+    );
+    return { ...storageItem, product };
+  });
+  const cart = cartData.map((item) => ({
+    id: item.No,
+    article: item.product?.article,
+    color: item.color,
+    size: item.size ? item.size : "N/A",
+    articlePrice: item.product?.price,
+    quantity: item.quantity,
+    priceTotal: parseFloat(item.product?.price) * item.quantity,
+  }));
+
   const dataParams = {
-    cart: newCart,
+    cart: cart,
     customer: isInput,
     paymentMethod: isPaypal,
   };
@@ -195,7 +225,9 @@ function CheckoutFirstSection({
           </div>
         </aside>
 
-        <div className="checkout-right-con">
+        <div
+          className={`checkout-right-con ${isCartReady ? "" : "disableForm"}`}
+        >
           <h3>{languages[selectedLanguage]?.checkoutTitle}</h3>
           <p>{languages[selectedLanguage]?.checkoutTitleText}</p>
           <form>
@@ -267,7 +299,7 @@ function CheckoutFirstSection({
                 </div>
               </div>
             </div>
-            <div className="user-payment-con">
+            <div className={`user-payment-con ${!filled ? "disableForm" : ""}`}>
               <div className="form-header">
                 <div>
                   <img src="./images/checkout/card.svg" alt="card-icon" />
@@ -283,7 +315,7 @@ function CheckoutFirstSection({
                     name="paymentMethod"
                     id="paypal"
                     value="paypal"
-                    onChange={() => selectPaymentMethod("paypal")}
+                    onChange={() => selectPaymentMethod(filled ? "paypal" : "")}
                   />
                   <span>{languages[selectedLanguage]?.checkoutCredit}</span>
                   <div className="payment-card-con">
@@ -295,9 +327,15 @@ function CheckoutFirstSection({
                     />
                   </div>
                 </label>
-                <div className="paypal-btn-con">
+                <div
+                  className={
+                    filled && isSetPayment === "paypal"
+                      ? "paypal-btn-con showPaypalBtn"
+                      : "paypal-btn-con"
+                  }
+                >
                   <PaypalButton
-                    products={products}
+                    selectedLanguage={selectedLanguage}
                     formDataRef={formDataRef}
                     dataParams={dataParams}
                   />
@@ -311,14 +349,20 @@ function CheckoutFirstSection({
                     name="paymentMethod"
                     id="cashOnDelivery"
                     value="cash-on-delivery"
-                    onChange={() => selectPaymentMethod("COD")}
+                    onChange={() => selectPaymentMethod(filled ? "COD" : "")}
                   />
                   <span>{languages[selectedLanguage]?.checkoutCOD}</span>
                   <div className="payment-card-con">
                     <img src="./images/checkout/money-cash.svg" alt="cash" />
                   </div>
                 </label>
-                <div className="cod-btn-con">
+                <div
+                  className={
+                    filled && isSetPayment === "COD"
+                      ? "cod-btn-con showCodBtn"
+                      : "cod-btn-con"
+                  }
+                >
                   <button id="place-order-btn" type="button">
                     {languages[selectedLanguage]?.checkoutPlaceOrder}
                   </button>

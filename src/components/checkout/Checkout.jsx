@@ -6,6 +6,7 @@ function Checkout({
   renderCosts,
   settings,
   products,
+  tempStorage = { tempStorage },
 }) {
   return (
     <>
@@ -15,6 +16,7 @@ function Checkout({
         renderCosts={renderCosts}
         settings={settings}
         products={products}
+        tempStorage={tempStorage}
       />
     </>
   );

@@ -10,9 +10,13 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist --add"
+    "deploy": "gh-pages -d dist --add",
+    "start": "node server.js"
   },
   "dependencies": {
+    "@paypal/paypal-server-sdk": "^2.5.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"

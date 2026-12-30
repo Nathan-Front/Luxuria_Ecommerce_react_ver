@@ -24,8 +24,10 @@ const app = express();
   }),
 ); */
 const allowedOrigins = [
-  "http://127.0.0.1:5500",
-  "http://localhost:5500",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:8080",
+  "http://127.0.0.1:8080",
   "https://nathan-front.github.io",
 ];
 
@@ -40,12 +42,14 @@ app.use(
     },
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   }),
 );
 
 //14. delcare a map to store pending orders for later processing
 const pendingOrders = new Map();
-app.use(bodyParser.json());
+//app.use(bodyParser.json());
+app.use(express.json());
 
 const {
   PAYPAL_CLIENT_ID,

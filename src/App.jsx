@@ -555,6 +555,7 @@ function App() {
                 renderCosts={renderCosts}
                 settings={settings}
                 products={products}
+                tempStorage={tempStorage}
               />
             }
           />
