@@ -3,6 +3,7 @@ import { languages } from "../scripts/translation.js";
 function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
   const paypalRef = useRef(null);
   const initialized = useRef(false);
+  const dataParamsRef = useRef(dataParams);
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
   useEffect(() => {
@@ -21,6 +22,8 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
 
     initialized.current = true;
 
+    dataParamsRef.current = dataParams;
+
     const initializePayPal = async () => {
       window.paypal
         .Buttons({
@@ -32,21 +35,30 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
           },
 
           async createOrder() {
-            const response = await fetch(`${SERVER_URL}/api/orders`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(dataParams),
-            });
+            try {
+              const currentParams = dataParamsRef.current;
+              if (!currentParams?.cart?.length) {
+                throw new Error("cart is empty.");
+              }
+              const response = await fetch(`${SERVER_URL}/api/orders`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(currentParams),
+              });
 
-            const orderData = await response.json();
+              const orderData = await response.json();
 
-            if (!response.ok || !orderData.id) {
-              throw new Error("Unable to create PayPal order.");
+              if (!response.ok || !orderData.id) {
+                throw new Error("Unable to create PayPal order.");
+              }
+
+              return orderData.id;
+            } catch (error) {
+              console.log("create order error", error);
+              throw error;
             }
-
-            return orderData.id;
           },
 
           async onApprove(data, actions) {
