@@ -4,6 +4,7 @@ import UserWindow from "../components/login-create-form/UserWindow.jsx";
 import LogoutModal from "../components/login-create-form/LogoutModal.jsx";
 import LikedModal from "../components/navigation/LikedModal.jsx";
 import CartModal from "../components/shop/CartModal.jsx";
+import PaymentSuccessUI from "./paymentSuccessUI.jsx";
 import { useEffect } from "react";
 function ModalBackground({
   activeModal,
@@ -117,6 +118,11 @@ function ModalBackground({
           syncUserCart={syncUserCart}
           updateLoader={updateLoader}
           setShouldCloseModal={setShouldCloseModal}
+        />
+        <PaymentSuccessUI
+          activeModal={activeModal === "payment-success"}
+          selectedLanguage={selectedLanguage}
+          closeModalHandler={closeModalHandler}
         />
       </div>
     </>

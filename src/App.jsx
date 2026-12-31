@@ -556,6 +556,7 @@ function App() {
                 settings={settings}
                 products={products}
                 tempStorage={tempStorage}
+                setActiveModal={setActiveModal}
               />
             }
           />

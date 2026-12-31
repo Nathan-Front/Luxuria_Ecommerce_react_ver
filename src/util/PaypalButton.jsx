@@ -1,10 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { languages } from "../scripts/translation.js";
-function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
+function PaypalButton({
+  selectedLanguage,
+  formDataRef,
+  dataParams,
+  setActiveModal,
+}) {
   const paypalRef = useRef(null);
   const initialized = useRef(false);
   const dataParamsRef = useRef(dataParams);
-
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
   //create separate useEffect to synchrounize the data being passed
@@ -110,7 +114,11 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
                 // (3) Successful transaction -> Show confirmation or thank you message
                 // Or go to another URL:  actions.redirect('thank_you.html');
 
-                if (result.googleScript.success) {
+                if (
+                  result.success &&
+                  result.status === "COMPLETED" &&
+                  result.googleScript.success
+                ) {
                   /*  showCODloader();
                         openGlobalAuth(); */
                   /*  const inputElems = document.querySelectorAll(".paypal-init");
@@ -118,6 +126,7 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
                     input.value = "";
                   });
                   localStorage.removeItem("luxuriaTemp"); */
+                  setActiveModal("payment-success");
                 }
                 /* const transaction =
                   result?.paypal?.purchase_units?.[0]?.payments

@@ -12,6 +12,7 @@ function CheckoutFirstSection({
   settings,
   products,
   tempStorage,
+  setActiveModal,
 }) {
   const isFree = useMemo(() => {
     const difference =
@@ -362,6 +363,7 @@ function CheckoutFirstSection({
                     selectedLanguage={selectedLanguage}
                     formDataRef={formDataRef}
                     dataParams={dataParams}
+                    setActiveModal={setActiveModal}
                   />
                   <p id="result-message"></p>
                 </div>

@@ -6,7 +6,8 @@ function Checkout({
   renderCosts,
   settings,
   products,
-  tempStorage = { tempStorage },
+  tempStorage,
+  setActiveModal,
 }) {
   return (
     <>
@@ -17,6 +18,7 @@ function Checkout({
         settings={settings}
         products={products}
         tempStorage={tempStorage}
+        setActiveModal={setActiveModal}
       />
     </>
   );
