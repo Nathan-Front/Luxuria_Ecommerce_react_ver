@@ -52,7 +52,7 @@ const pendingOrders = new Map();
 app.use(express.json());
 
 const {
-  VITE_PAYPAL_CLIENT_ID,
+  PAYPAL_CLIENT_ID,
   PAYPAL_CLIENT_SECRET,
   GOOGLE_SCRIPT_URL,
   PORT = 8080,
@@ -60,7 +60,7 @@ const {
 
 const client = new Client({
   clientCredentialsAuthCredentials: {
-    oAuthClientId: VITE_PAYPAL_CLIENT_ID,
+    oAuthClientId: PAYPAL_CLIENT_ID,
     oAuthClientSecret: PAYPAL_CLIENT_SECRET,
   },
   timeout: 0,
