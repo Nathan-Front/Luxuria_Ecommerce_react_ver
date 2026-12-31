@@ -92,12 +92,12 @@ function CheckoutFirstSection({
   );
   const cart = cartData.map((item) => ({
     id: item.No,
-    article: item.product?.article,
+    article: item.article,
     color: item.color,
     size: item.size ? item.size : "N/A",
-    articlePrice: item.product?.price,
+    articlePrice: item.price,
     quantity: item.quantity,
-    priceTotal: parseFloat(item.product?.price) * item.quantity,
+    priceTotal: parseFloat(item.price) * item.quantity,
   }));
   console.log("Mapped PayPal cart:", cart);
   const dataParams = {
