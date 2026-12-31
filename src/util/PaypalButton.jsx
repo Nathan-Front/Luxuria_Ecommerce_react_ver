@@ -6,15 +6,12 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
   const dataParamsRef = useRef(dataParams);
 
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-  console.log("Current dataParams:", dataParams);
+
+  //create separate useEffect to synchrounize the data being passed
   useEffect(() => {
     dataParamsRef.current = dataParams;
-
-    console.log(
-      "UPDATED PAYPAL REF:",
-      JSON.stringify(dataParamsRef.current, null, 2),
-    );
   }, [dataParams]);
+
   useEffect(() => {
     if (!window.paypal) {
       console.error("PayPal SDK has not loaded.");
@@ -42,8 +39,6 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
           },
 
           async createOrder() {
-            console.log("Current dataParams ref:", dataParamsRef.current);
-            console.log("Cart:", dataParamsRef.current?.cart);
             try {
               const params = dataParamsRef.current;
               if (!params?.cart?.length) {
@@ -59,8 +54,6 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
 
               //const orderData = await response.json();
               const result = await response.json();
-              console.log("Backend status:", response.status);
-              console.log("Backend result:", result);
               if (!response.ok || !result.id) {
                 throw new Error("Unable to create PayPal order.");
               }
@@ -75,7 +68,6 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
           async onApprove(data, actions) {
             try {
               //7. Approve the order on the server
-
               const response = await fetch(
                 `${SERVER_URL}/api/orders/${data.orderID}/capture`,
                 {
@@ -85,7 +77,6 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
                   },
                 },
               );
-
               //24. return the result from the server to the front-end
               const result = await response.json();
               /* codLoaderHandler(result); */
@@ -158,8 +149,6 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
           },
         })
         .render(paypalRef.current);
-
-      //await buttons.render(paypalRef.current);
     };
 
     initializePayPal();
