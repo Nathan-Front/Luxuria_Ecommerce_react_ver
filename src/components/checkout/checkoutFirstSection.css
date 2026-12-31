@@ -360,7 +360,7 @@
   position: relative;
 }
 
-.payment-success span {
+.payment-success> span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -381,11 +381,25 @@
   cursor: pointer;
   color: #333;
 }
-.payment-success h3 {
+.payment-success> h3,
+.payment-success-ja> h3 {
   margin: 12px 0 6px;
   color: #657153;
 }
-.payment-success p {
+.payment-success> p
+.payment-success-ja> p  {
   margin: 0;
   color: #333;
+}
+.payment-success> h3 {
+    font-size: var(--heading-small);
+}
+.payment-success-ja> h3 {
+    font-size: var(--text-base);
+}
+.payment-success> p {
+    font-size: var(--text-base);
+}
+.payment-success-ja> p {
+    font-size: var(--text-small);
 }

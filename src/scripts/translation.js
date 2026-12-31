@@ -173,6 +173,8 @@ export const languages = {
     checkoutCredit: "Credit Card",
     checkoutCOD: "Cash On Delivery",
     checkoutPlaceOrder: "Place Order",
+    successfulPayment: "Payment Successful!",
+    successfulPaymentText: "Thank you for your purchase.",
     /* Login popup */
     loginTitle: "Welcome Back",
     loginTitleText: "Login to continue your shopping",
@@ -409,6 +411,8 @@ export const languages = {
     checkoutCredit: "クレジットカード",
     checkoutCOD: "着払い",
     checkoutPlaceOrder: "注文を確定する",
+    successfulPayment: "お支払いが完了しました！",
+    successfulPaymentText: "ご購入いただきありがとうございます。",
     /* Login popup */
     loginTitle: "おかえりなさい",
     loginTitleText: "ログインして買い物を続ける",

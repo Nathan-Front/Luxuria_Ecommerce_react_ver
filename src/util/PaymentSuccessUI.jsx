@@ -1,8 +1,10 @@
-import React from "react";
+import { languages } from "../scripts/translation.js";
 
 function PaymentSuccessUI({ selectedLanguage, closeModalHandler }) {
   return (
-    <div className="payment-success">
+    <div
+      className={`${selectedLanguage === "en" ? "payment-success" : "payment-success-ja"}`}
+    >
       <button
         type="button"
         className="close-success"
@@ -12,8 +14,8 @@ function PaymentSuccessUI({ selectedLanguage, closeModalHandler }) {
         &times;
       </button>
       <span>✓</span>
-      <h3>Payment Successful!</h3>
-      <p>Thank you for your purchase.</p>
+      <h3>{languages[selectedLanguage]?.successfulPayment}</h3>
+      <p>{languages[selectedLanguage]?.successfulPaymentText}</p>
     </div>
   );
 }
