@@ -4,8 +4,17 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
   const paypalRef = useRef(null);
   const initialized = useRef(false);
   const dataParamsRef = useRef(dataParams);
+
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
   console.log("Current dataParams:", dataParams);
+  useEffect(() => {
+    dataParamsRef.current = dataParams;
+
+    console.log(
+      "UPDATED PAYPAL REF:",
+      JSON.stringify(dataParamsRef.current, null, 2),
+    );
+  }, [dataParams]);
   useEffect(() => {
     if (!window.paypal) {
       console.error("PayPal SDK has not loaded.");
@@ -21,8 +30,6 @@ function PaypalButton({ selectedLanguage, formDataRef, dataParams }) {
     if (initialized.current) return;
 
     initialized.current = true;
-
-    dataParamsRef.current = dataParams;
 
     const initializePayPal = async () => {
       window.paypal

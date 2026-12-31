@@ -78,8 +78,20 @@ function CheckoutFirstSection({
     const product = products.find(
       (item) => String(item.No) === String(storageItem.No),
     );
+    console.log("PRODUCT MATCH:", {
+      storageNo: storageItem.No,
+      productFound: !!product,
+      productArticle: product?.article,
+      productPrice: product?.price,
+    });
+
     return { ...storageItem, product };
   });
+  console.log("TEMP STORAGE:", JSON.stringify(tempStorage, null, 2));
+
+  console.log("FIRST PRODUCT:", JSON.stringify(products[0], null, 2));
+
+  console.log("CART DATA:", JSON.stringify(cartData, null, 2));
   console.log(
     "Unmatched cart products:",
     cartData.filter((item) => !item.product),
@@ -92,13 +104,14 @@ function CheckoutFirstSection({
   );
   const cart = cartData.map((item) => ({
     id: item.No,
-    article: item.article,
+    article: item.product?.article,
     color: item.color,
     size: item.size ? item.size : "N/A",
-    articlePrice: item.price,
-    quantity: item.quantity,
-    priceTotal: parseFloat(item.price) * item.quantity,
+    articlePrice: Number(item.product?.price),
+    quantity: Number(item.quantity),
+    priceTotal: Number(item.product?.price) * Number(item.quantity),
   }));
+
   console.log("Mapped PayPal cart:", cart);
   const dataParams = {
     cart: cart,
