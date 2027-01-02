@@ -3,17 +3,13 @@ import "dotenv/config";
 import cors from "cors";
 import {
   ApiError,
-  CheckoutPaymentIntent,
   Client,
   Environment,
   LogLevel,
   OrdersController,
   PaymentsController,
-  PaypalExperienceLandingPage,
-  PaypalExperienceUserAction,
   //ShippingPreference,
 } from "@paypal/paypal-server-sdk";
-import bodyParser from "body-parser";
 
 const app = express();
 /* app.use(
@@ -73,7 +69,6 @@ const client = new Client({
 });
 
 const ordersController = new OrdersController(client);
-const paymentsController = new PaymentsController(client);
 
 /**
  * Create an order to start the transaction.
@@ -162,9 +157,12 @@ const createOrder = async (cart) => {
     };
   } catch (error) {
     if (error instanceof ApiError) {
-      // const { statusCode, headers } = error;
-      throw new Error(error.message);
+      throw new Error(error.message, {
+        cause: error,
+      });
     }
+
+    throw error;
   }
 };
 
@@ -236,9 +234,12 @@ const captureOrder = async (orderID) => {
     };
   } catch (error) {
     if (error instanceof ApiError) {
-      // const { statusCode, headers } = error;
-      throw new Error(error.message);
+      throw new Error(error.message, {
+        cause: error,
+      });
     }
+
+    throw error;
   }
 };
 

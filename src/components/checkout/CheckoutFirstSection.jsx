@@ -80,13 +80,6 @@ function CheckoutFirstSection({
     const product = products.find(
       (item) => String(item.No) === String(storageItem.No),
     );
-    console.log("PRODUCT MATCH:", {
-      storageNo: storageItem.No,
-      productFound: !!product,
-      productArticle: product?.article,
-      productPrice: product?.price,
-    });
-
     return { ...storageItem, product };
   });
 
@@ -110,8 +103,10 @@ function CheckoutFirstSection({
 
   //COD payment handler
   const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+  const [codLoading, setCodLoading] = useState(false);
   const createCODOrder = async () => {
     try {
+      setCodLoading(true);
       const orderDetails = dataParams;
       const response = await fetch(`${SERVER_URL}/api/orders/cod`, {
         method: "POST",
@@ -128,9 +123,14 @@ function CheckoutFirstSection({
       }
       //receive the passed data from server.js
       const result = await response.json();
+      if (result.success) {
+        setActiveModal("payment-success");
+      }
+      setCodLoading(false);
       return result;
     } catch (error) {
       console.error("Failed to place COD order:", error);
+      setCodLoading(false);
       throw error; //Throw back the error to be handled in the calling function
     }
   };
@@ -405,10 +405,18 @@ function CheckoutFirstSection({
                 >
                   <button
                     id="place-order-btn"
+                    className="cod-btn"
                     type="button"
                     onClick={createCODOrder}
                   >
-                    {languages[selectedLanguage]?.checkoutPlaceOrder}
+                    {codLoading ? (
+                      <>
+                        <span className="btn-spinner"></span>
+                        Processing...
+                      </>
+                    ) : (
+                      languages[selectedLanguage]?.checkoutPlaceOrder
+                    )}
                   </button>
                 </div>
               </div>
