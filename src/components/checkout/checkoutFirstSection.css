@@ -379,8 +379,12 @@
   border-radius: 12px;
   background: #f5f8f2;
   position: relative;
+  display: none;
 }
-
+.payment-success.successModalActive,
+.payment-success-ja.successModalActive {
+  display: block;
+}
 .payment-success> span,
 .payment-success-ja> span {
   display: inline-flex;

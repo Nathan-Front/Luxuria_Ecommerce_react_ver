@@ -396,6 +396,7 @@ function App() {
     setActiveModal(null);
     setTempStorage([]);
     setLikedProducts([]);
+    window.location.hash = "/";
   };
   const cancelLogoutHandler = () => {
     setActiveModal(null);

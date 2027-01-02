@@ -1,9 +1,15 @@
 import { languages } from "../scripts/translation.js";
 
-function PaymentSuccessUI({ selectedLanguage, closeModalHandler }) {
+function PaymentSuccessUI({
+  activeModal,
+  selectedLanguage,
+  closeModalHandler,
+}) {
   return (
     <div
-      className={`${selectedLanguage === "en" ? "payment-success" : "payment-success-ja"}`}
+      className={`${selectedLanguage === "en" ? "payment-success" : "payment-success-ja"} ${
+        activeModal ? "successModalActive" : ""
+      }`}
     >
       <button
         type="button"

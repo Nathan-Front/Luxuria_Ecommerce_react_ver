@@ -59,7 +59,7 @@ click the burger menu and then click the user icon when in mobile viewport.
 
 \*When debit/credit is clicked, it will take a few second to load its form
 
-<img src="images/readMe/Paypal.png" alt="Paypal payment" width="500">
+<img src="./public/images/readMe/Paypal.png" alt="Paypal payment" width="500">
 
 ### Test Payment
 
@@ -95,6 +95,6 @@ https://apps.naaccr.org/vpr-cls/about-postal-codes
 
 \*If Cash-On-Delivery is selected just fill the form then click place order button
 
-<img src="images/readMe/COD.png" alt="COD payment" width="500">
+<img src="./public/images/readMe/COD.png" alt="COD payment" width="500">
 
 \*Loading and rendering of data may take some few second up to 60 seconds dependig to the Google apps script and/or Render backend booting up.
