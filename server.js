@@ -324,7 +324,7 @@ app.post("/api/orders/:orderID/capture", async (req, res) => {
     console.error("Failed to create order:", error);
     res.status(500).json({
       error: "Failed to capture order.",
-      error: error.message,
+      //error: error.message,
       // temporary debugging
       stack: error.stack,
     });
@@ -401,7 +401,11 @@ app.post("/api/orders/cod", async (req, res) => {
     }, 0);
     const taxRate = Number(paymentSettings.taxFee);
     const taxAmount = Number((total * taxRate).toFixed(2));
-    const deliveryFee = Number(paymentSettings.shippingFee ?? 0);
+    const freeShippingThreshold = Number(paymentSettings.difference);
+    const deliveryFee =
+      total > freeShippingThreshold
+        ? 0
+        : Number(paymentSettings.shippingFee ?? 0);
     const grandTotal = Number((total + taxAmount + deliveryFee).toFixed(2));
     //create COD ID
     const now = new Date();
@@ -439,7 +443,6 @@ app.post("/api/orders/cod", async (req, res) => {
       orderCalculation,
       paymentMethod,
     });
-    //console.log("COD order data to send to Google Script:", orderData);
     //6 pass the built data to apps script
     const sheetResponse = await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
@@ -453,6 +456,9 @@ app.post("/api/orders/cod", async (req, res) => {
     const result = await sheetResponse.json();
     if (!result.success) {
       return res.status(500).json(result);
+    }
+    if (!sheetResponse.ok) {
+      throw new Error("Failed to communicate with Google Apps Script");
     }
     //8 return the result to frontend for UI updating
     res.json({

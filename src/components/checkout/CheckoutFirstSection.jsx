@@ -5,6 +5,7 @@ import { translateColors } from "../../scripts/translation.js";
 import { useMemo, useState, useEffect, useRef } from "react";
 import SummaryTotals from "../../util/summaryTotals.jsx";
 import PaypalButton from "../../util/PaypalButton.jsx";
+
 function CheckoutFirstSection({
   selectedLanguage,
   newCart,
@@ -88,21 +89,8 @@ function CheckoutFirstSection({
 
     return { ...storageItem, product };
   });
-  console.log("TEMP STORAGE:", JSON.stringify(tempStorage, null, 2));
 
-  console.log("FIRST PRODUCT:", JSON.stringify(products[0], null, 2));
-
-  console.log("CART DATA:", JSON.stringify(cartData, null, 2));
-  console.log(
-    "Unmatched cart products:",
-    cartData.filter((item) => !item.product),
-  );
-  console.log(
-    "Invalid product prices:",
-    cartData.filter(
-      (item) => !item.product || !Number.isFinite(Number(item.product.price)),
-    ),
-  );
+  //create cart summary for paypal button
   const cart = cartData.map((item) => ({
     id: item.No,
     article: item.product?.article,
@@ -113,13 +101,39 @@ function CheckoutFirstSection({
     priceTotal: Number(item.product?.price) * Number(item.quantity),
   }));
 
-  console.log("Mapped PayPal cart:", cart);
+  //store user, cart, and payment data to be passed to paypal button
   const dataParams = {
     cart: cart,
     customer: isInput,
     paymentMethod: isPaypal,
   };
-  console.log("Mapped PayPal cart:", JSON.stringify(cart, null, 2));
+
+  //COD payment handler
+  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+  const createCODOrder = async () => {
+    try {
+      const orderDetails = dataParams;
+      const response = await fetch(`${SERVER_URL}/api/orders/cod`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(orderDetails),
+      });
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(
+          errorData.error || languages[selectedLanguage]?.codFail,
+        );
+      }
+      //receive the passed data from server.js
+      const result = await response.json();
+      return result;
+    } catch (error) {
+      console.error("Failed to place COD order:", error);
+      throw error; //Throw back the error to be handled in the calling function
+    }
+  };
   return (
     <>
       <section className="checkout-first-sec">
@@ -202,7 +216,7 @@ function CheckoutFirstSection({
                       language={selectedLanguage}
                       wholeNumber={false}
                     />
-                    {""} {languages.ja.checkoutFreeShip1}
+                    {""} {languages[selectedLanguage]?.checkoutFreeShip1}
                   </>
                 )}
               </p>
@@ -389,7 +403,11 @@ function CheckoutFirstSection({
                       : "cod-btn-con"
                   }
                 >
-                  <button id="place-order-btn" type="button">
+                  <button
+                    id="place-order-btn"
+                    type="button"
+                    onClick={createCODOrder}
+                  >
                     {languages[selectedLanguage]?.checkoutPlaceOrder}
                   </button>
                 </div>

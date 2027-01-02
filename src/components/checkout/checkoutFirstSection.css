@@ -350,8 +350,8 @@
     opacity: 1;
 }
 /*payment success*/
-
-.payment-success {
+.payment-success,
+.payment-success-ja {
   padding: 24px;
   text-align: center;
   border: 1px solid #657153;
@@ -360,7 +360,8 @@
   position: relative;
 }
 
-.payment-success> span {
+.payment-success> span,
+.payment-success-ja> span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
